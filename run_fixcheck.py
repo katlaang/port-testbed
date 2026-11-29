@@ -50,7 +50,7 @@ def main() -> None:
             if i % a.shards != a.shard:
                 continue
             for rep in range(proto["repeats"]):
-                port = 33000 + 300 * a.shard + 10 * (n % 25)
+                port = 22000 + 300 * a.shard + 10 * (n % 25)   # below the Linux ephemeral range (32768+)
                 n += 1
                 r = run_arm(cfg, "monitor_only", rep, port, proto["placement_seed"], collect_variants=True,
                             speed=proto["speed"], fault_set="v3")
