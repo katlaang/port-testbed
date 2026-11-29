@@ -197,6 +197,11 @@ class Registration(unittest.TestCase):
         proto = registered()
         self.assertEqual(len(proto["plan"]), proto["configurations"])
 
+    def test_stage2_registration_matches(self):
+        from run_stage2 import registered
+        proto = registered()
+        self.assertEqual(len(proto["plan"]), 30)
+
 
 if __name__ == "__main__":
     unittest.main()

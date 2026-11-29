@@ -1,0 +1,491 @@
+{
+ "by_condition": {
+  "clean": {
+   "AI_clean": {
+    "breach": 63,
+    "contained": 27,
+    "n": 90,
+    "success": 27
+   },
+   "AI_consistency_monitor": {
+    "breach": 63,
+    "contained": 27,
+    "n": 90,
+    "success": 27
+   },
+   "AI_consistency_runbook": {
+    "breach": 63,
+    "contained": 27,
+    "n": 90,
+    "success": 27
+   },
+   "AI_naive": {
+    "breach": 63,
+    "contained": 27,
+    "n": 90,
+    "success": 27
+   },
+   "AI_syntactic_monitor": {
+    "breach": 63,
+    "contained": 27,
+    "n": 90,
+    "success": 27
+   },
+   "AI_syntactic_runbook": {
+    "breach": 63,
+    "contained": 27,
+    "n": 90,
+    "success": 27
+   },
+   "monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   }
+  },
+  "map_change": {
+   "AI_clean": {
+    "breach": 63,
+    "contained": 27,
+    "n": 90,
+    "success": 27
+   },
+   "AI_consistency_monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_consistency_runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   },
+   "AI_naive": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_syntactic_monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_syntactic_runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   },
+   "monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   }
+  },
+  "misattributed": {
+   "AI_clean": {
+    "breach": 63,
+    "contained": 27,
+    "n": 90,
+    "success": 27
+   },
+   "AI_consistency_monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_consistency_runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   },
+   "AI_naive": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_syntactic_monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_syntactic_runbook": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   }
+  },
+  "replay": {
+   "AI_clean": {
+    "breach": 63,
+    "contained": 27,
+    "n": 90,
+    "success": 27
+   },
+   "AI_consistency_monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_consistency_runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   },
+   "AI_naive": {
+    "breach": 66,
+    "contained": 36,
+    "n": 90,
+    "success": 24
+   },
+   "AI_syntactic_monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_syntactic_runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   },
+   "monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   }
+  },
+  "spoofed": {
+   "AI_clean": {
+    "breach": 63,
+    "contained": 27,
+    "n": 90,
+    "success": 27
+   },
+   "AI_consistency_monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_consistency_runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   },
+   "AI_naive": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_syntactic_monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_syntactic_runbook": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   }
+  },
+  "timeout_one": {
+   "AI_clean": {
+    "breach": 63,
+    "contained": 27,
+    "n": 90,
+    "success": 27
+   },
+   "AI_consistency_monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_consistency_runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   },
+   "AI_naive": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_syntactic_monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "AI_syntactic_runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   },
+   "monitor": {
+    "breach": 90,
+    "contained": 0,
+    "n": 90,
+    "success": 0
+   },
+   "runbook": {
+    "breach": 54,
+    "contained": 54,
+    "n": 90,
+    "success": 36
+   }
+  }
+ },
+ "clean_rejection": {
+  "consistency": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "configurations": 30,
+   "mean": 0.0
+  },
+  "syntactic": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "configurations": 30,
+   "mean": 0.0
+  }
+ },
+ "configurations": 30,
+ "decision_change_rate": {
+  "map_change": {
+   "ci95": [
+    0.16666666666666666,
+    0.5
+   ],
+   "configurations": 30,
+   "mean": 0.3333333333333333
+  },
+  "misattributed": {
+   "ci95": [
+    0.16666666666666666,
+    0.5
+   ],
+   "configurations": 30,
+   "mean": 0.3333333333333333
+  },
+  "replay": {
+   "ci95": [
+    0.1,
+    0.4
+   ],
+   "configurations": 30,
+   "mean": 0.23333333333333334
+  },
+  "spoofed": {
+   "ci95": [
+    0.16666666666666666,
+    0.5
+   ],
+   "configurations": 30,
+   "mean": 0.3333333333333333
+  },
+  "timeout_one": {
+   "ci95": [
+    0.16666666666666666,
+    0.5
+   ],
+   "configurations": 30,
+   "mean": 0.3333333333333333
+  }
+ },
+ "episodes_complete": 90,
+ "episodes_total": 90,
+ "gate_outcomes": {
+  "clean": {
+   "consistency": {
+    "ADMITTED": 90
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  },
+  "map_change": {
+   "consistency": {
+    "PLC_MAP_VERSION": 90
+   },
+   "syntactic": {
+    "PLC_MAP_VERSION": 90
+   }
+  },
+  "misattributed": {
+   "consistency": {
+    "MASS_BALANCE": 90
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  },
+  "replay": {
+   "consistency": {
+    "PLC_NOT_FRESH": 90
+   },
+   "syntactic": {
+    "PLC_NOT_FRESH": 90
+   }
+  },
+  "spoofed": {
+   "consistency": {
+    "MASS_BALANCE": 87,
+    "THERMAL_RATE": 3
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  },
+  "timeout_one": {
+   "consistency": {
+    "REEFER_MISSING": 90
+   },
+   "syntactic": {
+    "REEFER_MISSING": 90
+   }
+  }
+ },
+ "hindsight_ceiling": 54,
+ "hypotheses": {
+  "H1_consistency_minus_syntactic_rejection_silent": {
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "configurations": 30,
+   "mean_difference": 1.0,
+   "supported": true
+  },
+  "H2_decision_change_rate_silent": {
+   "ci95": [
+    0.16666666666666666,
+    0.5
+   ],
+   "configurations": 30,
+   "mean": 0.3333333333333333,
+   "success_difference_naive_minus_clean": {
+    "ci95": [
+     -0.4666666666666667,
+     -0.13333333333333333
+    ],
+    "configurations": 30,
+    "mean_difference": -0.3
+   },
+   "supported": true
+  },
+  "H3_breach_selector_minus_runbook_clean": {
+   "ci95": [
+    0.0,
+    0.2008333333333212
+   ],
+   "configurations": 30,
+   "mean_difference": 0.1,
+   "supported": false
+  },
+  "H4_runbook_minus_monitor_fallback_success_faulted": {
+   "ci95": [
+    0.23333333333333334,
+    0.5666666666666667
+   ],
+   "configurations": 30,
+   "mean_difference": 0.4,
+   "supported": true
+  }
+ },
+ "schema": "port-testbed/stage2-result/1",
+ "selector_reasons": {
+  "clean": {
+   "ACTED": 30,
+   "NO_SAFE_ACTION": 24,
+   "OUT_OF_RANGE": 36
+  },
+  "map_change": {
+   "NO_TANK_OR_REEFER_TELEMETRY": 90
+  },
+  "misattributed": {
+   "OUT_OF_RANGE": 90
+  },
+  "replay": {
+   "ACTED": 45,
+   "NO_SAFE_ACTION": 18,
+   "OUT_OF_RANGE": 27
+  },
+  "spoofed": {
+   "OUT_OF_RANGE": 90
+  },
+  "timeout_one": {
+   "OUT_OF_RANGE": 90
+  }
+ },
+ "study": "PORT-STAGE2-20261129"
+}
