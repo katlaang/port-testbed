@@ -1,0 +1,17 @@
+{
+ "study": "PORT-STAGE2-20261129",
+ "plan_seed": 20261212,
+ "placement_seed": 20261211,
+ "configurations": 30,
+ "repeats": 3,
+ "speed": 200.0,
+ "plan_sha256": "d848153ba9226a33b070cd2bbd3c8cb000528c5dba8d5a19d67ca4c9e7caffcc",
+ "code_sha256": {
+  "evaluate_stage2.py": "a3ffdd94740208691959c5ea430829f0db8324d418d68fc85dfa0c41aaf067fa",
+  "gates.py": "f9ccb5efa1956289f36a9a413fa88c48bfb8b97162c914f604f505ee4181f503",
+  "faults.py": "e867f851ebcabd23bd56276af845c9bc7cd49fbd846fd98f0dc1b3d622c56883",
+  "features.py": "377aaa02f114780b8fe09e710f5b8c19f6bbdecc04a795bb51986a89a063c219",
+  "train.py": "c5eb50bdcdb37e1f3fdebd86e19a9e5bf166bc8124880bd1c1889c6bbdbd231e"
+ },
+ "bootstrap_seed": 2026121299
+}
