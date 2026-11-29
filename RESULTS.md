@@ -111,9 +111,15 @@ Rejections at the registered tolerance (k = 3), of 90 collections:
 | Configuration masking | 4 | 60 |
 | Consistent spoof | 0 | 0 |
 
-All clean rejections came from the crane motor-current check and persisted at every tolerance
-from k = 3 to k = 6, so they are not explained by the noise model; their cause was not
-established. Under configuration masking the control gate's rejections came from the tank pump
+All clean rejections came from the crane motor-current check and were torn reads, identified
+after scoring by a read-only diagnostic of the committed records (`diagnose_stage3.py`, run
+46302612990). The crane server writes load, hoist speed and motor current as separate OPC UA
+node writes, and the collector reads them as separate node reads. When a crane started or
+stopped hoisting, a read could fall between the speed and current writes and combine the new
+speed with the previous current (for example, 0 m/s with 372 A of hoisting current). The
+mismatches were hundreds of amperes, so no tolerance admitted them. The same values appear in
+the direct snapshots, so they arose in collection, not in fault injection. Three of the four
+were the three repeats of one configuration (TST-015); the fourth was TST-005. Under configuration masking the control gate's rejections came from the tank pump
 rule (24) and the reefer cooling rule (32); none came from the crane rule.
 
 Successes / breaches (90 episodes each):
