@@ -191,5 +191,12 @@ class Plan(unittest.TestCase):
         self.assertEqual(sum("legit_change_at" in c for c in a), 8)
 
 
+class Registration(unittest.TestCase):
+    def test_protocol_and_plan_match_their_registered_digests(self):
+        from run_campaign import registered
+        proto = registered()
+        self.assertEqual(len(proto["plan"]), proto["configurations"])
+
+
 if __name__ == "__main__":
     unittest.main()

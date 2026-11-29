@@ -1,0 +1,18 @@
+{
+ "study": "PORT-STAGE1-20261129",
+ "plan_seed": 20261210,
+ "placement_seed": 20261211,
+ "configurations": 60,
+ "repeats": 2,
+ "train_configurations": 40,
+ "speed": 200.0,
+ "actions": [
+  "monitor_only",
+  "block_engineering",
+  "restore_config",
+  "isolate_and_restore",
+  "restart_controller"
+ ],
+ "plan_sha256": "02caf1d4aa4adc54ee636d45828fc2d805c1309231fb186ee93b95149a883391",
+ "smoke_seed_excluded": 999
+}

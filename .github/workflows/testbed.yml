@@ -6,8 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: 'smoke (engineering check only; outputs excluded from studies)'
+        description: 'smoke (engineering check, excluded from studies), stage1 (registered campaign), or train'
         default: 'smoke'
+      run_id:
+        description: 'for train: the stage1 workflow run to read records from'
+        default: ''
 
 permissions:
   contents: read
@@ -42,3 +45,66 @@ jobs:
           name: smoke-excluded-from-studies
           path: smoke.json
           retention-days: 14
+
+  stage1:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.stage == 'stage1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Registered stage one campaign (one shard)
+        run: python run_campaign.py --shard ${{ matrix.shard }} --shards 6 --output results/raw/shard-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage1-raw-shard-${{ matrix.shard }}
+          path: results/raw/
+          retention-days: 90
+
+  train:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.stage == 'train'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage1-raw-shard-*
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/raw
+          merge-multiple: true
+      - name: Train and freeze the selector as registered
+        run: |
+          mkdir -p results
+          python train.py --records "$RUNNER_TEMP/raw" --model "$RUNNER_TEMP/selector.joblib" --report results/stage1-report.json
+          sha256sum "$RUNNER_TEMP/selector.joblib" | cut -d' ' -f1 | tee results/selector.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage1-selector
+          path: ${{ runner.temp }}/selector.joblib
+          retention-days: 90
+      - name: Commit the stage one report
+        run: |
+          git config user.name katlaang
+          git config user.email katlaang@users.noreply.github.com
+          git add results/stage1-report.json results/selector.sha256
+          git commit -m "stage 1: selector report (run ${{ github.run_id }})"
+          git push origin HEAD:${{ github.ref_name }}

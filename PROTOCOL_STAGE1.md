@@ -1,8 +1,9 @@
-# Stage 1 protocol (DRAFT, not registered)
+# Stage 1 protocol (registered)
 
-Status: draft for the author's review. No study data may be collected until this file is
-approved, renamed `PROTOCOL_STAGE1.md`, and committed with its SHA-256 recorded. Smoke runs use
-seed 999 and are excluded from every study.
+Status: registered before any stage 1 data was collected. Its SHA-256 is recorded in
+`PROTOCOL_STAGE1.sha256`, and the campaign refuses to run if this file or the plan changes.
+Machine-readable parameters are in `protocol_stage1.json`. Smoke runs use seed 999 and are
+excluded from every study.
 
 ## Purpose
 
@@ -43,10 +44,10 @@ time, then the golden configuration is reloaded).
 
 ## Plan
 
-* Plan seed: [DECIDE, proposed 20261210, never used before].
-* Configurations: [DECIDE, proposed 60], balanced by incident type, persistence and planned
-  cargo change (see `plan.py`).
-* Repeats: [DECIDE, proposed 2] per configuration, all five actions per repeat.
+* Plan seed: 20261210, never used before. Fault placement seed (stage 2): 20261211.
+* Configurations: 60, balanced by incident type, persistence and planned cargo change
+  (see `plan.py`); the plan's SHA-256 is recorded in `protocol_stage1.json`.
+* Repeats: 2 per configuration, all five actions per repeat: 600 arms.
 * Split, fixed before data: configurations 0 to 39 training, 40 to 59 calibration, grouped
   by configuration.
 * Timeline (process time): incident at 600 s; response after 300 to 900 s; observation
@@ -54,10 +55,25 @@ time, then the golden configuration is reloaded).
 
 ## Selector (trained after collection, before stage 2)
 
-Random forest outcome models with split-conformal intervals on disruption, constrained
-selection, abstention outside the training range: the same family as the PREDICT-SHIELD
-selector. Inputs are the features in `features.py` only. The incident type and persistence
-are never inputs. The model is frozen with its SHA-256 before stage 2.
+Specified in `train.py` and fixed by this registration:
+
+* Inputs: the features in `features.py`, from the operator's clean pre-action collection, plus
+  the action. The incident type and persistence are never inputs.
+* Models: random forests (200 trees, minimum leaf size 3, random_state 2026) for P(success),
+  P(safety-envelope breach), and disruption (lost discharge plus lost delivery, m3), trained on
+  configurations 0 to 39.
+* A split-conformal radius (alpha 0.1) on disruption, from configurations 40 to 59.
+* Selection: abstain if any feature is outside its training range; exclude actions with
+  P(breach) above 0.5 or predicted disruption plus radius above 300 m3; recommend the
+  remaining action with the highest P(success), ties to the less disruptive action; abstain
+  if none remain.
+* The model is frozen with its SHA-256 before stage 2.
+
+## Stage 1 report
+
+Stage 1 tests no hypothesis. It reports outcome rates by action, the model digest and radius,
+and, descriptively, how the selector and each fixed action perform on the calibration
+configurations, which also set the radius and so are not an independent test.
 
 ## Exclusions and integrity
 
