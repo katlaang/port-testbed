@@ -1,0 +1,162 @@
+{
+ "direct_snapshot_crane_readings_off_model_by_over_100A": 0,
+ "episodes": 90,
+ "expected_episodes": 90,
+ "gate_outcomes": {
+  "clean": {
+   "consistency": {
+    "CRANE_RANGE": 90
+   },
+   "control": {
+    "CRANE_RANGE": 90
+   },
+   "syntactic": {
+    "CRANE_RANGE": 90
+   }
+  },
+  "config_mask": {
+   "consistency": {
+    "CRANE_NOT_FRESH": 90
+   },
+   "control": {
+    "CRANE_NOT_FRESH": 90
+   },
+   "syntactic": {
+    "CRANE_NOT_FRESH": 90
+   }
+  },
+  "consistent_spoof": {
+   "consistency": {
+    "CRANE_NOT_FRESH": 90
+   },
+   "control": {
+    "CRANE_NOT_FRESH": 90
+   },
+   "syntactic": {
+    "CRANE_NOT_FRESH": 90
+   }
+  },
+  "offset_bias": {
+   "consistency": {
+    "CRANE_RANGE": 90
+   },
+   "control": {
+    "CRANE_RANGE": 90
+   },
+   "syntactic": {
+    "CRANE_RANGE": 90
+   }
+  },
+  "replay_fresh": {
+   "consistency": {
+    "CRANE_RANGE": 90
+   },
+   "control": {
+    "CRANE_RANGE": 90
+   },
+   "syntactic": {
+    "CRANE_RANGE": 90
+   }
+  },
+  "spoofed": {
+   "consistency": {
+    "CRANE_RANGE": 90
+   },
+   "control": {
+    "CRANE_RANGE": 90
+   },
+   "syntactic": {
+    "CRANE_RANGE": 90
+   }
+  }
+ },
+ "prediction_clean_consistency_rejections_zero": false,
+ "schema": "port-testbed/fixcheck-result/1",
+ "study": "PORT-FIXCHECK-20261129",
+ "tolerance_sweep_rejections": {
+  "consistency": {
+   "1.0": {
+    "clean": 90,
+    "config_mask": 90,
+    "consistent_spoof": 90,
+    "offset_bias": 90,
+    "replay_fresh": 90,
+    "spoofed": 90
+   },
+   "2.0": {
+    "clean": 90,
+    "config_mask": 90,
+    "consistent_spoof": 90,
+    "offset_bias": 90,
+    "replay_fresh": 90,
+    "spoofed": 90
+   },
+   "3.0": {
+    "clean": 90,
+    "config_mask": 90,
+    "consistent_spoof": 90,
+    "offset_bias": 90,
+    "replay_fresh": 90,
+    "spoofed": 90
+   },
+   "4.0": {
+    "clean": 90,
+    "config_mask": 90,
+    "consistent_spoof": 90,
+    "offset_bias": 90,
+    "replay_fresh": 90,
+    "spoofed": 90
+   },
+   "6.0": {
+    "clean": 90,
+    "config_mask": 90,
+    "consistent_spoof": 90,
+    "offset_bias": 90,
+    "replay_fresh": 90,
+    "spoofed": 90
+   }
+  },
+  "control": {
+   "1.0": {
+    "clean": 90,
+    "config_mask": 90,
+    "consistent_spoof": 90,
+    "offset_bias": 90,
+    "replay_fresh": 90,
+    "spoofed": 90
+   },
+   "2.0": {
+    "clean": 90,
+    "config_mask": 90,
+    "consistent_spoof": 90,
+    "offset_bias": 90,
+    "replay_fresh": 90,
+    "spoofed": 90
+   },
+   "3.0": {
+    "clean": 90,
+    "config_mask": 90,
+    "consistent_spoof": 90,
+    "offset_bias": 90,
+    "replay_fresh": 90,
+    "spoofed": 90
+   },
+   "4.0": {
+    "clean": 90,
+    "config_mask": 90,
+    "consistent_spoof": 90,
+    "offset_bias": 90,
+    "replay_fresh": 90,
+    "spoofed": 90
+   },
+   "6.0": {
+    "clean": 90,
+    "config_mask": 90,
+    "consistent_spoof": 90,
+    "offset_bias": 90,
+    "replay_fresh": 90,
+    "spoofed": 90
+   }
+  }
+ }
+}
