@@ -1,0 +1,195 @@
+"""Unit tests: physics, the Modbus server against the pymodbus client, fault transforms, gates
+and features. Fast tests use synthetic snapshots; one integration test runs a short live arm."""
+from __future__ import annotations
+
+import copy
+import threading
+import unittest
+
+from pymodbus.client import ModbusTcpClient
+
+import faults
+import gates
+import modbus_plc as mb
+from features import FEATURES, extract
+from plan import create_plan, plan_digest
+from process import OVERFILL_M, build
+
+
+def cfg_small():
+    return {"configuration_id": "t", "ship_rate": 0.7, "pump_rate": 1.2, "out_rate": 0.8, "ambient": 30.0,
+            "reefers": [("C1", -18.0), ("C2", 4.0), ("C3", 4.0)], "restart_s": 300}
+
+
+class Physics(unittest.TestCase):
+    def test_level_control_holds_without_tampering(self):
+        p = build(cfg_small())
+        for _ in range(3000):
+            p.step(2.0)
+        self.assertLess(p.tanks.max_t1, p.tanks.hh_trip)
+
+    def test_interlock_override_overfills(self):
+        p = build(cfg_small())
+        p.tanks.hh_trip, p.tanks.pump_enable = 16.0, False
+        for _ in range(4000):
+            p.step(2.0)
+        self.assertGreater(p.tanks.max_t1, OVERFILL_M)
+
+    def test_reefer_warms_after_setpoint_tamper_and_recovers(self):
+        p = build(cfg_small())
+        r = p.fleet.by_id("C1")
+        r.setpoint = 20.0
+        for _ in range(600):
+            p.step(2.0)
+        warm = r.temp
+        self.assertGreater(warm, -18.0 + 2.5)
+        r.setpoint = -18.0
+        for _ in range(3000):
+            p.step(2.0)
+        self.assertLess(r.temp, warm)
+
+    def test_running_unit_holds_setpoint(self):
+        p = build(cfg_small())
+        for _ in range(2000):
+            p.step(2.0)
+        self.assertAlmostEqual(p.fleet.by_id("C2").temp, 4.0, places=6)
+
+
+class _FakeSim:
+    def __init__(self):
+        self.process = build(cfg_small())
+
+
+class ModbusServer(unittest.TestCase):
+    def setUp(self):
+        self.sim, self.lock = _FakeSim(), threading.Lock()
+        self.plc = mb.PLC(self.sim)
+        self.srv = [mb.start_server(self.plc, 19581, "ops", self.lock), mb.start_server(self.plc, 19582, "ews", self.lock)]
+
+    def tearDown(self):
+        for s in self.srv:
+            s.shutdown()
+            s.server_close()
+
+    def test_standard_client_reads_and_writes(self):
+        c = ModbusTcpClient("127.0.0.1", port=19581, timeout=1)
+        c.connect()
+        regs = c.read_input_registers(0, count=mb.IR_COUNT).registers
+        self.assertEqual(regs[mb.IR_MAP_VERSION], 1)
+        self.assertEqual(regs[mb.IR_HH_CM], 1350)
+        self.assertFalse(c.write_register(mb.HR_HH_CM, 1300).isError())
+        self.assertEqual(self.sim.process.tanks.hh_trip, 13.0)
+        self.assertTrue(c.read_input_registers(0, count=99).isError())
+        c.close()
+
+    def test_blocked_engineering_path_refuses_writes(self):
+        self.plc.ews_blocked = True
+        c = ModbusTcpClient("127.0.0.1", port=19582, timeout=1)
+        c.connect()
+        self.assertTrue(c.write_register(mb.HR_HH_CM, 1600).isError())
+        self.assertEqual(self.sim.process.tanks.hh_trip, 13.5)
+        c.close()
+        c = ModbusTcpClient("127.0.0.1", port=19581, timeout=1)
+        c.connect()
+        self.assertFalse(c.write_register(mb.HR_HH_CM, 1400).isError())   # operations path still works
+        c.close()
+
+
+def _regs(t, t1, t2, qin, qpump, qout, scan):
+    r = [0] * mb.IR_COUNT
+    r[mb.IR_MAP_VERSION], r[mb.IR_T1_CM], r[mb.IR_T2_CM] = 1, int(t1 * 100), int(t2 * 100)
+    r[mb.IR_QIN], r[mb.IR_QPUMP], r[mb.IR_QOUT] = int(qin * 1000), int(qpump * 1000), int(qout * 1000)
+    r[mb.IR_VALVE_IN], r[mb.IR_PUMP_ON], r[mb.IR_VALVE_OUT], r[mb.IR_PUMP_ENABLE] = 1, int(qpump > 0), 1, 1
+    r[mb.IR_HH_CM], r[mb.IR_SCAN], r[mb.IR_CLOCK_HI], r[mb.IR_CLOCK_LO] = 1350, scan, int(t) >> 16, int(t) & 0xFFFF
+    return r
+
+
+INV = {"C1": "SN-1", "C2": "SN-2", "C3": "SN-3"}
+
+
+def _reefer(cid, temp, sp, ts):
+    return {"schema": "reefer_v1", "container_id": cid, "unit_serial": INV[cid], "temp_c": temp, "setpoint_c": sp,
+            "power": True, "compressor": False, "ts": ts, "seq": 1}
+
+
+def synthetic():
+    """Two consistent polls 60 s apart: T1 rising at 0.7 m3/s with the pump off."""
+    snap = {"A": {"registers": _regs(1000, 10.0, 6.0, 0.7, 0.0, 0.8, 5),
+                  "reefers": {c: _reefer(c, sp, sp, 990) for c, sp in (("C1", -18.0), ("C2", 4.0), ("C3", 4.0))},
+                  "window": [1000, 1000]},
+            "B": {"registers": _regs(1060, 10.0 + 0.7 * 60 / 400, 6.0 - 0.8 * 60 / 800, 0.7, 0.0, 0.8, 35),
+                  "reefers": {c: _reefer(c, sp, sp, 1050) for c, sp in (("C1", -18.0), ("C2", 4.0), ("C3", 4.0))},
+                  "window": [1060, 1060]}}
+    stale = copy.deepcopy(snap)
+    for p, t in (("A", 400), ("B", 460)):
+        stale[p]["registers"][mb.IR_CLOCK_LO] = t
+        for b in stale[p]["reefers"].values():
+            b["ts"] = t - 10
+    return snap, stale
+
+
+def coll_for(cond, place=None):
+    snap, stale = synthetic()
+    place = place or {"timeout_reefer": "C2", "misattributed_source": "C1", "misattributed_slot": "C2", "spoofed_reefer": "C3"}
+    polls = {p: faults.transform(cond, p, snap, stale, place) for p in ("A", "B")}
+    return {"polls": polls, "window": {p: snap[p]["window"] for p in ("A", "B")}}
+
+
+class Gates(unittest.TestCase):
+    def test_clean_admitted_by_both(self):
+        c = coll_for("clean")
+        self.assertTrue(gates.syntactic(c, INV)[0])
+        self.assertTrue(gates.consistency(c, INV, 30.0)[0])
+
+    def test_loud_faults_rejected_by_both(self):
+        for cond in faults.LOUD:
+            c = coll_for(cond)
+            self.assertFalse(gates.syntactic(c, INV)[0], cond)
+            self.assertFalse(gates.consistency(c, INV, 30.0)[0], cond)
+
+    def test_replay_fails_freshness(self):
+        ok, why = gates.syntactic(coll_for("replay"), INV)
+        self.assertFalse(ok)
+        self.assertIn("NOT_FRESH", why)
+
+    def test_misattribution_and_spoof_pass_syntax_fail_consistency(self):
+        for cond in ("misattributed", "spoofed"):
+            c = coll_for(cond)
+            self.assertTrue(gates.syntactic(c, INV)[0], cond)
+            self.assertFalse(gates.consistency(c, INV, 30.0)[0], cond)
+
+    def test_reefer_misattribution_caught_by_inventory(self):
+        c = coll_for("misattributed")
+        for p in ("A", "B"):
+            c["polls"][p]["registers"] = synthetic()[0][p]["registers"]      # tank telemetry clean
+        ok, why = gates.consistency(c, INV, 30.0)
+        self.assertFalse(ok)
+        self.assertIn("INVENTORY_MISMATCH", why)
+
+    def test_placement_deterministic(self):
+        ids = ["C1", "C2", "C3", "C4"]
+        self.assertEqual(faults.placement(7, "x", 0, ids), faults.placement(7, "x", 0, ids))
+        p = faults.placement(7, "x", 0, ids)
+        self.assertNotEqual(p["misattributed_source"], p["misattributed_slot"])
+
+
+class Features(unittest.TestCase):
+    def test_extract_has_every_feature(self):
+        snap, _ = synthetic()
+        f = extract(snap, {"ambient": 30.0, "restart_s": 300}, 13.5, {"C1": -18.0, "C2": 4.0, "C3": 4.0})
+        self.assertEqual(set(f), set(FEATURES))
+        self.assertAlmostEqual(f["t1_rate_m_per_min"], 0.7 * 60 / 400, places=2)
+        self.assertEqual(f["reefer_setpoint_mismatch"], 0)
+
+
+class Plan(unittest.TestCase):
+    def test_plan_is_deterministic_and_balanced(self):
+        a, b = create_plan(5, 16), create_plan(5, 16)
+        self.assertEqual(plan_digest(a), plan_digest(b))
+        self.assertEqual(sum(c["incident"] == "interlock_override" for c in a), 8)
+        self.assertEqual(sum(c["persistent"] for c in a), 8)
+        self.assertEqual(sum("legit_change_at" in c for c in a), 8)
+
+
+if __name__ == "__main__":
+    unittest.main()
