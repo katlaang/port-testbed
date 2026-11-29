@@ -205,9 +205,9 @@ class Registration(unittest.TestCase):
 
 
 class Stage3(unittest.TestCase):
-    def test_stage3_registration_matches_its_tag(self):
-        """Stage 3 ran from the code at tag stage3-registered; later fixes (atomic crane I/O) change
-        shared modules, so the registered digests are checked against that tag."""
+    def test_stage3_registration_matches_its_commit(self):
+        """Stage 3 ran from the code at its registration commit 51e892e; later fixes (atomic crane I/O)
+        change shared modules, so the registered digests are checked against that commit."""
         import hashlib
         import json
         import subprocess
@@ -215,10 +215,10 @@ class Stage3(unittest.TestCase):
         proto = json.loads(open("protocol_stage3.json").read())
         try:
             for name in LOCKED:
-                blob = subprocess.run(["git", "show", f"stage3-registered:{name}"], capture_output=True, check=True).stdout
+                blob = subprocess.run(["git", "show", f"51e892e:{name}"], capture_output=True, check=True).stdout
                 self.assertEqual(hashlib.sha256(blob).hexdigest(), proto["code_sha256"][name], name)
         except (subprocess.CalledProcessError, FileNotFoundError):
-            self.skipTest("git history with tag stage3-registered not available")
+            self.skipTest("git history with commit 51e892e not available")
 
     def test_noise_is_deterministic_and_off_by_default(self):
         import noise

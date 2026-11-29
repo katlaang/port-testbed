@@ -20,8 +20,8 @@ hoist start or stop could combine a new speed with the previous current.
 A stress test (unit test `AtomicCraneIO`) publishes alternating hoisting and idle samples as fast
 as possible while reading; with the fix no read combines values from different samples.
 
-Stage 3's registered results are not changed. Stage 3 remains reproducible from the tag
-`stage3-registered`.
+Stage 3's registered results are not changed. Stage 3 remains reproducible from its
+registration commit 51e892e.
 
 ## Design
 
