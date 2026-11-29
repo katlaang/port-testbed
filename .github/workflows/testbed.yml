@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: 'smoke (excluded), stage1, train, stage2, evaluate2, stage3train, train3, stage3test, evaluate3'
+        description: 'smoke (excluded), stage1, train, stage2, evaluate2, stage3train, train3, stage3test, evaluate3, diagnose3'
         default: 'smoke'
       run_id:
         description: 'train: the stage1 run id; evaluate2: the stage2 run id'
@@ -277,3 +277,27 @@ jobs:
           git commit -m "stage 3: registered result (run ${{ github.run_id }})"
           git pull --rebase origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}
+
+  diagnose3:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.stage == 'diagnose3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage3test-raw-shard-*
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/raw
+          merge-multiple: true
+      - name: Read-only diagnostic of clean rejections
+        run: python diagnose_stage3.py "$RUNNER_TEMP/raw/stage3-test"
