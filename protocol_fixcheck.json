@@ -1,5 +1,5 @@
 {
- "study": "PORT-FIXCHECK-20261129",
+ "study": "PORT-FIXCHECK-20261129-R2",
  "plan_seed": 20261214,
  "configurations": 30,
  "repeats": 3,
@@ -8,8 +8,8 @@
  "speed": 200.0,
  "plan_sha256": "54e3199ab1c55b38eec397d0e9788bb6429185b5b8e588132062f6ba8e3427fa",
  "code_sha256": {
-  "evaluate_fixcheck.py": "72cc11ebacd10f55000a9f1a9c4eb19e638bac4d405bc4e802cf1c0ae9bbe392",
-  "opcua_crane.py": "4d550010100fef8cb530f48b5c7a8643fc9c818178086ab9e503951cc09116de",
+  "evaluate_fixcheck.py": "88ae12130a630f7fcd982c1a5f9f7bd7228e9724777ef29c31f75489e8a24419",
+  "opcua_crane.py": "07195038e05c65c3d47b5fb1101d6e81490fc78ff38abb8eb874bbf2ebcb97b9",
   "collector.py": "c2d8fa780eaafe157acd0a9b6060d4ff7520805447cca84e64b205861be2bfdd",
   "collector_v3.py": "fc4c2c0679cab7b7051a53d35f0c589468adf45bdf4fa4999eb4f95ab954f840",
   "gates_v3.py": "a73ecace6c4df9f865157a4fff5ac497cf51b42bbf8a023babb01d915e1696e8",

@@ -310,6 +310,7 @@ class AtomicCraneIO(unittest.TestCase):
         t = th.Thread(target=pub)
         t.start()
         torn = total = 0
+        seen = set()
         end = time.time() + 3
         try:
             while time.time() < end:
@@ -317,12 +318,15 @@ class AtomicCraneIO(unittest.TestCase):
                 if r and "STS1" in r:
                     c = r["STS1"]
                     total += 1
-                    torn += abs(c["MotorCurrent_A"] - (50 + 20 * c["Load_t"] * abs(c["HoistSpeed_mps"]))) > 50
+                    seen.add(c["HoistSpeed_mps"])
+                    self.assertEqual(c["Load_t"], 30.0)          # the server really publishes
+                    torn += c["MotorCurrent_A"] != 50 + 20 * 30.0 * abs(c["HoistSpeed_mps"])
         finally:
             stop.set()
             t.join()
             srv.stop()
         self.assertGreater(total, 20)
+        self.assertEqual(seen, {0.0, 1.0})                       # both sample kinds were read
         self.assertEqual(torn, 0)
 
 

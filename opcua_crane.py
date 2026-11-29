@@ -133,9 +133,12 @@ class CraneServer:
             aspace = self.server.iserver.aspace
 
             async def write_atomic():
-                # No await between node updates: a Read request cannot interleave with this sample.
+                # Address-space writes only suspend for datachange subscriptions, which this server
+                # has none of, so no Read request can interleave with this sample.
                 for key, val in rows:
-                    aspace.write_attribute_value(self.vars[key].nodeid, ua.AttributeIds.Value, _dv(val, t))
+                    status = await aspace.write_attribute_value(self.vars[key].nodeid, ua.AttributeIds.Value, _dv(val, t))
+                    if not status.is_good():
+                        raise RuntimeError(f"crane write refused for {key}: {status}")
             self.L.run(write_atomic())
             return
 
