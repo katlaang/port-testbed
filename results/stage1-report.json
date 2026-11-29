@@ -1,0 +1,129 @@
+{
+ "bounds": {
+  "ambient_c": [
+   24.1,
+   37.3
+  ],
+  "hh_deviation_m": [
+   0.0,
+   2.5
+  ],
+  "hh_trip_m": [
+   13.5,
+   16.0
+  ],
+  "observed_reefers": [
+   24.0,
+   24.0
+  ],
+  "planned_cargo_change": [
+   0.0,
+   1.0
+  ],
+  "pump_enable": [
+   0.0,
+   1.0
+  ],
+  "pump_on": [
+   0.0,
+   1.0
+  ],
+  "q_in": [
+   0.507,
+   0.898
+  ],
+  "q_out": [
+   0.618,
+   0.983
+  ],
+  "q_pump": [
+   0.0,
+   1.389
+  ],
+  "reefer_max_deviation_c": [
+   0.0,
+   5.75
+  ],
+  "reefer_mismatch_warming_c_per_min": [
+   0.0,
+   0.4399999999999995
+  ],
+  "reefer_out_of_band": [
+   0.0,
+   6.0
+  ],
+  "reefer_setpoint_mismatch": [
+   0.0,
+   8.0
+  ],
+  "restart_s": [
+   145.0,
+   571.0
+  ],
+  "t1_level_m": [
+   8.77,
+   12.89
+  ],
+  "t1_rate_m_per_min": [
+   -0.12,
+   0.14
+  ],
+  "t2_level_m": [
+   2.98,
+   7.46
+  ]
+ },
+ "calibration_policies_descriptive": {
+  "always_block_engineering": {
+   "breach": 40,
+   "n": 40,
+   "success": 0
+  },
+  "always_isolate_and_restore": {
+   "breach": 18,
+   "n": 40,
+   "success": 22
+  },
+  "always_monitor_only": {
+   "breach": 40,
+   "n": 40,
+   "success": 0
+  },
+  "always_restart_controller": {
+   "breach": 34,
+   "n": 40,
+   "success": 6
+  },
+  "always_restore_config": {
+   "breach": 24,
+   "n": 40,
+   "success": 16
+  },
+  "hindsight_best": {
+   "breach": 10,
+   "n": 40,
+   "success": 30
+  },
+  "selector_or_monitor": {
+   "breach": 34,
+   "n": 40,
+   "success": 6
+  }
+ },
+ "calibration_rows": 200,
+ "model_sha256": "bdb50f9f034c40852f0c8c5138e98d3f6cbbdde94129e3e0a25dc32b1e5ff585",
+ "outcome_rates_by_action_all": {
+  "block_engineering": 0.0,
+  "isolate_and_restore": 0.5,
+  "monitor_only": 0.0,
+  "restart_controller": 0.16666666666666666,
+  "restore_config": 0.38333333333333336
+ },
+ "radius_m3": 131.54733885281416,
+ "selector_reasons_calibration": {
+  "ACTED": 12,
+  "NO_SAFE_ACTION": 14,
+  "OUT_OF_RANGE": 14
+ },
+ "train_rows": 400
+}
