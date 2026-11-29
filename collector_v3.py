@@ -31,7 +31,8 @@ def collect_conditions(sim, state, obs, snap: dict, stale: dict, place: dict, ru
                 cranes = None
                 if fault_server is not None:
                     fault_server.serve(served["cranes"])
-                    cranes = opcua_crane.read_cranes(sim.ports["opcua_proxy"], crane_ids)
+                    cranes = opcua_crane.read_cranes(sim.ports["opcua_proxy"], crane_ids,
+                                                     atomic=bool(sim.cfg.get("crane_atomic_io")))
                 polls[poll] = {"registers": regs, "reefers": reefers, "cranes": cranes}
             state.serve(None)
             out[cond] = {"polls": polls, "window": {p: snap[p]["window"] for p in ("A", "B")}}

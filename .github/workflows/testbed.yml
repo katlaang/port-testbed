@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: 'smoke (excluded), stage1, train, stage2, evaluate2, stage3train, train3, stage3test, evaluate3, diagnose3'
+        description: 'smoke (excluded), stage1, train, stage2, evaluate2, stage3train, train3, stage3test, evaluate3, diagnose3, fixcheck'
         default: 'smoke'
       run_id:
         description: 'train: the stage1 run id; evaluate2: the stage2 run id'
@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -301,3 +303,54 @@ jobs:
           merge-multiple: true
       - name: Read-only diagnostic of clean rejections
         run: python diagnose_stage3.py "$RUNNER_TEMP/raw/stage3-test"
+
+  fixcheck:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.stage == 'fixcheck'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Registered confirmation run (one shard)
+        run: python run_fixcheck.py --shard ${{ matrix.shard }} --shards 6 --output results/fixcheck/shard-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixcheck-raw-shard-${{ matrix.shard }}
+          path: results/fixcheck/
+          retention-days: 90
+
+  fixcheck-score:
+    needs: fixcheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fixcheck-raw-shard-*
+          path: ${{ runner.temp }}/fixcheck
+          merge-multiple: true
+      - name: Score the confirmation run as registered
+        run: |
+          python evaluate_fixcheck.py --records "$RUNNER_TEMP/fixcheck" --output results/fixcheck-result.json
+          git config user.name katlaang
+          git config user.email katlaang@users.noreply.github.com
+          git add results/fixcheck-result.json
+          git commit -m "confirmation run: atomic crane I/O result (run ${{ github.run_id }})"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
