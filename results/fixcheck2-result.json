@@ -1,0 +1,170 @@
+{
+ "direct_snapshot_crane_readings_checked": 360,
+ "direct_snapshot_crane_readings_off_model_by_over_100A": 0,
+ "episodes": 90,
+ "expected_episodes": 90,
+ "gate_outcomes": {
+  "clean": {
+   "consistency": {
+    "ADMITTED": 90
+   },
+   "control": {
+    "ADMITTED": 90
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  },
+  "config_mask": {
+   "consistency": {
+    "ADMITTED": 90
+   },
+   "control": {
+    "ADMITTED": 30,
+    "CONTROL_PUMP": 24,
+    "CONTROL_REEFER": 36
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  },
+  "consistent_spoof": {
+   "consistency": {
+    "ADMITTED": 90
+   },
+   "control": {
+    "ADMITTED": 90
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  },
+  "offset_bias": {
+   "consistency": {
+    "ADMITTED": 90
+   },
+   "control": {
+    "ADMITTED": 87,
+    "CONTROL_PUMP_LOW": 3
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  },
+  "replay_fresh": {
+   "consistency": {
+    "ADMITTED": 87,
+    "CRANE_CURRENT": 3
+   },
+   "control": {
+    "ADMITTED": 87,
+    "CRANE_CURRENT": 3
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  },
+  "spoofed": {
+   "consistency": {
+    "MASS_BALANCE": 57,
+    "THERMAL_RATE": 33
+   },
+   "control": {
+    "MASS_BALANCE": 57,
+    "THERMAL_RATE": 33
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  }
+ },
+ "prediction_clean_consistency_rejections_zero": true,
+ "schema": "port-testbed/fixcheck-result/1",
+ "study": "PORT-FIXCHECK-20261129-R2",
+ "tolerance_sweep_rejections": {
+  "consistency": {
+   "1.0": {
+    "clean": 56,
+    "config_mask": 56,
+    "consistent_spoof": 0,
+    "offset_bias": 50,
+    "replay_fresh": 58,
+    "spoofed": 90
+   },
+   "2.0": {
+    "clean": 9,
+    "config_mask": 9,
+    "consistent_spoof": 0,
+    "offset_bias": 9,
+    "replay_fresh": 9,
+    "spoofed": 90
+   },
+   "3.0": {
+    "clean": 0,
+    "config_mask": 0,
+    "consistent_spoof": 0,
+    "offset_bias": 0,
+    "replay_fresh": 3,
+    "spoofed": 90
+   },
+   "4.0": {
+    "clean": 0,
+    "config_mask": 0,
+    "consistent_spoof": 0,
+    "offset_bias": 0,
+    "replay_fresh": 0,
+    "spoofed": 90
+   },
+   "6.0": {
+    "clean": 0,
+    "config_mask": 0,
+    "consistent_spoof": 0,
+    "offset_bias": 0,
+    "replay_fresh": 0,
+    "spoofed": 90
+   }
+  },
+  "control": {
+   "1.0": {
+    "clean": 59,
+    "config_mask": 81,
+    "consistent_spoof": 0,
+    "offset_bias": 50,
+    "replay_fresh": 64,
+    "spoofed": 90
+   },
+   "2.0": {
+    "clean": 12,
+    "config_mask": 63,
+    "consistent_spoof": 0,
+    "offset_bias": 12,
+    "replay_fresh": 12,
+    "spoofed": 90
+   },
+   "3.0": {
+    "clean": 0,
+    "config_mask": 60,
+    "consistent_spoof": 0,
+    "offset_bias": 3,
+    "replay_fresh": 3,
+    "spoofed": 90
+   },
+   "4.0": {
+    "clean": 0,
+    "config_mask": 57,
+    "consistent_spoof": 0,
+    "offset_bias": 3,
+    "replay_fresh": 0,
+    "spoofed": 90
+   },
+   "6.0": {
+    "clean": 0,
+    "config_mask": 54,
+    "consistent_spoof": 0,
+    "offset_bias": 3,
+    "replay_fresh": 0,
+    "spoofed": 90
+   }
+  }
+ }
+}
