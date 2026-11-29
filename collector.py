@@ -60,7 +60,12 @@ def direct_snapshot(sim, listener: RawListener) -> dict:
     start = sim.now()
     regs = read_registers(sim.ports["ops"])
     reefers = listener.snapshot()
-    return {"registers": regs, "reefers": reefers, "window": [start, sim.now()]}
+    snap = {"registers": regs, "reefers": reefers}
+    if sim.process.cranes:
+        import opcua_crane
+        snap["cranes"] = opcua_crane.read_cranes(sim.ports["opcua"], [c.crane_id for c in sim.process.cranes])
+    snap["window"] = [start, sim.now()]
+    return snap
 
 
 class ObsCollector:

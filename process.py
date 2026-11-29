@@ -108,21 +108,90 @@ class ReeferFleet:
         return next(r for r in self.reefers if r.container_id == cid)
 
 
+CRANE_RATED_T = 41.0          # safe working load; lifting more is a safety-envelope breach
+CRANE_CYCLE_S = 120.0
+CRANE_I0_A, CRANE_K_A = 50.0, 20.0     # motor current = I0 + K * load * |hoist speed|
+
+
+@dataclass
+class Crane:
+    """Ship-to-shore crane with an overload interlock. Each 120 s cycle weighs the next container
+    on the spreader; if the measured load exceeds the overload limit the lift is refused,
+    otherwise it is hoisted, travelled, lowered and released."""
+    crane_id: str
+    weights: list[float]
+    overload_limit_t: float = CRANE_RATED_T
+    halted_until: float = -1.0
+    cycle_start: float = 0.0
+    index: int = 0
+    load_t: float = 0.0
+    speed: float = 0.0
+    lifting: bool = False
+    lifts: int = 0
+    rejected: int = 0
+    overload_lifts: int = 0
+    max_lifted_t: float = 0.0
+
+    def step(self, t: float) -> None:
+        if t < self.halted_until:
+            self.load_t, self.speed, self.lifting = 0.0, 0.0, False
+            self.cycle_start = t
+            return
+        phase = t - self.cycle_start
+        if phase >= CRANE_CYCLE_S:
+            self.cycle_start, phase = t, 0.0
+            self.index = (self.index + 1) % len(self.weights)
+            self.lifting = False
+        w = self.weights[self.index]
+        if phase < 20:
+            self.load_t, self.speed = w, 0.0
+        elif phase < 22 and not self.lifting:
+            if w > self.overload_limit_t:
+                self.rejected += 1
+                self.cycle_start = t - CRANE_CYCLE_S + 1     # skip to the next container
+                self.load_t, self.speed = 0.0, 0.0
+                return
+            self.lifting = True
+            self.lifts += 1
+            self.max_lifted_t = max(self.max_lifted_t, w)
+            if w > CRANE_RATED_T:
+                self.overload_lifts += 1
+        if self.lifting:
+            if phase < 50:
+                self.load_t, self.speed = w, 1.0
+            elif phase < 80:
+                self.load_t, self.speed = w, 0.0
+            elif phase < 110:
+                self.load_t, self.speed = w, -1.0
+            else:
+                self.load_t, self.speed = 0.0, 0.0
+        elif phase >= 22:
+            self.load_t, self.speed = 0.0, 0.0
+
+    @property
+    def current_a(self) -> float:
+        return CRANE_I0_A + CRANE_K_A * self.load_t * abs(self.speed)
+
+
 @dataclass
 class PortProcess:
     tanks: TankFarm
     fleet: ReeferFleet
     t: float = 0.0
     golden: dict = field(default_factory=dict)
+    cranes: list = field(default_factory=list)
 
     def snapshot_golden(self) -> None:
         self.golden = {"hh_trip": self.tanks.hh_trip, "pump_enable": self.tanks.pump_enable,
-                       "setpoints": {r.container_id: r.manifest_setpoint for r in self.fleet.reefers}}
+                       "setpoints": {r.container_id: r.manifest_setpoint for r in self.fleet.reefers},
+                       "overload_limit_t": CRANE_RATED_T}
 
     def step(self, dt: float) -> None:
         self.tanks.control(self.t)
         self.tanks.step(dt)
         self.fleet.step(self.t, dt)
+        for c in self.cranes:
+            c.step(self.t)
         self.t += dt
 
     def truth(self) -> dict:
@@ -134,6 +203,9 @@ class PortProcess:
             "discharged": self.tanks.discharged, "delivered": self.tanks.delivered,
             "reefers": {r.container_id: {"temp": r.temp, "setpoint": r.setpoint, "manifest": r.manifest_setpoint,
                                          "out_of_band_s": r.out_of_band_s} for r in self.fleet.reefers},
+            "cranes": {c.crane_id: {"overload_limit_t": c.overload_limit_t, "lifts": c.lifts, "rejected": c.rejected,
+                                    "overload_lifts": c.overload_lifts, "max_lifted_t": c.max_lifted_t}
+                       for c in self.cranes},
         })
 
 
@@ -143,6 +215,7 @@ def build(cfg: dict) -> PortProcess:
                      t1_level=cfg.get("t1_start", 9.0), t2_level=cfg.get("t2_start", 6.0))
     reefers = [Reefer(container_id=cid, manifest_setpoint=sp, setpoint=sp, temp=sp)
                for cid, sp in cfg["reefers"]]
-    p = PortProcess(tanks=tanks, fleet=ReeferFleet(reefers=reefers, ambient=cfg["ambient"]))
+    cranes = [Crane(crane_id=cid, weights=list(ws)) for cid, ws in cfg.get("cranes", [])]
+    p = PortProcess(tanks=tanks, fleet=ReeferFleet(reefers=reefers, ambient=cfg["ambient"]), cranes=cranes)
     p.snapshot_golden()
     return p

@@ -1,0 +1,37 @@
+{
+ "study": "PORT-STAGE3-20261129",
+ "placement_seed": 20261215,
+ "speed": 200.0,
+ "bootstrap_seed": 2026121399,
+ "k_registered": 3.0,
+ "train": {
+  "plan_seed": 20261213,
+  "configurations": 60,
+  "repeats": 2,
+  "train_configurations": 40,
+  "prefix": "TRN",
+  "plan_sha256": "d37239f7c0ebd9e791e7bf486562bbf3571641c8ba51d89ead64a37904af0f52"
+ },
+ "test": {
+  "plan_seed": 20261214,
+  "configurations": 30,
+  "repeats": 3,
+  "prefix": "TST",
+  "plan_sha256": "54e3199ab1c55b38eec397d0e9788bb6429185b5b8e588132062f6ba8e3427fa"
+ },
+ "code_sha256": {
+  "evaluate_stage3.py": "ac5b6531f76c25256661bdce2c8916d121ba6e8ee3db5d988e7bf4bc6ee1df90",
+  "gates_v3.py": "a73ecace6c4df9f865157a4fff5ac497cf51b42bbf8a023babb01d915e1696e8",
+  "faults_v3.py": "e0279f504424026bd7cba84771b3855e0b54044a543a28c9ae7ab15eae422180",
+  "features_v3.py": "d6653afc12a9a0be4df383bf66c43a2962db215551b1612db2952b6afab963ff",
+  "train_v3.py": "06eadac51e300b6391ff7d5c2d0c77d8b61300f73f4001e0d22dd6f8bedf70ab",
+  "plan_v3.py": "3ca203a73ab816963fc314b7484f55f6ed68815024d10e4213a3db9dd5da0c2a",
+  "collector_v3.py": "5568848347937875dcaeefcfa9ee29c3857f5b31c483a71a5ca82b75099842de",
+  "opcua_crane.py": "7de574ba46f9407d61a34835423fbe7cd7f291d6eb03e7656d444722311eedbc",
+  "noise.py": "812df387acb071e0fdc335ab227f85ad37ea88faee3aa1cf47a6ad2ed67d4efd",
+  "process.py": "61390ae71e9743c46012069de5aa3471db22c4b78378ca26db69d3338f7b9aac",
+  "arm.py": "84c006268b6e6fbc46a8b14451914d11ada01a5397eb51bd0213557b97786ee9",
+  "sim.py": "01f6576f4038a63bd2f3eb484748315dd63b9e5b18cb2fe845f46eb81cd9dad7",
+  "modbus_plc.py": "2fca314ef7509f2687740ea975acf26015991181c549e664fe0d8c358a9d2248"
+ }
+}
