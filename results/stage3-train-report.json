@@ -1,0 +1,135 @@
+{
+ "bounds": {
+  "ambient_c": [
+   24.0,
+   37.7
+  ],
+  "crane_limit_deviation_t": [
+   0.0,
+   24.0
+  ],
+  "crane_max_load_t": [
+   14.74752763998892,
+   49.43977198298887
+  ],
+  "hh_deviation_m": [
+   0.0,
+   2.5
+  ],
+  "planned_cargo_change": [
+   0.0,
+   1.0
+  ],
+  "pump_enable": [
+   0.0,
+   1.0
+  ],
+  "pump_on": [
+   0.0,
+   1.0
+  ],
+  "q_in": [
+   0.501,
+   0.886
+  ],
+  "q_out": [
+   0.609,
+   0.995
+  ],
+  "q_pump": [
+   0.0,
+   1.415
+  ],
+  "reefer_max_deviation_c": [
+   0.14999999999999858,
+   5.27
+  ],
+  "reefer_mismatch_frac": [
+   0.0,
+   0.2916666666666667
+  ],
+  "reefer_mismatch_warming_c_per_min": [
+   -0.3799999999999999,
+   1.3600000000000003
+  ],
+  "reefer_out_of_band_frac": [
+   0.0,
+   0.25
+  ],
+  "restart_s": [
+   130.0,
+   583.0
+  ],
+  "t1_level_m": [
+   9.6,
+   12.39
+  ],
+  "t1_rate_m_per_min": [
+   -0.16,
+   0.13
+  ],
+  "t2_level_m": [
+   2.9,
+   8.04
+  ]
+ },
+ "calibration_policies_descriptive": {
+  "always_block_engineering": {
+   "breach": 40,
+   "n": 40,
+   "success": 0
+  },
+  "always_isolate_and_restore": {
+   "breach": 28,
+   "n": 40,
+   "success": 12
+  },
+  "always_monitor_only": {
+   "breach": 38,
+   "n": 40,
+   "success": 0
+  },
+  "always_restart_controller": {
+   "breach": 30,
+   "n": 40,
+   "success": 10
+  },
+  "always_restore_config": {
+   "breach": 30,
+   "n": 40,
+   "success": 10
+  },
+  "hindsight_best": {
+   "breach": 22,
+   "n": 40,
+   "success": 18
+  },
+  "rule": {
+   "breach": 22,
+   "n": 40,
+   "success": 18
+  },
+  "selector_or_monitor": {
+   "breach": 32,
+   "n": 40,
+   "success": 6
+  }
+ },
+ "calibration_rows": 200,
+ "model_sha256": "aed4a15552a36788c1fa19d3fea93ff17dbe4c7314c8a69bafc615d2d156643b",
+ "radius_m3": 105.22676058802324,
+ "rows_without_usable_telemetry": 0,
+ "selector_reasons_calibration": {
+  "ACTED": 6,
+  "NO_SAFE_ACTION": 18,
+  "OUT_OF_RANGE": 16
+ },
+ "success_rate_by_action_all": {
+  "block_engineering": 0.0,
+  "isolate_and_restore": 0.36666666666666664,
+  "monitor_only": 0.0,
+  "restart_controller": 0.2,
+  "restore_config": 0.26666666666666666
+ },
+ "train_rows": 400
+}
