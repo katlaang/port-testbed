@@ -148,3 +148,26 @@ it reads only configuration values.
 * A simple configuration-deviation rule beat both the learned selector and the fixed runbook
   on clean telemetry, but its dependence on configuration read-backs is exactly what masking and
   fresh replay attack.
+
+## Fix for the torn reads, and confirmation runs
+
+The crane server now writes each sample's node values without yielding between them, and the
+collector reads every crane node in one OPC UA Read request (configuration flag
+`crane_atomic_io`; stage 3 is unchanged and reproducible from its registration commit 51e892e,
+which a unit test checks). A stress test reading while samples alternate as fast as possible
+found 175 torn reads in 343 on the old path and 0 in 574 with the fix.
+
+* Confirmation run 1 (registered at f00c8b1, run 46310511504, `results/fixcheck-result.json`)
+  rejected every collection: the first version of the fix did not await its address-space
+  writes, so the crane server never updated, and the first stress test did not detect that.
+  Earlier attempts of the same registration (run 46308866162) failed twice in one shard with
+  "address already in use" because the runner's ports fell in the Linux ephemeral range; the
+  runner was moved below it.
+* Confirmation run 2 (registered at d53f210, run 46311832079, `results/fixcheck2-result.json`):
+  the 90 stage 3 test episodes' monitor-only arms with the corrected fix. Prediction met: the
+  consistency gate at k = 3 rejected none of the 90 clean collections; all 360 direct crane
+  readings checked agreed with the current model. Other conditions at k = 3: crude spoof 90 of
+  90 rejected; configuration masking 0 by the consistency gate and 60 by the control gate (24
+  pump, 36 reefer); offset bias 0 and 3; consistent spoof 0 and 0; fresh replay 3 and 3 (crane
+  current check, none at k = 4). Policy outcomes were not re-scored, because only the
+  monitor-only arms were re-run.

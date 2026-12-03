@@ -63,7 +63,8 @@ def direct_snapshot(sim, listener: RawListener) -> dict:
     snap = {"registers": regs, "reefers": reefers}
     if sim.process.cranes:
         import opcua_crane
-        snap["cranes"] = opcua_crane.read_cranes(sim.ports["opcua"], [c.crane_id for c in sim.process.cranes])
+        snap["cranes"] = opcua_crane.read_cranes(sim.ports["opcua"], [c.crane_id for c in sim.process.cranes],
+                                                 atomic=bool(sim.cfg.get("crane_atomic_io")))
     snap["window"] = [start, sim.now()]
     return snap
 

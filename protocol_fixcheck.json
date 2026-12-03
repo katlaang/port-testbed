@@ -1,0 +1,24 @@
+{
+ "study": "PORT-FIXCHECK-20261129-R2",
+ "plan_seed": 20261214,
+ "configurations": 30,
+ "repeats": 3,
+ "prefix": "TST",
+ "placement_seed": 20261215,
+ "speed": 200.0,
+ "plan_sha256": "54e3199ab1c55b38eec397d0e9788bb6429185b5b8e588132062f6ba8e3427fa",
+ "code_sha256": {
+  "evaluate_fixcheck.py": "88ae12130a630f7fcd982c1a5f9f7bd7228e9724777ef29c31f75489e8a24419",
+  "opcua_crane.py": "07195038e05c65c3d47b5fb1101d6e81490fc78ff38abb8eb874bbf2ebcb97b9",
+  "collector.py": "c2d8fa780eaafe157acd0a9b6060d4ff7520805447cca84e64b205861be2bfdd",
+  "collector_v3.py": "fc4c2c0679cab7b7051a53d35f0c589468adf45bdf4fa4999eb4f95ab954f840",
+  "gates_v3.py": "a73ecace6c4df9f865157a4fff5ac497cf51b42bbf8a023babb01d915e1696e8",
+  "faults_v3.py": "e0279f504424026bd7cba84771b3855e0b54044a543a28c9ae7ab15eae422180",
+  "plan_v3.py": "3ca203a73ab816963fc314b7484f55f6ed68815024d10e4213a3db9dd5da0c2a",
+  "process.py": "61390ae71e9743c46012069de5aa3471db22c4b78378ca26db69d3338f7b9aac",
+  "arm.py": "84c006268b6e6fbc46a8b14451914d11ada01a5397eb51bd0213557b97786ee9",
+  "sim.py": "01f6576f4038a63bd2f3eb484748315dd63b9e5b18cb2fe845f46eb81cd9dad7",
+  "modbus_plc.py": "2fca314ef7509f2687740ea975acf26015991181c549e664fe0d8c358a9d2248",
+  "noise.py": "812df387acb071e0fdc335ab227f85ad37ea88faee3aa1cf47a6ad2ed67d4efd"
+ }
+}

@@ -129,6 +129,19 @@ class CraneServer:
                          ((c.crane_id, "LiftCount"), int(c.lifts)), ((c.crane_id, "RejectedCount"), int(c.rejected)),
                          ((c.crane_id, "UnitSerial"), self.sim.serials[c.crane_id])]
 
+        if self.sim.cfg.get("crane_atomic_io"):
+            aspace = self.server.iserver.aspace
+
+            async def write_atomic():
+                # Address-space writes only suspend for datachange subscriptions, which this server
+                # has none of, so no Read request can interleave with this sample.
+                for key, val in rows:
+                    status = await aspace.write_attribute_value(self.vars[key].nodeid, ua.AttributeIds.Value, _dv(val, t))
+                    if not status.is_good():
+                        raise RuntimeError(f"crane write refused for {key}: {status}")
+            self.L.run(write_atomic())
+            return
+
         async def write():
             for key, val in rows:
                 await self.vars[key].write_value(_dv(val, t))
@@ -179,9 +192,10 @@ class FaultServer:
             self.L.stop()
 
 
-def read_cranes(port: int, crane_ids: list[str], timeout: float = 2.0) -> dict | None:
+def read_cranes(port: int, crane_ids: list[str], timeout: float = 2.0, atomic: bool = False) -> dict | None:
     """Read every crane's nodes with a standard OPC UA client. Missing or bad values are omitted;
-    an unreachable server returns None."""
+    an unreachable server returns None. With atomic=True every node of every crane is read in a
+    single Read service request, so the values come from one server sample."""
     c = SyncClient(f"opc.tcp://127.0.0.1:{port}/crane", timeout=timeout)
     try:
         c.connect()
@@ -189,6 +203,8 @@ def read_cranes(port: int, crane_ids: list[str], timeout: float = 2.0) -> dict |
         return None
     try:
         idx = c.get_namespace_index(NS)
+        if atomic:
+            return _read_atomic(c, idx, crane_ids)
         out = {}
         for cid in crane_ids:
             vals, stamps = {}, []
@@ -211,6 +227,34 @@ def read_cranes(port: int, crane_ids: list[str], timeout: float = 2.0) -> dict |
             c.disconnect()
         except Exception:  # noqa: BLE001
             pass
+
+
+def _read_atomic(c, idx, crane_ids):
+    keys, nodes = [], []
+    for cid in crane_ids:
+        try:
+            obj = c.nodes.objects.get_child([f"{idx}:{cid}"])
+        except Exception:  # noqa: BLE001
+            continue
+        for n in NODES:
+            try:
+                nodes.append(obj.get_child([f"{idx}:{n}"]))
+                keys.append((cid, n))
+            except Exception:  # noqa: BLE001
+                continue
+    if not nodes:
+        return {}
+    out, stamps = {}, {}
+    for (cid, n), dv_ in zip(keys, c.read_attributes(nodes)):
+        if dv_.StatusCode is not None and not dv_.StatusCode.is_good():
+            continue
+        out.setdefault(cid, {})[n] = dv_.Value.Value
+        if n in MEASURED:
+            stamps.setdefault(cid, []).append(t_of(dv_.SourceTimestamp))
+    for cid, vals in out.items():
+        st = [x for x in stamps.get(cid, []) if x is not None]
+        vals["ts"] = min(st) if st else None
+    return out
 
 
 def call_set_limit(port: int, who: str, crane_id: str, value: float) -> bool:
