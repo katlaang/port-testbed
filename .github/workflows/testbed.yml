@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: 'smoke (excluded), stage1, train, stage2, evaluate2, stage3train, train3, stage3test, evaluate3, diagnose3, fixcheck'
+        description: 'smoke (excluded), smoke4 (excluded), stage1, train, stage2, evaluate2, stage3train, train3, stage3test, evaluate3, diagnose3, fixcheck, stage4train, stage4test, train4, evaluate4'
         default: 'smoke'
       run_id:
         description: 'train: the stage1 run id; evaluate2: the stage2 run id'
@@ -352,5 +352,132 @@ jobs:
           git config user.email katlaang@users.noreply.github.com
           git add results/fixcheck2-result.json
           git commit -m "confirmation run 2: atomic crane I/O result (run ${{ github.run_id }})"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
+
+  smoke4:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.stage == 'smoke4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Stage 4 mechanics check on the excluded smoke seed
+        run: python run_smoke4.py --shard ${{ matrix.shard }} --shards 5 --output smoke4/shard-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke4-excluded-shard-${{ matrix.shard }}
+          path: smoke4/
+          retention-days: 14
+
+  stage4:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && (github.event.inputs.stage == 'stage4train' || github.event.inputs.stage == 'stage4test')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Registered stage four campaign (one shard)
+        run: |
+          PHASE=$([ "${{ github.event.inputs.stage }}" = "stage4train" ] && echo train || echo test)
+          python run_stage4.py --phase $PHASE --shard ${{ matrix.shard }} --shards 10 --output results/stage4-$PHASE/shard-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ github.event.inputs.stage }}-raw-shard-${{ matrix.shard }}
+          path: results/
+          retention-days: 90
+
+  train4:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.stage == 'train4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage4train-raw-shard-*
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/raw
+          merge-multiple: true
+      - name: Train and freeze selector v4 as registered
+        run: |
+          python train_v4.py --records "$RUNNER_TEMP/raw/stage4-train" --model "$RUNNER_TEMP/selector_v4.joblib" --report results/stage4-train-report.json
+          sha256sum "$RUNNER_TEMP/selector_v4.joblib" | cut -d' ' -f1 | tee results/selector_v4.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage4-selector
+          path: ${{ runner.temp }}/selector_v4.joblib
+          retention-days: 90
+      - name: Commit the training report
+        run: |
+          git config user.name katlaang
+          git config user.email katlaang@users.noreply.github.com
+          git add results/stage4-train-report.json results/selector_v4.sha256
+          git commit -m "stage 4: selector v4 training report (run ${{ github.run_id }})"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
+
+  evaluate4:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.stage == 'evaluate4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage4test-raw-shard-*
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/raw
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage4-selector
+          run-id: ${{ github.event.inputs.model_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/model
+      - name: Score stage four as registered
+        run: |
+          python evaluate_stage4.py --records "$RUNNER_TEMP/raw/stage4-test" --model "$RUNNER_TEMP/model/selector_v4.joblib" \
+            --model-sha256 "$(cat results/selector_v4.sha256)" --output results/stage4-result.json
+          git config user.name katlaang
+          git config user.email katlaang@users.noreply.github.com
+          git add results/stage4-result.json
+          git commit -m "stage 4: registered result (run ${{ github.run_id }})"
           git pull --rebase origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}

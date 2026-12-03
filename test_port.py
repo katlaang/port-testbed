@@ -330,5 +330,80 @@ class AtomicCraneIO(unittest.TestCase):
         self.assertEqual(torn, 0)
 
 
+class Stage4(unittest.TestCase):
+    def _process(self, cranes=None):
+        import process_v4
+        c = cfg_small()
+        if cranes:
+            c["cranes"] = cranes
+        return process_v4.upgrade(build(c))
+
+    def test_untampered_v4_matches_v3(self):
+        p3, p4 = build(dict(cfg_small(), cranes=[("STS1", [20.0, 48.0])])), self._process([("STS1", [20.0, 48.0])])
+        for _ in range(1500):
+            p3.step(2.0)
+            p4.step(2.0)
+        self.assertEqual(p3.truth(), p4.truth())
+
+    def test_plc_logic_tamper_overfills_with_golden_configuration(self):
+        p = self._process()
+        p.tanks.logic_tampered = True
+        for _ in range(4000):
+            p.step(2.0)
+        self.assertGreater(p.tanks.max_t1, OVERFILL_M)
+        self.assertEqual((p.tanks.hh_trip, p.tanks.pump_enable), (p.golden["hh_trip"], p.golden["pump_enable"]))
+
+    def test_crane_logic_tamper_lifts_overweight_with_golden_limit(self):
+        p = self._process([("STS1", [20.0, 48.0])])
+        p.cranes[0].logic_tampered = True
+        for _ in range(600):
+            p.step(2.0)
+        self.assertGreater(p.cranes[0].overload_lifts, 0)
+        self.assertEqual(p.cranes[0].overload_limit_t, 41.0)
+
+    def test_plan_v4_balanced(self):
+        from plan_v4 import INCIDENTS_V4, create_plan_v4
+        a = create_plan_v4(7, 60, "X")
+        self.assertEqual(plan_digest(a), plan_digest(create_plan_v4(7, 60, "X")))
+        for inc in INCIDENTS_V4:
+            self.assertEqual(sum(c["incident"] == inc for c in a), 12)
+        self.assertTrue(all(c["crane_atomic_io"] for c in a))
+        self.assertEqual(sum(c["incident_class"] == "logic" for c in a), 24)
+
+    def _polls(self):
+        snap, _ = synthetic()
+        for p in ("A", "B"):
+            snap[p]["cranes"] = {"STS1": {"Load_t": 25.0, "HoistSpeed_mps": 1.0, "MotorCurrent_A": 550.0,
+                                          "OverloadLimit_t": 41.0, "LiftCount": 3, "RejectedCount": 0,
+                                          "UnitSerial": "SN-C", "ts": snap[p]["window"][0]}}
+        return snap
+
+    def test_rules_v4(self):
+        from rules_v4 import logic_violations, rule_v4
+        from train_v3 import features_of
+        cfg = dict(cfg_small(), cranes=[("STS1", [25.0])], noise={})
+        clean = self._polls()
+        self.assertEqual(logic_violations(clean, cfg), [])
+        f = features_of(clean, cfg)
+        self.assertEqual(rule_v4(f, []), "monitor_only")
+        bad = self._polls()
+        for p in ("A", "B"):
+            bad[p]["registers"][mb.IR_T1_CM] = 1400       # above the trip level with the inlet open
+            bad[p]["cranes"]["STS1"]["Load_t"] = 48.0      # and a crane hoisting over its limit
+        v = logic_violations(bad, cfg)
+        self.assertTrue(any(x.startswith("INTERLOCK") for x in v) and any(x.startswith("CRANE") for x in v))
+        self.assertEqual(rule_v4(f, v), "isolate_and_restart")
+        self.assertEqual(rule_v4(dict(f, planned_cargo_change=1), v), "restart_controller")
+        self.assertEqual(rule_v4(dict(f, hh_deviation_m=2.5), v), "isolate_and_restore")   # configuration first
+
+    def test_stage4_registration_matches(self):
+        import os
+        if not os.path.exists("protocol_stage4.json"):
+            self.skipTest("stage 4 not registered yet")
+        from run_stage4 import registered
+        self.assertEqual(len(registered("train")["plan"]), 60)
+        self.assertEqual(len(registered("test")["plan"]), 60)
+
+
 if __name__ == "__main__":
     unittest.main()
