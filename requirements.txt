@@ -3,3 +3,4 @@ paho-mqtt==2.2.0
 amqtt==0.12.2
 numpy==2.5.3
 scikit-learn==1.7.2
+asyncua==2.1.0

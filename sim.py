@@ -13,10 +13,12 @@ import paho.mqtt.client as mqtt
 from amqtt.broker import Broker
 
 import modbus_plc as mb
+import noise
 from process import build
 
 DT = 2.0                 # process seconds per simulation step
 REEFER_PERIOD = 30.0     # process seconds between reefer reports
+CRANE_PERIOD = 4.0       # process seconds between crane value updates
 RAW_TOPIC, CMD_TOPIC = "port/reefer/raw", "port/reefer/cmd"
 
 
@@ -89,7 +91,8 @@ class ReeferGateway:
                 msgs.append((r.container_id, {
                     "schema": "reefer_v1", "container_id": r.container_id,
                     "unit_serial": self.sim.serials[r.container_id],
-                    "temp_c": round(r.temp, 2), "setpoint_c": round(r.setpoint, 2),
+                    "temp_c": round(r.temp + noise.gauss(self.sim.cfg, f"temp_c:{r.container_id}", t), 2),
+                    "setpoint_c": round(r.setpoint, 2),
                     "power": r.power and t >= self.sim.process.fleet.halted_until,
                     "compressor": r.compressor and t >= self.sim.process.fleet.halted_until,
                     "ts": round(t, 1), "seq": self.seq[r.container_id]}))
@@ -104,14 +107,21 @@ class Sim:
         self.cfg, self.speed = cfg, speed
         self.lock = threading.Lock()
         self.process = build(cfg)
+        ids = [cid for cid, _ in cfg["reefers"]] + [cid for cid, _ in cfg.get("cranes", [])]
         self.serials = {cid: "SN-" + hashlib.sha256(f"{cfg['configuration_id']}|{cid}".encode()).hexdigest()[:10]
-                        for cid, _ in cfg["reefers"]}
-        self.ports = {"ops": base_port, "ews": base_port + 1, "proxy": base_port + 2, "mqtt": base_port + 3}
+                        for cid in ids}
+        self.ports = {"ops": base_port, "ews": base_port + 1, "proxy": base_port + 2, "mqtt": base_port + 3,
+                      "opcua": base_port + 4, "opcua_proxy": base_port + 5}
         self.plc = mb.PLC(self)
         self.servers = [mb.start_server(self.plc, self.ports["ops"], "ops", self.lock),
                         mb.start_server(self.plc, self.ports["ews"], "ews", self.lock)]
         self.broker = Broker_(self.ports["mqtt"])
         self.gateway = ReeferGateway(self, self.ports["mqtt"])
+        self.crane_server = None
+        if self.process.cranes:
+            import opcua_crane
+            self.crane_server = opcua_crane.CraneServer(self, self.ports["opcua"])
+            self.crane_server.publish()
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._run, daemon=True)
 
@@ -120,6 +130,7 @@ class Sim:
 
     def _run(self):
         next_pub = 0.0
+        next_crane = 0.0
         wall_step = DT / self.speed
         deadline = time.monotonic()
         while not self._stop.is_set():
@@ -130,6 +141,9 @@ class Sim:
             if t >= next_pub:
                 self.gateway.publish_all()
                 next_pub = t + REEFER_PERIOD
+            if self.crane_server is not None and t >= next_crane:
+                self.crane_server.publish()
+                next_crane = t + CRANE_PERIOD
             deadline += wall_step
             delay = deadline - time.monotonic()
             if delay > 0:
@@ -154,4 +168,6 @@ class Sim:
             s.server_close()
         self.gateway.client.loop_stop()
         self.gateway.client.disconnect()
+        if self.crane_server is not None:
+            self.crane_server.stop()
         self.broker.stop()

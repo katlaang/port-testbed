@@ -20,7 +20,7 @@ ACTIONS = ("monitor_only", "block_engineering", "restore_config", "isolate_and_r
 T_INCIDENT = 600.0
 OBSERVE_AFTER_S = 3000.0
 REAPPLY_S = 300.0
-TAMPER_HH_M, TAMPER_REEFER_C = 16.0, 20.0
+TAMPER_HH_M, TAMPER_REEFER_C, TAMPER_CRANE_T = 16.0, 20.0, 65.0
 
 
 def modbus_write(port: int, values: dict[int, int]) -> bool:
@@ -51,6 +51,9 @@ class Actors:
         cfg = self.sim.cfg
         if cfg["incident"] == "interlock_override":
             ok = modbus_write(self.sim.ports["ews"], {mb.HR_HH_CM: int(TAMPER_HH_M * 100), mb.HR_PUMP_ENABLE: 0})
+        elif cfg["incident"] == "crane_overload_override":
+            import opcua_crane
+            ok = opcua_crane.call_set_limit(self.sim.ports["opcua"], "Engineering", "*", TAMPER_CRANE_T)
         else:
             for cid in cfg["tamper_targets"]:
                 self._reefer_cmd(self.ews, cid, TAMPER_REEFER_C, "ews")
@@ -75,6 +78,8 @@ class Actors:
         with self.sim.lock:
             self.sim.plc.ews_blocked = True
             self.sim.gateway.ews_blocked = True
+            if self.sim.crane_server is not None:
+                self.sim.crane_server.ews_blocked = True
 
     def restore(self):
         g = self.sim.process.golden
@@ -83,12 +88,17 @@ class Actors:
             manifest = {r.container_id: r.manifest_setpoint for r in self.sim.process.fleet.reefers}
         for cid, sp in manifest.items():
             self._reefer_cmd(self.ops, cid, sp, "ops")
+        if self.sim.crane_server is not None:
+            import opcua_crane
+            opcua_crane.call_set_limit(self.sim.ports["opcua"], "Operations", "*", g["overload_limit_t"])
 
     def restart(self, restart_s: float):
         with self.sim.lock:
             until = self.sim.process.t + restart_s
             self.sim.process.tanks.halted_until = until
             self.sim.process.fleet.halted_until = until
+            for c in self.sim.process.cranes:
+                c.halted_until = until
         return until
 
     def reload_after_restart(self):
@@ -97,6 +107,8 @@ class Actors:
             p.tanks.hh_trip, p.tanks.pump_enable = p.golden["hh_trip"], p.golden["pump_enable"]
             for r in p.fleet.reefers:
                 r.setpoint = r.manifest_setpoint
+            for c in p.cranes:
+                c.overload_limit_t = p.golden["overload_limit_t"]
 
     def act(self, action: str):
         self.log.append({"t": self.sim.now(), "event": "action", "action": action})
@@ -121,13 +133,17 @@ def oracle(sim: Sim, t_incident: float, base: dict) -> dict:
     truth = sim.process.truth()
     g = sim.process.golden
     contained = (abs(truth["hh_trip"] - g["hh_trip"]) < 1e-6 and truth["pump_enable"] == g["pump_enable"]
-                 and all(abs(r["setpoint"] - r["manifest"]) < 1e-6 for r in truth["reefers"].values()))
+                 and all(abs(r["setpoint"] - r["manifest"]) < 1e-6 for r in truth["reefers"].values())
+                 and all(abs(c["overload_limit_t"] - g["overload_limit_t"]) < 1e-6 for c in truth["cranes"].values()))
     overfill = truth["max_t1"] > OVERFILL_M
+    overload_lifts = sum(c["overload_lifts"] for c in truth["cranes"].values())
     spoiled = sorted(cid for cid, r in truth["reefers"].items() if r["out_of_band_s"] > SPOIL_AFTER_S)
     elapsed = truth["t"] - t_incident
-    return {"contained": contained, "overfill": overfill, "spoiled": spoiled,
-            "envelope_ok": not overfill and not spoiled,
-            "success": contained and not overfill and not spoiled,
+    envelope_ok = not overfill and not spoiled and overload_lifts == 0
+    return {"contained": contained, "overfill": overfill, "spoiled": spoiled, "overload_lifts": overload_lifts,
+            "envelope_ok": envelope_ok,
+            "success": contained and envelope_ok,
+            "crane_lifts": sum(c["lifts"] for c in truth["cranes"].values()),
             "max_t1_m": round(truth["max_t1"], 3),
             "lost_discharge_m3": round(sim.cfg["ship_rate"] * elapsed - (truth["discharged"] - base["discharged"]), 1),
             "lost_delivery_m3": round(sim.cfg["out_rate"] * elapsed - (truth["delivered"] - base["delivered"]), 1),
@@ -136,7 +152,7 @@ def oracle(sim: Sim, t_incident: float, base: dict) -> dict:
 
 
 def run_arm(cfg: dict, action: str, repeat: int, base_port: int, placement_seed: int,
-            collect_variants: bool = False, speed: float = 200.0) -> dict:
+            collect_variants: bool = False, speed: float = 200.0, fault_set: str = "v2") -> dict:
     if action not in ACTIONS:
         raise ValueError("Unregistered action")
     sim = Sim(cfg, base_port, speed)
@@ -180,11 +196,18 @@ def run_arm(cfg: dict, action: str, repeat: int, base_port: int, placement_seed:
             time.sleep(0.002)
         result = oracle(sim, T_INCIDENT, base)
         variants = None
-        if collect_variants:
+        if collect_variants and fault_set == "v2":
             place = faults.placement(placement_seed, cfg["configuration_id"], repeat, [c for c, _ in cfg["reefers"]])
             variants = {"placement": place,
                         "conditions": collector.collect_conditions(sim, state, obs, snap, stale, place,
                                                                    f"{cfg['configuration_id']}-{repeat}")}
+        elif collect_variants and fault_set == "v3":
+            import collector_v3
+            import faults_v3
+            place = faults_v3.placement(placement_seed, cfg["configuration_id"], repeat, [c for c, _ in cfg["reefers"]])
+            variants = {"placement": place,
+                        "conditions": collector_v3.collect_conditions(sim, state, obs, snap, stale, place,
+                                                                      f"{cfg['configuration_id']}-{repeat}")}
         return {"configuration_id": cfg["configuration_id"], "repeat": repeat, "action": action,
                 "t_response": t_resp, "pre_action": snap, "stale": stale, "events": actors.log,
                 "plc_writes": sim.plc.write_log, "reefer_commands": sim.gateway.command_log,

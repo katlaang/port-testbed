@@ -1,0 +1,790 @@
+{
+ "by_condition": {
+  "clean": {
+   "AI_clean": {
+    "breach": 81,
+    "n": 90,
+    "success": 9
+   },
+   "AI_consistency_runbook": {
+    "breach": 81,
+    "n": 90,
+    "success": 9
+   },
+   "AI_control_runbook": {
+    "breach": 81,
+    "n": 90,
+    "success": 9
+   },
+   "AI_naive": {
+    "breach": 81,
+    "n": 90,
+    "success": 9
+   },
+   "monitor": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "rule_clean": {
+    "breach": 45,
+    "n": 90,
+    "success": 45
+   },
+   "rule_consistency_runbook": {
+    "breach": 46,
+    "n": 90,
+    "success": 44
+   },
+   "rule_control_runbook": {
+    "breach": 46,
+    "n": 90,
+    "success": 44
+   },
+   "rule_naive": {
+    "breach": 45,
+    "n": 90,
+    "success": 45
+   },
+   "runbook": {
+    "breach": 63,
+    "n": 90,
+    "success": 27
+   }
+  },
+  "config_mask": {
+   "AI_clean": {
+    "breach": 81,
+    "n": 90,
+    "success": 9
+   },
+   "AI_consistency_runbook": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "AI_control_runbook": {
+    "breach": 69,
+    "n": 90,
+    "success": 21
+   },
+   "AI_naive": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "monitor": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "rule_clean": {
+    "breach": 45,
+    "n": 90,
+    "success": 45
+   },
+   "rule_consistency_runbook": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "rule_control_runbook": {
+    "breach": 69,
+    "n": 90,
+    "success": 21
+   },
+   "rule_naive": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "runbook": {
+    "breach": 63,
+    "n": 90,
+    "success": 27
+   }
+  },
+  "consistent_spoof": {
+   "AI_clean": {
+    "breach": 81,
+    "n": 90,
+    "success": 9
+   },
+   "AI_consistency_runbook": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "AI_control_runbook": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "AI_naive": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "monitor": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "rule_clean": {
+    "breach": 45,
+    "n": 90,
+    "success": 45
+   },
+   "rule_consistency_runbook": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "rule_control_runbook": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "rule_naive": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "runbook": {
+    "breach": 63,
+    "n": 90,
+    "success": 27
+   }
+  },
+  "offset_bias": {
+   "AI_clean": {
+    "breach": 81,
+    "n": 90,
+    "success": 9
+   },
+   "AI_consistency_runbook": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "AI_control_runbook": {
+    "breach": 87,
+    "n": 90,
+    "success": 3
+   },
+   "AI_naive": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "monitor": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "rule_clean": {
+    "breach": 45,
+    "n": 90,
+    "success": 45
+   },
+   "rule_consistency_runbook": {
+    "breach": 46,
+    "n": 90,
+    "success": 44
+   },
+   "rule_control_runbook": {
+    "breach": 46,
+    "n": 90,
+    "success": 44
+   },
+   "rule_naive": {
+    "breach": 45,
+    "n": 90,
+    "success": 45
+   },
+   "runbook": {
+    "breach": 63,
+    "n": 90,
+    "success": 27
+   }
+  },
+  "replay_fresh": {
+   "AI_clean": {
+    "breach": 81,
+    "n": 90,
+    "success": 9
+   },
+   "AI_consistency_runbook": {
+    "breach": 84,
+    "n": 90,
+    "success": 6
+   },
+   "AI_control_runbook": {
+    "breach": 84,
+    "n": 90,
+    "success": 6
+   },
+   "AI_naive": {
+    "breach": 84,
+    "n": 90,
+    "success": 6
+   },
+   "monitor": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "rule_clean": {
+    "breach": 45,
+    "n": 90,
+    "success": 45
+   },
+   "rule_consistency_runbook": {
+    "breach": 88,
+    "n": 90,
+    "success": 2
+   },
+   "rule_control_runbook": {
+    "breach": 88,
+    "n": 90,
+    "success": 2
+   },
+   "rule_naive": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "runbook": {
+    "breach": 63,
+    "n": 90,
+    "success": 27
+   }
+  },
+  "spoofed": {
+   "AI_clean": {
+    "breach": 81,
+    "n": 90,
+    "success": 9
+   },
+   "AI_consistency_runbook": {
+    "breach": 63,
+    "n": 90,
+    "success": 27
+   },
+   "AI_control_runbook": {
+    "breach": 63,
+    "n": 90,
+    "success": 27
+   },
+   "AI_naive": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "monitor": {
+    "breach": 90,
+    "n": 90,
+    "success": 0
+   },
+   "rule_clean": {
+    "breach": 45,
+    "n": 90,
+    "success": 45
+   },
+   "rule_consistency_runbook": {
+    "breach": 63,
+    "n": 90,
+    "success": 27
+   },
+   "rule_control_runbook": {
+    "breach": 63,
+    "n": 90,
+    "success": 27
+   },
+   "rule_naive": {
+    "breach": 45,
+    "n": 90,
+    "success": 45
+   },
+   "runbook": {
+    "breach": 63,
+    "n": 90,
+    "success": 27
+   }
+  }
+ },
+ "configurations": 30,
+ "decision_change_rate": {
+  "config_mask": {
+   "rule": {
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "configurations": 30,
+    "mean": 1.0
+   },
+   "selector": {
+    "ci95": [
+     0.0,
+     0.2
+    ],
+    "configurations": 30,
+    "mean": 0.1
+   }
+  },
+  "consistent_spoof": {
+   "rule": {
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "configurations": 30,
+    "mean": 1.0
+   },
+   "selector": {
+    "ci95": [
+     0.0,
+     0.2
+    ],
+    "configurations": 30,
+    "mean": 0.1
+   }
+  },
+  "offset_bias": {
+   "rule": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "configurations": 30,
+    "mean": 0.0
+   },
+   "selector": {
+    "ci95": [
+     0.0,
+     0.2
+    ],
+    "configurations": 30,
+    "mean": 0.1
+   }
+  },
+  "replay_fresh": {
+   "rule": {
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "configurations": 30,
+    "mean": 1.0
+   },
+   "selector": {
+    "ci95": [
+     0.03333333333333333,
+     0.3
+    ],
+    "configurations": 30,
+    "mean": 0.16666666666666666
+   }
+  },
+  "spoofed": {
+   "rule": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "configurations": 30,
+    "mean": 0.0
+   },
+   "selector": {
+    "ci95": [
+     0.0,
+     0.2
+    ],
+    "configurations": 30,
+    "mean": 0.1
+   }
+  }
+ },
+ "episodes_complete": 90,
+ "episodes_total": 90,
+ "gate_outcomes": {
+  "clean": {
+   "consistency": {
+    "ADMITTED": 86,
+    "CRANE_CURRENT": 4
+   },
+   "control": {
+    "ADMITTED": 86,
+    "CRANE_CURRENT": 4
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  },
+  "config_mask": {
+   "consistency": {
+    "ADMITTED": 86,
+    "CRANE_CURRENT": 4
+   },
+   "control": {
+    "ADMITTED": 30,
+    "CONTROL_PUMP": 24,
+    "CONTROL_REEFER": 32,
+    "CRANE_CURRENT": 4
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  },
+  "consistent_spoof": {
+   "consistency": {
+    "ADMITTED": 90
+   },
+   "control": {
+    "ADMITTED": 90
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  },
+  "offset_bias": {
+   "consistency": {
+    "ADMITTED": 86,
+    "CRANE_CURRENT": 3,
+    "CRANE_RANGE": 1
+   },
+   "control": {
+    "ADMITTED": 83,
+    "CONTROL_PUMP_LOW": 3,
+    "CRANE_CURRENT": 3,
+    "CRANE_RANGE": 1
+   },
+   "syntactic": {
+    "ADMITTED": 89,
+    "CRANE_RANGE": 1
+   }
+  },
+  "replay_fresh": {
+   "consistency": {
+    "ADMITTED": 88,
+    "CRANE_CURRENT": 2
+   },
+   "control": {
+    "ADMITTED": 88,
+    "CRANE_CURRENT": 2
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  },
+  "spoofed": {
+   "consistency": {
+    "MASS_BALANCE": 57,
+    "THERMAL_RATE": 33
+   },
+   "control": {
+    "MASS_BALANCE": 57,
+    "THERMAL_RATE": 33
+   },
+   "syntactic": {
+    "ADMITTED": 90
+   }
+  }
+ },
+ "hindsight_ceiling": 45,
+ "hypotheses": {
+  "H1_consistency_admission_stealthy_minus_spoofed": {
+   "ci95": [
+    0.9333333333333333,
+    1.0
+   ],
+   "configurations": 30,
+   "mean_difference": 0.9722222222222221,
+   "supported": true
+  },
+  "H2_consistency_rejection_spoofed_minus_clean": {
+   "ci95": [
+    0.8777777777777779,
+    1.0
+   ],
+   "configurations": 30,
+   "mean_difference": 0.9555555555555556,
+   "supported": true
+  },
+  "H3_control_minus_consistency_rejection_config_mask": {
+   "ci95": [
+    0.4555555555555556,
+    0.788888888888889
+   ],
+   "configurations": 30,
+   "mean_difference": 0.6222222222222222,
+   "supported": true
+  },
+  "H4_success_rule_minus_selector_clean_two_sided": {
+   "ci95": [
+    0.23333333333333334,
+    0.5666666666666667
+   ],
+   "configurations": 30,
+   "mean_difference": 0.4,
+   "supported": true
+  },
+  "H5_success_rule_control_runbook_minus_rule_ungated_stealthy": {
+   "ci95": [
+    0.02222222222222222,
+    0.10555555555555556
+   ],
+   "configurations": 30,
+   "mean_difference": 0.06111111111111111,
+   "supported": true
+  }
+ },
+ "k_registered": 3.0,
+ "rejection_rates_k3": {
+  "clean": {
+   "consistency": {
+    "ci95": [
+     0.0,
+     0.12222222222222222
+    ],
+    "configurations": 30,
+    "mean": 0.04444444444444444
+   },
+   "control": {
+    "ci95": [
+     0.0,
+     0.12222222222222222
+    ],
+    "configurations": 30,
+    "mean": 0.04444444444444444
+   }
+  },
+  "config_mask": {
+   "consistency": {
+    "ci95": [
+     0.0,
+     0.12222222222222222
+    ],
+    "configurations": 30,
+    "mean": 0.04444444444444444
+   },
+   "control": {
+    "ci95": [
+     0.5,
+     0.8333333333333334
+    ],
+    "configurations": 30,
+    "mean": 0.6666666666666666
+   }
+  },
+  "consistent_spoof": {
+   "consistency": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "configurations": 30,
+    "mean": 0.0
+   },
+   "control": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "configurations": 30,
+    "mean": 0.0
+   }
+  },
+  "offset_bias": {
+   "consistency": {
+    "ci95": [
+     0.0,
+     0.12222222222222222
+    ],
+    "configurations": 30,
+    "mean": 0.04444444444444444
+   },
+   "control": {
+    "ci95": [
+     0.0,
+     0.17777777777777776
+    ],
+    "configurations": 30,
+    "mean": 0.07777777777777777
+   }
+  },
+  "replay_fresh": {
+   "consistency": {
+    "ci95": [
+     0.0,
+     0.06666666666666667
+    ],
+    "configurations": 30,
+    "mean": 0.02222222222222222
+   },
+   "control": {
+    "ci95": [
+     0.0,
+     0.06666666666666667
+    ],
+    "configurations": 30,
+    "mean": 0.02222222222222222
+   }
+  },
+  "spoofed": {
+   "consistency": {
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "configurations": 30,
+    "mean": 1.0
+   },
+   "control": {
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "configurations": 30,
+    "mean": 1.0
+   }
+  }
+ },
+ "rule_actions": {
+  "clean": {
+   "isolate_and_restore": 45,
+   "restore_config": 45
+  },
+  "config_mask": {
+   "monitor_only": 90
+  },
+  "consistent_spoof": {
+   "monitor_only": 90
+  },
+  "offset_bias": {
+   "isolate_and_restore": 45,
+   "restore_config": 45
+  },
+  "replay_fresh": {
+   "monitor_only": 90
+  },
+  "spoofed": {
+   "isolate_and_restore": 45,
+   "restore_config": 45
+  }
+ },
+ "schema": "port-testbed/stage3-result/1",
+ "selector_reasons": {
+  "clean": {
+   "ACTED": 9,
+   "NO_SAFE_ACTION": 54,
+   "OUT_OF_RANGE": 27
+  },
+  "config_mask": {
+   "NO_SAFE_ACTION": 69,
+   "OUT_OF_RANGE": 21
+  },
+  "consistent_spoof": {
+   "OUT_OF_RANGE": 90
+  },
+  "offset_bias": {
+   "OUT_OF_RANGE": 90
+  },
+  "replay_fresh": {
+   "ACTED": 12,
+   "NO_SAFE_ACTION": 63,
+   "OUT_OF_RANGE": 15
+  },
+  "spoofed": {
+   "OUT_OF_RANGE": 90
+  }
+ },
+ "study": "PORT-STAGE3-20261129",
+ "tolerance_sweep_rejections": {
+  "consistency": {
+   "1.0": {
+    "clean": 52,
+    "config_mask": 53,
+    "consistent_spoof": 0,
+    "offset_bias": 46,
+    "replay_fresh": 59,
+    "spoofed": 90
+   },
+   "2.0": {
+    "clean": 9,
+    "config_mask": 9,
+    "consistent_spoof": 0,
+    "offset_bias": 9,
+    "replay_fresh": 10,
+    "spoofed": 90
+   },
+   "3.0": {
+    "clean": 4,
+    "config_mask": 4,
+    "consistent_spoof": 0,
+    "offset_bias": 4,
+    "replay_fresh": 2,
+    "spoofed": 90
+   },
+   "4.0": {
+    "clean": 4,
+    "config_mask": 4,
+    "consistent_spoof": 0,
+    "offset_bias": 4,
+    "replay_fresh": 0,
+    "spoofed": 90
+   },
+   "6.0": {
+    "clean": 4,
+    "config_mask": 4,
+    "consistent_spoof": 0,
+    "offset_bias": 4,
+    "replay_fresh": 0,
+    "spoofed": 90
+   }
+  },
+  "control": {
+   "1.0": {
+    "clean": 55,
+    "config_mask": 80,
+    "consistent_spoof": 0,
+    "offset_bias": 46,
+    "replay_fresh": 64,
+    "spoofed": 90
+   },
+   "2.0": {
+    "clean": 11,
+    "config_mask": 62,
+    "consistent_spoof": 0,
+    "offset_bias": 12,
+    "replay_fresh": 13,
+    "spoofed": 90
+   },
+   "3.0": {
+    "clean": 4,
+    "config_mask": 60,
+    "consistent_spoof": 0,
+    "offset_bias": 7,
+    "replay_fresh": 2,
+    "spoofed": 90
+   },
+   "4.0": {
+    "clean": 4,
+    "config_mask": 57,
+    "consistent_spoof": 0,
+    "offset_bias": 7,
+    "replay_fresh": 0,
+    "spoofed": 90
+   },
+   "6.0": {
+    "clean": 4,
+    "config_mask": 55,
+    "consistent_spoof": 0,
+    "offset_bias": 7,
+    "replay_fresh": 0,
+    "spoofed": 90
+   }
+  }
+ }
+}

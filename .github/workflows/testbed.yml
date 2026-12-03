@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: 'smoke (engineering check, excluded), stage1, train, stage2, or evaluate2'
+        description: 'smoke (excluded), stage1, train, stage2, evaluate2, stage3train, train3, stage3test, evaluate3, diagnose3'
         default: 'smoke'
       run_id:
         description: 'train: the stage1 run id; evaluate2: the stage2 run id'
@@ -174,3 +174,130 @@ jobs:
           git commit -m "stage 2: registered result (run ${{ github.run_id }})"
           git pull --rebase origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}
+
+  stage3:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && (github.event.inputs.stage == 'stage3train' || github.event.inputs.stage == 'stage3test')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Registered stage three campaign (one shard)
+        run: |
+          PHASE=$([ "${{ github.event.inputs.stage }}" = "stage3train" ] && echo train || echo test)
+          python run_stage3.py --phase $PHASE --shard ${{ matrix.shard }} --shards 6 --output results/stage3-$PHASE/shard-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ github.event.inputs.stage }}-raw-shard-${{ matrix.shard }}
+          path: results/
+          retention-days: 90
+
+  train3:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.stage == 'train3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage3train-raw-shard-*
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/raw
+          merge-multiple: true
+      - name: Train and freeze selector v3 as registered
+        run: |
+          python train_v3.py --records "$RUNNER_TEMP/raw/stage3-train" --model "$RUNNER_TEMP/selector_v3.joblib" --report results/stage3-train-report.json
+          sha256sum "$RUNNER_TEMP/selector_v3.joblib" | cut -d' ' -f1 | tee results/selector_v3.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage3-selector
+          path: ${{ runner.temp }}/selector_v3.joblib
+          retention-days: 90
+      - name: Commit the training report
+        run: |
+          git config user.name katlaang
+          git config user.email katlaang@users.noreply.github.com
+          git add results/stage3-train-report.json results/selector_v3.sha256
+          git commit -m "stage 3: selector v3 training report (run ${{ github.run_id }})"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
+
+  evaluate3:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.stage == 'evaluate3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage3test-raw-shard-*
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/raw
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage3-selector
+          run-id: ${{ github.event.inputs.model_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/model
+      - name: Score stage three as registered
+        run: |
+          python evaluate_stage3.py --records "$RUNNER_TEMP/raw/stage3-test" --model "$RUNNER_TEMP/model/selector_v3.joblib" \
+            --model-sha256 "$(cat results/selector_v3.sha256)" --output results/stage3-result.json
+          git config user.name katlaang
+          git config user.email katlaang@users.noreply.github.com
+          git add results/stage3-result.json
+          git commit -m "stage 3: registered result (run ${{ github.run_id }})"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
+
+  diagnose3:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.stage == 'diagnose3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage3test-raw-shard-*
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/raw
+          merge-multiple: true
+      - name: Read-only diagnostic of clean rejections
+        run: python diagnose_stage3.py "$RUNNER_TEMP/raw/stage3-test"

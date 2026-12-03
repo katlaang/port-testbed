@@ -14,6 +14,8 @@ import socketserver
 import struct
 import threading
 
+import noise
+
 MAP_VERSION = 1
 # Input registers (read-only process values)
 IR_MAP_VERSION, IR_T1_CM, IR_T2_CM, IR_QIN, IR_QPUMP, IR_QOUT = 0, 1, 2, 3, 4, 5
@@ -39,9 +41,14 @@ class PLC:
 
     def input_registers(self) -> list[int]:
         k = self.sim.process.tanks
-        clock = int(self.sim.process.t) & 0xFFFFFFFF
-        return [MAP_VERSION, int(round(k.t1_level * 100)), int(round(k.t2_level * 100)),
-                int(round(k.q_in * 1000)), int(round(k.q_pump * 1000)), int(round(k.q_out * 1000)),
+        t = self.sim.process.t
+        clock = int(t) & 0xFFFFFFFF
+        cfg = self.sim.cfg
+
+        def meas(value, scale, channel):
+            return max(0, int(round(value * scale + noise.gauss(cfg, channel, t))))
+        return [MAP_VERSION, meas(k.t1_level, 100, "level_cm:t1"), meas(k.t2_level, 100, "level_cm:t2"),
+                meas(k.q_in, 1000, "flow_ls:in"), meas(k.q_pump, 1000, "flow_ls:pump"), meas(k.q_out, 1000, "flow_ls:out"),
                 int(k.valve_in), int(k.pump_on), int(k.valve_out), int(round(k.hh_trip * 100)),
                 int(k.pump_enable), self.scan, clock >> 16, clock & 0xFFFF]
 

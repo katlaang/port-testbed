@@ -57,7 +57,8 @@ class Physics(unittest.TestCase):
 
 class _FakeSim:
     def __init__(self):
-        self.process = build(cfg_small())
+        self.cfg = cfg_small()
+        self.process = build(self.cfg)
 
 
 class ModbusServer(unittest.TestCase):
@@ -201,6 +202,76 @@ class Registration(unittest.TestCase):
         from run_stage2 import registered
         proto = registered()
         self.assertEqual(len(proto["plan"]), 30)
+
+
+class Stage3(unittest.TestCase):
+    def test_stage3_registration_matches(self):
+        from run_stage3 import registered
+        self.assertEqual(len(registered("train")["plan"]), 60)
+        self.assertEqual(len(registered("test")["plan"]), 30)
+
+    def test_noise_is_deterministic_and_off_by_default(self):
+        import noise
+        cfg = {"configuration_id": "n", "noise": {"level_cm": 1.0}}
+        self.assertEqual(noise.gauss(cfg, "level_cm:t1", 10.0), noise.gauss(cfg, "level_cm:t1", 10.0))
+        self.assertNotEqual(noise.gauss(cfg, "level_cm:t1", 10.0), noise.gauss(cfg, "level_cm:t1", 12.0))
+        self.assertEqual(noise.gauss({"configuration_id": "n"}, "level_cm:t1", 10.0), 0.0)
+
+    def test_crane_interlock_and_override(self):
+        c = cfg_small()
+        c["cranes"] = [("STS1", [20.0, 48.0])]
+        p = build(c)
+        for _ in range(600):
+            p.step(2.0)
+        self.assertEqual(p.cranes[0].overload_lifts, 0)
+        self.assertGreater(p.cranes[0].rejected, 0)
+        p = build(c)
+        p.cranes[0].overload_limit_t = 65.0
+        for _ in range(600):
+            p.step(2.0)
+        self.assertGreater(p.cranes[0].overload_lifts, 0)
+
+    def _v3(self, cond):
+        import faults_v3
+        snap, stale = synthetic()
+        for s_ in (snap, stale):
+            for p in ("A", "B"):
+                s_[p]["cranes"] = {"STS1": {"Load_t": 25.0, "HoistSpeed_mps": 1.0, "MotorCurrent_A": 550.0,
+                                            "OverloadLimit_t": 41.0, "LiftCount": 3, "RejectedCount": 0,
+                                            "UnitSerial": "SN-C", "ts": s_[p]["window"][0] if s_ is snap else 400.0}}
+        golden = {"hh_trip": 13.5, "pump_enable": True, "overload_limit_t": 41.0,
+                  "setpoints": {"C1": -18.0, "C2": 4.0, "C3": 4.0}}
+        place = {"spoofed_reefer": "C3", "spoofed_crane": "STS1"}
+        polls = {p: faults_v3.transform(cond, p, snap, stale, place, golden) for p in ("A", "B")}
+        return {"polls": polls, "window": {p: snap[p]["window"] for p in ("A", "B")}}
+
+    def test_v3_gates(self):
+        import gates_v3
+        inv = dict(INV, STS1="SN-C")
+        noise_cfg = {"level_cm": 1.0, "temp_c": 0.2, "load_t": 0.3, "current_a": 10.0}
+        clean = self._v3("clean")
+        self.assertTrue(gates_v3.control_v3(clean, inv, ["STS1"], 30.0, noise_cfg, 3.0)[0])
+        self.assertFalse(gates_v3.consistency_v3(self._v3("spoofed"), inv, ["STS1"], 30.0, noise_cfg, 3.0)[0])
+        for cond in ("replay_fresh", "offset_bias", "consistent_spoof"):
+            self.assertTrue(gates_v3.consistency_v3(self._v3(cond), inv, ["STS1"], 30.0, noise_cfg, 3.0)[0], cond)
+
+    def test_control_gate_catches_masked_pump(self):
+        import gates_v3
+        inv = dict(INV, STS1="SN-C")
+        c = self._v3("clean")
+        for p in ("A", "B"):
+            r = c["polls"][p]["registers"]
+            r[mb.IR_T1_CM] += 200          # 12 m: above the pump start level
+            r[mb.IR_PUMP_ON] = 0           # pump not running although reported enabled
+        self.assertIn("CONTROL_PUMP", gates_v3.control_v3(c, inv, ["STS1"], 30.0, {}, 3.0)[1])
+
+    def test_rule(self):
+        from features_v3 import rule
+        base = {"hh_deviation_m": 0.0, "pump_enable": 1, "reefer_mismatch_frac": 0.0, "crane_limit_deviation_t": 0.0,
+                "planned_cargo_change": 0}
+        self.assertEqual(rule(base), "monitor_only")
+        self.assertEqual(rule(dict(base, crane_limit_deviation_t=24.0)), "isolate_and_restore")
+        self.assertEqual(rule(dict(base, hh_deviation_m=2.5, planned_cargo_change=1)), "restore_config")
 
 
 if __name__ == "__main__":

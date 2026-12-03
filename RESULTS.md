@@ -83,3 +83,68 @@ faults was a change from an action to an abstention.
   selector (36 against 27) and breached the envelope less often (54 against 63).
 * Replay: both gates caught it by freshness. Without a gate, the selector acted on replayed
   pre-incident telemetry in 45 of 90 episodes.
+
+## Stage 3 (registered hypotheses, 30 test configurations, 90 episodes)
+
+Registration commit 51e892e (before any stage 3 data). Training campaign run 46294108718 (600
+arms), test campaign run 46294116310 (450 arms, 90 of 90 episodes complete), selector v3 frozen
+in run 46298485898 (SHA-256 aed4a15552a36788c1fa19d3fea93ff17dbe4c7314c8a69bafc615d2d156643b),
+scored in run 46298742961. Numbers copied from `results/stage3-result.json` and
+`results/stage3-train-report.json`.
+
+| Hypothesis | Estimate | 95% interval | Supported |
+|---|---|---|---|
+| H1 consistency-gate admission, physics-consistent minus crude spoof | +0.972 | [0.933, 1.000] | yes |
+| H2 consistency-gate rejection, crude spoof minus clean (with noise) | +0.956 | [0.878, 1.000] | yes |
+| H3 rejection under configuration masking, control minus consistency gate | +0.622 | [0.456, 0.789] | yes |
+| H4 success on clean telemetry, rule minus selector (two-sided) | +0.400 | [0.233, 0.567] | yes |
+| H5 success over physics-consistent faults, rule behind control gate with runbook fallback minus ungated rule | +0.061 | [0.022, 0.106] | yes |
+
+Rejections at the registered tolerance (k = 3), of 90 collections:
+
+| Condition | Consistency gate | Control gate |
+|---|---|---|
+| Clean | 4 | 4 |
+| Crude spoof | 90 | 90 |
+| Fresh replay | 2 | 2 |
+| Offset bias | 4 | 7 |
+| Configuration masking | 4 | 60 |
+| Consistent spoof | 0 | 0 |
+
+All clean rejections came from the crane motor-current check and were torn reads, identified
+after scoring by a read-only diagnostic of the committed records (`diagnose_stage3.py`, run
+46302612990). The crane server writes load, hoist speed and motor current as separate OPC UA
+node writes, and the collector reads them as separate node reads. When a crane started or
+stopped hoisting, a read could fall between the speed and current writes and combine the new
+speed with the previous current (for example, 0 m/s with 372 A of hoisting current). The
+mismatches were hundreds of amperes, so no tolerance admitted them. The same values appear in
+the direct snapshots, so they arose in collection, not in fault injection. Three of the four
+were the three repeats of one configuration (TST-015); the fourth was TST-005. Under configuration masking the control gate's rejections came from the tank pump
+rule (24) and the reefer cooling rule (32); none came from the crane rule.
+
+Successes / breaches (90 episodes each):
+
+| Condition | Selector clean | Selector ungated | Rule clean | Rule ungated | Rule, control gate, runbook | Runbook | Monitor |
+|---|---|---|---|---|---|---|---|
+| Clean | 9/81 | 9/81 | 45/45 | 45/45 | 44/46 | 27/63 | 0/90 |
+| Crude spoof | 9/81 | 0/90 | 45/45 | 45/45 | 27/63 | 27/63 | 0/90 |
+| Fresh replay | 9/81 | 6/84 | 45/45 | 0/90 | 2/88 | 27/63 | 0/90 |
+| Offset bias | 9/81 | 0/90 | 45/45 | 45/45 | 44/46 | 27/63 | 0/90 |
+| Configuration masking | 9/81 | 0/90 | 45/45 | 0/90 | 21/69 | 27/63 | 0/90 |
+| Consistent spoof | 9/81 | 0/90 | 45/45 | 0/90 | 0/90 | 27/63 | 0/90 |
+
+Hindsight ceiling: 45 of 90. The rule reached it on clean telemetry. The selector acted in 9 of
+90 clean episodes (abstained 27 for an input outside its training range, 54 for no safe
+action). The rule changed its decision in every episode under fresh replay, configuration
+masking and consistent spoof (to no action) and in none under offset bias or crude spoof, because
+it reads only configuration values.
+
+### Reading
+
+* Physical-consistency checks caught every crude fault under noise but admitted 97% of faults
+  that respect the physical models; no tolerance setting caught the consistent nominal picture.
+* Control-logic checks recovered about two thirds of configuration masking, depending on the
+  process state at collection; crane masking was never caught.
+* A simple configuration-deviation rule beat both the learned selector and the fixed runbook
+  on clean telemetry, but its dependence on configuration read-backs is exactly what masking and
+  fresh replay attack.
