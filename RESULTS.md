@@ -210,8 +210,8 @@ Successes / breaches:
 
 By incident type, successes of the fallback rule against the ceiling: tank-farm program 16 of 16
 winnable episodes (24 in all), crane program 6 of 6 (24 in all), interlock override 22 of 24,
-reefer tamper 6 of 8, crane overload override 10 of 12. In the remaining crane-program and
-tank-farm-program episodes the envelope was already breached before the response.
+reefer tamper 6 of 8, crane overload override 10 of 12. No action succeeded in the other
+crane-program and tank-farm-program episodes.
 
 Selector v4 abstained in every logic episode (22 for no safe action, 26 for an input outside its
 training range) and in 70 of 72 configuration episodes; it acted twice, both times choosing
@@ -234,7 +234,8 @@ which is itself the breach.
   included it, it abstained in every logic episode; without its safeguards it recovered about
   half of the winnable ones.
 * A rule written by someone who anticipates logic tampering (restart when an incident is under
-  response and no configuration deviates) reached the hindsight ceiling on both incident classes.
-  It is never charged for a false alarm here, because every episode starts with an incident under
+  response and no configuration deviates) reached the hindsight ceiling on logic incidents (22 of
+  22) and matched the stage 3 rule on configuration incidents (38 of 44 winnable). It is never
+  charged for a false alarm here, because every episode starts with an incident under
   response (a registered limit). The evidence rule, which needs visible controller-rule
   violations, reached about half the ceiling on logic incidents.
