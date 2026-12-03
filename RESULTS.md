@@ -171,3 +171,70 @@ found 175 torn reads in 343 on the old path and 0 in 574 with the fix.
   pump, 36 reefer); offset bias 0 and 3; consistent spoof 0 and 0; fresh replay 3 and 3 (crane
   current check, none at k = 4). Policy outcomes were not re-scored, because only the
   monitor-only arms were re-run.
+
+## Stage 4 (registered hypotheses, 60 test configurations, 120 episodes)
+
+Registration commit 9b9d490 (before any stage 4 campaign data; mechanics check on the excluded
+smoke seed in run 47042092839). Training campaign run 47043191354 (720 arms), test campaign run
+47043194580 (720 arms, 120 of 120 episodes complete), selector v4 frozen in run 47048174143
+(SHA-256 06d9de02aa279b78a0a9d6a819c95e92a2eba2af19ec3df8392e22197f895994, conformal radius
+897 m3), scored in run 47048515093. Numbers copied from `results/stage4-result.json` and
+`results/stage4-train-report.json`.
+
+Stage 4 adds two incidents that leave every configuration value golden, so restoring the
+configuration does nothing: a tampered tank-farm program (no high-high interlock, pump never
+started) and a tampered crane program (no overload check). Only a restart that reloads the
+approved program fixes them, and a persistent one also needs the engineering path blocked.
+
+| Hypothesis | Estimate | 95% interval | Supported |
+|---|---|---|---|
+| H1 logic incidents, selector minus stage 3 rule | 0.000 | [0.000, 0.000] | no |
+| H2 logic incidents, fallback rule minus stage 3 rule | +0.458 | [0.250, 0.667] | yes |
+| H3 logic incidents, selector minus fallback rule (two-sided) | -0.458 | [-0.667, -0.250] | yes |
+| H4 configuration incidents, stage 3 rule minus selector (two-sided) | +0.500 | [0.333, 0.667] | yes |
+| H5 all incidents, fallback rule minus selector (two-sided) | +0.483 | [0.367, 0.617] | yes |
+
+Successes / breaches:
+
+| Policy | Logic incidents (48 episodes) | Configuration incidents (72 episodes) |
+|---|---|---|
+| Selector v4 | 0/48 | 2/68 |
+| Selector v4, plain (sensitivity) | 12/36 | 26/46 |
+| Stage 3 rule | 0/48 | 38/34 |
+| Evidence rule | 12/36 | 38/34 |
+| Fallback rule | 22/26 | 38/34 |
+| Runbook, isolate and restore | 0/48 | 32/40 |
+| Runbook, isolate and restart | 14/34 | 22/50 |
+| Monitor | 0/48 | 0/70 |
+| Hindsight ceiling | 22 | 44 |
+
+By incident type, successes of the fallback rule against the ceiling: tank-farm program 16 of 16
+winnable episodes (24 in all), crane program 6 of 6 (24 in all), interlock override 22 of 24,
+reefer tamper 6 of 8, crane overload override 10 of 12. In the remaining crane-program and
+tank-farm-program episodes the envelope was already breached before the response.
+
+Selector v4 abstained in every logic episode (22 for no safe action, 26 for an input outside its
+training range) and in 70 of 72 configuration episodes; it acted twice, both times choosing
+isolate_and_restart under an interlock override, and both succeeded. The plain variant, using
+the same frozen models without the range check or constraints, recovered 12 of the 22 winnable
+logic episodes (0.25 on the configuration-level scale, 95% interval [0.083, 0.417] above the
+constrained selector) and 26 of 44 winnable configuration episodes.
+
+The evidence rule saw a controller-rule violation at the response in 18 of 24 tank-farm-program
+episodes and in none of the others (none in the smoke check, which had two such
+configurations). It recovered 12 tank-farm-program episodes and no crane-program episode: a
+crane lifting without its overload check looks normal until it lifts an overweight container,
+which is itself the breach.
+
+### Reading
+
+* The stage 3 rule's advantage was partly built in: on incidents that restoring does not fix it
+  succeeded in none of 48 episodes.
+* The learned selector did not cover the unanticipated class either. Trained on outcomes that
+  included it, it abstained in every logic episode; without its safeguards it recovered about
+  half of the winnable ones.
+* A rule written by someone who anticipates logic tampering (restart when an incident is under
+  response and no configuration deviates) reached the hindsight ceiling on both incident classes.
+  It is never charged for a false alarm here, because every episode starts with an incident under
+  response (a registered limit). The evidence rule, which needs visible controller-rule
+  violations, reached about half the ceiling on logic incidents.
