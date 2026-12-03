@@ -2,9 +2,9 @@
 
 Same specification as selector v3 (features, forests, conformal radius, training-range check,
 breach constraint), with two registered changes: six actions (isolate_and_restart added), and a
-disruption allowance of 1,200 m3 instead of 300 m3, so that a controller restart is admissible
+disruption allowance of 1,500 m3 instead of 300 m3, so that a controller restart is admissible
 when it is predicted to succeed (the largest restart in the plan halts 0.9 + 1.0 m3/s of flow for
-600 s, 1,140 m3). The plain variant uses the same frozen models and picks the action with the
+600 s, 1,140 m3; the margin covers the conformal radius, 105 m3 in stage 3). The plain variant uses the same frozen models and picks the action with the
 highest predicted success, with no range check and no constraints; it is reported as a
 sensitivity analysis.
 
@@ -24,11 +24,11 @@ from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 
 from arm_v4 import ACTIONS_V4
 from features_v3 import FEATURES_V3
-from rules_v4 import logic_violations, rule_v3, rule_v4
+from rules_v4 import logic_violations, rule_evidence, rule_fallback, rule_v3
 from train_v3 import features_of
 
 SEED, TREES, LEAF, ALPHA = 2026, 200, 3, 0.1
-BREACH_MAX, DISRUPTION_ALLOWANCE_M3 = 0.5, 1200.0
+BREACH_MAX, DISRUPTION_ALLOWANCE_M3 = 0.5, 1500.0
 
 
 def vector(feat: dict, action: str) -> list[float]:
@@ -127,7 +127,8 @@ def main() -> None:
         pick = sel.choose(f)
         reasons[sel.last_reason.split(":")[0]] += 1
         picks = {"selector": pick or "monitor_only", "selector_plain": sel.choose_plain(f),
-                 "rule_v3": rule_v3(f) if f else "monitor_only", "rule_v4": rule_v4(f, logic_violations(pre, cfg))}
+                 "rule_v3": rule_v3(f) if f else "monitor_only",
+                 "rule_evidence": rule_evidence(f, logic_violations(pre, cfg)), "rule_fallback": rule_fallback(f)}
         picks.update({f"always_{x}": x for x in ACTIONS_V4})
         best = [x for x in ACTIONS_V4 if arms[x]["outcome"]["success"]]
         picks["hindsight_best"] = best[0] if best else "monitor_only"

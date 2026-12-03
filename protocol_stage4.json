@@ -1,0 +1,41 @@
+{
+ "study": "PORT-STAGE4-20261202",
+ "speed": 200.0,
+ "bootstrap_seed": 2026120499,
+ "train": {
+  "plan_seed": 20261216,
+  "configurations": 60,
+  "repeats": 2,
+  "train_configurations": 40,
+  "prefix": "TR4",
+  "plan_sha256": "1f6a5ce9c925d3374e4f862ab875009e022c9d8b124c69419eec411080160e21"
+ },
+ "test": {
+  "plan_seed": 20261217,
+  "configurations": 60,
+  "repeats": 2,
+  "prefix": "TS4",
+  "plan_sha256": "5d2ea4247f5c9a98a5bfd6b7ff4eaf9651408ce259ad957ac57fe09f027beb11"
+ },
+ "code_sha256": {
+  "evaluate_stage4.py": "7e36c89ae66c5a15ddb3d54fbd8cbd91bd14e75f29986c056e001de5eb9ca95d",
+  "train_v4.py": "7836855969f5ffb249f04da8a87ed0b158c86225d0dd9576251db53fc6ad092f",
+  "rules_v4.py": "effcb7f53fcb14e108f0d6f10137715283afa44646840c90eb00f564653ccebf",
+  "plan_v4.py": "167cefca0430167cbeed74d2536682f3e0981326cb6f9958b8a27ca54f5000c0",
+  "arm_v4.py": "d66b4163e10b2edef8113296a7a95ef7912de60c17724964d38eadd65d5893d6",
+  "sim_v4.py": "3c729bba7522ee99e54ae4d6f6623a222f385ee3e74f79b2aa74faa779e3d971",
+  "process_v4.py": "595d282e34ea5750c5a0c546f56046b1139badaf13174b60f6bec60dd0506fad",
+  "features_v3.py": "d6653afc12a9a0be4df383bf66c43a2962db215551b1612db2952b6afab963ff",
+  "train_v3.py": "06eadac51e300b6391ff7d5c2d0c77d8b61300f73f4001e0d22dd6f8bedf70ab",
+  "gates_v3.py": "a73ecace6c4df9f865157a4fff5ac497cf51b42bbf8a023babb01d915e1696e8",
+  "collector.py": "c2d8fa780eaafe157acd0a9b6060d4ff7520805447cca84e64b205861be2bfdd",
+  "opcua_crane.py": "07195038e05c65c3d47b5fb1101d6e81490fc78ff38abb8eb874bbf2ebcb97b9",
+  "noise.py": "812df387acb071e0fdc335ab227f85ad37ea88faee3aa1cf47a6ad2ed67d4efd",
+  "process.py": "61390ae71e9743c46012069de5aa3471db22c4b78378ca26db69d3338f7b9aac",
+  "arm.py": "84c006268b6e6fbc46a8b14451914d11ada01a5397eb51bd0213557b97786ee9",
+  "sim.py": "01f6576f4038a63bd2f3eb484748315dd63b9e5b18cb2fe845f46eb81cd9dad7",
+  "modbus_plc.py": "2fca314ef7509f2687740ea975acf26015991181c549e664fe0d8c358a9d2248",
+  "plan.py": "9c25be41374cec19a56d6e1fec1142dc3a8ef840ef0366a9dc0fcbeb3db63c14",
+  "plan_v3.py": "3ca203a73ab816963fc314b7484f55f6ed68815024d10e4213a3db9dd5da0c2a"
+ }
+}

@@ -15,12 +15,13 @@ import numpy as np
 
 from arm_v4 import ACTIONS_V4
 from plan_v4 import INCIDENTS_V4
-from rules_v4 import logic_violations, rule_v3, rule_v4
+from rules_v4 import logic_violations, rule_evidence, rule_fallback, rule_v3
 from train_v3 import features_of
 from train_v4 import SelectorV4
 
 BOOT_SEED, BOOT_N = 2026120499, 10_000
-POLICIES = ("selector", "selector_plain", "rule_v3", "rule_v4", "runbook_restore", "runbook_restart", "monitor")
+POLICIES = ("selector", "selector_plain", "rule_v3", "rule_evidence", "rule_fallback", "runbook_restore",
+            "runbook_restart", "monitor")
 
 
 def boot(x: np.ndarray) -> list[float]:
@@ -64,7 +65,8 @@ def main() -> None:
         pick = sel.choose(f)
         reasons[inc][sel.last_reason.split(":")[0]] += 1
         picks = {"selector": pick or "monitor_only", "selector_plain": sel.choose_plain(f),
-                 "rule_v3": rule_v3(f) if f else "monitor_only", "rule_v4": rule_v4(f, viol),
+                 "rule_v3": rule_v3(f) if f else "monitor_only", "rule_evidence": rule_evidence(f, viol),
+                 "rule_fallback": rule_fallback(f),
                  "runbook_restore": "isolate_and_restore", "runbook_restart": "isolate_and_restart",
                  "monitor": "monitor_only"}
         violations_seen[inc]["episodes"] += 1
@@ -105,14 +107,15 @@ def main() -> None:
         "episodes_total": len(eps), "episodes_complete": len(complete), "configurations": len(per),
         "hypotheses": {
             "H1_logic_success_selector_minus_rule_v3": diff("success:selector", "success:rule_v3", "logic", False),
-            "H2_logic_success_rule_v4_minus_rule_v3": diff("success:rule_v4", "success:rule_v3", "logic", False),
-            "H3_logic_success_selector_minus_rule_v4_two_sided": diff("success:selector", "success:rule_v4", "logic", True),
+            "H2_logic_success_rule_fallback_minus_rule_v3": diff("success:rule_fallback", "success:rule_v3", "logic", False),
+            "H3_logic_success_selector_minus_rule_fallback_two_sided": diff("success:selector", "success:rule_fallback", "logic", True),
             "H4_configuration_success_rule_v3_minus_selector_two_sided": diff("success:rule_v3", "success:selector", "configuration", True),
-            "H5_all_success_rule_v4_minus_selector_two_sided": diff("success:rule_v4", "success:selector", "all", True),
+            "H5_all_success_rule_fallback_minus_selector_two_sided": diff("success:rule_fallback", "success:selector", "all", True),
         },
+        "descriptive_rule_evidence_minus_rule_v3_logic": diff("success:rule_evidence", "success:rule_v3", "logic", True),
         "sensitivity_selector_plain_minus_selector": {cls: diff("success:selector_plain", "success:selector", cls, True)
                                                       for cls in ("logic", "configuration", "all")},
-        "success_rates": {cls: {p: level(f"success:{p}", cls) for p in POLICIES + ("hindsight",)}
+        "success_rates": {cls: {**{p: level(f"success:{p}", cls) for p in POLICIES}, "hindsight": level("hindsight", cls)}
                           for cls in ("logic", "configuration", "all")},
         "by_incident": {i: dict(table[i]) for i in INCIDENTS_V4},
         "policy_actions": {i: {p: dict(v) for p, v in picks_tab[i].items()} for i in INCIDENTS_V4},

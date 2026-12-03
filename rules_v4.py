@@ -3,11 +3,14 @@
 rule_v3 is the stage 3 rule, unchanged (features_v3.rule): restore any configuration that
 deviates from its golden or manifest value.
 
-rule_v4 is the rule an engineer would write after anticipating controller-logic tampering. It
-keeps rule_v3 for configuration deviations. Otherwise, if the reported process behaviour breaks
-the controllers' own rules (the same rules the stage 3 control gate applies, at k = 3), it
-restarts the controllers to reload the approved programs, and also blocks the engineering path
-unless a planned cargo change needs it. Otherwise it does nothing.
+Two rules an engineer might write after anticipating controller-logic tampering. Both keep
+rule_v3 for configuration deviations, and when they restart the controllers (to reload the
+approved programs) they also block the engineering path unless a planned cargo change needs it.
+
+  rule_evidence   restarts only if the reported process behaviour breaks the controllers' own
+                  rules (the rules the stage 3 control gate applies, at k = 3); otherwise nothing.
+  rule_fallback   restarts whenever an incident is under response and no configuration value
+                  deviates; it needs no evidence of the tampered program.
 """
 from __future__ import annotations
 
@@ -48,12 +51,21 @@ def logic_violations(polls: dict, cfg: dict, k: float = K) -> list[str]:
     return out
 
 
-def rule_v4(feat: dict | None, violations: list[str]) -> str:
+def _restart(feat: dict) -> str:
+    return "restart_controller" if feat["planned_cargo_change"] else "isolate_and_restart"
+
+
+def rule_evidence(feat: dict | None, violations: list[str]) -> str:
     if feat is None:
         return "monitor_only"
     first = rule_v3(feat)
     if first != "monitor_only":
         return first
-    if violations:
-        return "restart_controller" if feat["planned_cargo_change"] else "isolate_and_restart"
-    return "monitor_only"
+    return _restart(feat) if violations else "monitor_only"
+
+
+def rule_fallback(feat: dict | None) -> str:
+    if feat is None:
+        return "monitor_only"
+    first = rule_v3(feat)
+    return first if first != "monitor_only" else _restart(feat)

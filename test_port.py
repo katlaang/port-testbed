@@ -379,22 +379,25 @@ class Stage4(unittest.TestCase):
         return snap
 
     def test_rules_v4(self):
-        from rules_v4 import logic_violations, rule_v4
+        from rules_v4 import logic_violations, rule_evidence, rule_fallback
         from train_v3 import features_of
         cfg = dict(cfg_small(), cranes=[("STS1", [25.0])], noise={})
         clean = self._polls()
         self.assertEqual(logic_violations(clean, cfg), [])
         f = features_of(clean, cfg)
-        self.assertEqual(rule_v4(f, []), "monitor_only")
+        self.assertEqual(rule_evidence(f, []), "monitor_only")
+        self.assertEqual(rule_fallback(f), "isolate_and_restart")
+        self.assertEqual(rule_fallback(dict(f, planned_cargo_change=1)), "restart_controller")
+        self.assertEqual(rule_fallback(dict(f, crane_limit_deviation_t=24.0)), "isolate_and_restore")
         bad = self._polls()
         for p in ("A", "B"):
             bad[p]["registers"][mb.IR_T1_CM] = 1400       # above the trip level with the inlet open
             bad[p]["cranes"]["STS1"]["Load_t"] = 48.0      # and a crane hoisting over its limit
         v = logic_violations(bad, cfg)
         self.assertTrue(any(x.startswith("INTERLOCK") for x in v) and any(x.startswith("CRANE") for x in v))
-        self.assertEqual(rule_v4(f, v), "isolate_and_restart")
-        self.assertEqual(rule_v4(dict(f, planned_cargo_change=1), v), "restart_controller")
-        self.assertEqual(rule_v4(dict(f, hh_deviation_m=2.5), v), "isolate_and_restore")   # configuration first
+        self.assertEqual(rule_evidence(f, v), "isolate_and_restart")
+        self.assertEqual(rule_evidence(dict(f, planned_cargo_change=1), v), "restart_controller")
+        self.assertEqual(rule_evidence(dict(f, hh_deviation_m=2.5), v), "isolate_and_restore")   # configuration first
 
     def test_stage4_registration_matches(self):
         import os
