@@ -1,0 +1,156 @@
+{
+ "bounds": {
+  "ambient_c": [
+   24.2,
+   37.4
+  ],
+  "crane_limit_deviation_t": [
+   0.0,
+   24.0
+  ],
+  "crane_max_load_t": [
+   14.84945826288598,
+   47.635271142519386
+  ],
+  "hh_deviation_m": [
+   0.0,
+   2.5
+  ],
+  "planned_cargo_change": [
+   0.0,
+   1.0
+  ],
+  "pump_enable": [
+   0.0,
+   1.0
+  ],
+  "pump_on": [
+   0.0,
+   1.0
+  ],
+  "q_in": [
+   0.533,
+   0.89
+  ],
+  "q_out": [
+   0.606,
+   0.996
+  ],
+  "q_pump": [
+   0.0,
+   1.38
+  ],
+  "reefer_max_deviation_c": [
+   0.14000000000000057,
+   5.93
+  ],
+  "reefer_mismatch_frac": [
+   0.0,
+   0.3333333333333333
+  ],
+  "reefer_mismatch_warming_c_per_min": [
+   0.0,
+   1.37
+  ],
+  "reefer_out_of_band_frac": [
+   0.0,
+   0.2916666666666667
+  ],
+  "restart_s": [
+   137.0,
+   579.0
+  ],
+  "t1_level_m": [
+   9.41,
+   12.45
+  ],
+  "t1_rate_m_per_min": [
+   -0.09,
+   0.15
+  ],
+  "t2_level_m": [
+   3.37,
+   8.26
+  ]
+ },
+ "calibration_policies_descriptive": {
+  "always_block_engineering": {
+   "breach": 38,
+   "n": 40,
+   "success": 0
+  },
+  "always_isolate_and_restart": {
+   "breach": 34,
+   "n": 40,
+   "success": 6
+  },
+  "always_isolate_and_restore": {
+   "breach": 34,
+   "n": 40,
+   "success": 6
+  },
+  "always_monitor_only": {
+   "breach": 38,
+   "n": 40,
+   "success": 0
+  },
+  "always_restart_controller": {
+   "breach": 32,
+   "n": 40,
+   "success": 8
+  },
+  "always_restore_config": {
+   "breach": 34,
+   "n": 40,
+   "success": 4
+  },
+  "hindsight_best": {
+   "breach": 26,
+   "n": 40,
+   "success": 14
+  },
+  "rule_evidence": {
+   "breach": 32,
+   "n": 40,
+   "success": 8
+  },
+  "rule_fallback": {
+   "breach": 26,
+   "n": 40,
+   "success": 14
+  },
+  "rule_v3": {
+   "breach": 34,
+   "n": 40,
+   "success": 6
+  },
+  "selector": {
+   "breach": 38,
+   "n": 40,
+   "success": 0
+  },
+  "selector_plain": {
+   "breach": 32,
+   "n": 40,
+   "success": 8
+  }
+ },
+ "calibration_rows": 240,
+ "model_sha256": "06d9de02aa279b78a0a9d6a819c95e92a2eba2af19ec3df8392e22197f895994",
+ "radius_m3": 896.8583008112153,
+ "rows_without_usable_telemetry": 0,
+ "selector_reasons_calibration": {
+  "ACTED": 2,
+  "NO_SAFE_ACTION": 24,
+  "OUT_OF_RANGE": 14
+ },
+ "success_rate_by_action_all": {
+  "block_engineering": 0.0,
+  "isolate_and_restart": 0.2833333333333333,
+  "isolate_and_restore": 0.25,
+  "monitor_only": 0.0,
+  "restart_controller": 0.21666666666666667,
+  "restore_config": 0.18333333333333332
+ },
+ "train_rows": 480
+}
