@@ -239,3 +239,60 @@ which is itself the breach.
   charged for a false alarm here, because every episode starts with an incident under
   response (a registered limit). The evidence rule, which needs visible controller-rule
   violations, reached about half the ceiling on logic incidents.
+
+## Stage 5 (registered hypotheses, false alarms, 60 configurations, 120 episodes)
+
+Registration commit 47ab57e (before any stage 5 campaign data; mechanics check on the excluded
+smoke seed in run 47489144461). Campaign run 47489590467 (720 arms, 120 of 120 episodes
+complete), scored in run 47492770452 with the frozen stage 4 policies (selector v4 SHA-256
+06d9de02...) and the 120 stage 4 test episodes re-scored for mixtures. Numbers copied from
+`results/stage5-result.json`.
+
+In every stage 5 episode an alert is raised and answered, but nothing was tampered with.
+
+| Hypothesis | Estimate | 95% interval | Supported |
+|---|---|---|---|
+| H1 false alarms, success, evidence rule minus fallback rule | +0.150 | [0.067, 0.250] | yes |
+| H2 false alarms, disruption (m3), fallback rule minus stage 3 rule | +576 | [520, 633] | yes |
+| H3 equal mixture, success, fallback rule minus evidence rule (two-sided) | -0.033 | [-0.092, 0.025] | no |
+
+False alarms, 120 episodes:
+
+| Policy | Acted | Successes | Breaches | Spoiled units | Not contained | Disruption (m3, total) |
+|---|---|---|---|---|---|---|
+| Monitor, stage 3 rule, evidence rule, selector v4 | 0 | 120 | 0 | 0 | 0 | -360 |
+| Fallback rule | 120 | 102 | 18 | 210 | 0 | 68,809 |
+| Selector v4, plain | 120 | 67 | 53 | 202 | 45 | 32,147 |
+| Runbook, block and restore | 120 | 68 | 52 | 104 | 52 | -360 |
+| Runbook, block and restart | 120 | 66 | 54 | 296 | 42 | 68,809 |
+
+(Disruption near zero for monitoring is the normal difference between nominal and delivered
+flow over the window.) The evidence rule saw no controller-rule violation in any false alarm.
+Selector v4 abstained in all 120 (44 no safe action, 76 input outside its training range). The
+fallback rule restarted in every false alarm (60 with the engineering path blocked, 60 without,
+because a cargo change was planned); its 18 failures were cargo spoiled while reefer power was
+cut. Blocking runbooks failed mostly by stopping a planned cargo change (not contained).
+
+False-alarm share at which two policies' success rates are equal (incident episodes from stage
+4):
+
+| Pair | Break-even share | 95% interval |
+|---|---|---|
+| Fallback rule against evidence rule | 0.36 | [0.11, 0.62] |
+| Fallback rule against stage 3 rule | 0.55 | [0.33, 0.75] |
+| Fallback rule against monitoring | 0.77 | [0.65, 0.89] |
+
+The evidence rule was never worse than the stage 3 rule: it equals it on false alarms and beats
+it on incidents. Success in mixtures (fallback / evidence / stage 3 rule): 0.500 / 0.417 / 0.317
+with no false alarms, 0.675 / 0.708 / 0.658 at half, 0.815 / 0.942 / 0.932 at 90%.
+
+### Reading
+
+* Answering every unexplained alert with a restart is not free: on false alarms it lost about
+  576 m3 more flow per alert than the stage 3 rule and spoiled cargo in 15% of them, while the rules that need evidence
+  never acted.
+* The fallback rule's stage 4 advantage holds only while most alerts are real: above roughly a
+  third of alerts being false (interval 0.11 to 0.62), the evidence rule succeeds more often.
+* The smoke check (5 configurations) showed no restart spoiling cargo; the test campaign showed
+  it in 18 of 120 episodes. As in stage 4, the pilot was too small to estimate rates; it was used
+  only to check mechanics, and the hypotheses were not changed after it.
