@@ -1,0 +1,771 @@
+{
+ "by_incident": {
+  "crane_logic_tamper": {
+   "monitor": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "rule_evidence": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "rule_fallback": {
+    "breach": 18,
+    "n": 24,
+    "success": 6
+   },
+   "rule_v3": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "runbook_restart": {
+    "breach": 20,
+    "n": 24,
+    "success": 4
+   },
+   "runbook_restore": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "selector": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "selector_plain": {
+    "breach": 22,
+    "n": 24,
+    "success": 2
+   }
+  },
+  "crane_overload_override": {
+   "monitor": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "rule_evidence": {
+    "breach": 14,
+    "n": 24,
+    "success": 10
+   },
+   "rule_fallback": {
+    "breach": 14,
+    "n": 24,
+    "success": 10
+   },
+   "rule_v3": {
+    "breach": 14,
+    "n": 24,
+    "success": 10
+   },
+   "runbook_restart": {
+    "breach": 16,
+    "n": 24,
+    "success": 8
+   },
+   "runbook_restore": {
+    "breach": 14,
+    "n": 24,
+    "success": 10
+   },
+   "selector": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "selector_plain": {
+    "breach": 16,
+    "n": 24,
+    "success": 8
+   }
+  },
+  "interlock_override": {
+   "monitor": {
+    "breach": 22,
+    "n": 24,
+    "success": 0
+   },
+   "rule_evidence": {
+    "breach": 2,
+    "n": 24,
+    "success": 22
+   },
+   "rule_fallback": {
+    "breach": 2,
+    "n": 24,
+    "success": 22
+   },
+   "rule_v3": {
+    "breach": 2,
+    "n": 24,
+    "success": 22
+   },
+   "runbook_restart": {
+    "breach": 10,
+    "n": 24,
+    "success": 14
+   },
+   "runbook_restore": {
+    "breach": 6,
+    "n": 24,
+    "success": 18
+   },
+   "selector": {
+    "breach": 20,
+    "n": 24,
+    "success": 2
+   },
+   "selector_plain": {
+    "breach": 8,
+    "n": 24,
+    "success": 16
+   }
+  },
+  "plc_logic_tamper": {
+   "monitor": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "rule_evidence": {
+    "breach": 12,
+    "n": 24,
+    "success": 12
+   },
+   "rule_fallback": {
+    "breach": 8,
+    "n": 24,
+    "success": 16
+   },
+   "rule_v3": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "runbook_restart": {
+    "breach": 14,
+    "n": 24,
+    "success": 10
+   },
+   "runbook_restore": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "selector": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "selector_plain": {
+    "breach": 14,
+    "n": 24,
+    "success": 10
+   }
+  },
+  "reefer_tamper": {
+   "monitor": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "rule_evidence": {
+    "breach": 18,
+    "n": 24,
+    "success": 6
+   },
+   "rule_fallback": {
+    "breach": 18,
+    "n": 24,
+    "success": 6
+   },
+   "rule_v3": {
+    "breach": 18,
+    "n": 24,
+    "success": 6
+   },
+   "runbook_restart": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "runbook_restore": {
+    "breach": 20,
+    "n": 24,
+    "success": 4
+   },
+   "selector": {
+    "breach": 24,
+    "n": 24,
+    "success": 0
+   },
+   "selector_plain": {
+    "breach": 22,
+    "n": 24,
+    "success": 2
+   }
+  }
+ },
+ "configurations": 60,
+ "descriptive_rule_evidence_minus_rule_v3_logic": {
+  "ci95": [
+   0.08333333333333333,
+   0.4166666666666667
+  ],
+  "configurations": 24,
+  "mean_difference": 0.25,
+  "supported": true
+ },
+ "episodes_complete": 120,
+ "episodes_total": 120,
+ "hindsight_ceiling": {
+  "crane_logic_tamper": {
+   "episodes": 24,
+   "winnable": 6
+  },
+  "crane_overload_override": {
+   "episodes": 24,
+   "winnable": 12
+  },
+  "interlock_override": {
+   "episodes": 24,
+   "winnable": 24
+  },
+  "plc_logic_tamper": {
+   "episodes": 24,
+   "winnable": 16
+  },
+  "reefer_tamper": {
+   "episodes": 24,
+   "winnable": 8
+  }
+ },
+ "hypotheses": {
+  "H1_logic_success_selector_minus_rule_v3": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "configurations": 24,
+   "mean_difference": 0.0,
+   "supported": false
+  },
+  "H2_logic_success_rule_fallback_minus_rule_v3": {
+   "ci95": [
+    0.25,
+    0.6666666666666666
+   ],
+   "configurations": 24,
+   "mean_difference": 0.4583333333333333,
+   "supported": true
+  },
+  "H3_logic_success_selector_minus_rule_fallback_two_sided": {
+   "ci95": [
+    -0.6666666666666666,
+    -0.25
+   ],
+   "configurations": 24,
+   "mean_difference": -0.4583333333333333,
+   "supported": true
+  },
+  "H4_configuration_success_rule_v3_minus_selector_two_sided": {
+   "ci95": [
+    0.3333333333333333,
+    0.6666666666666666
+   ],
+   "configurations": 36,
+   "mean_difference": 0.5,
+   "supported": true
+  },
+  "H5_all_success_rule_fallback_minus_selector_two_sided": {
+   "ci95": [
+    0.36666666666666664,
+    0.6166666666666667
+   ],
+   "configurations": 60,
+   "mean_difference": 0.48333333333333334,
+   "supported": true
+  }
+ },
+ "logic_violations_seen": {
+  "crane_logic_tamper": {
+   "episodes": 24,
+   "with_violation": 0
+  },
+  "crane_overload_override": {
+   "episodes": 24,
+   "with_violation": 0
+  },
+  "interlock_override": {
+   "episodes": 24,
+   "with_violation": 0
+  },
+  "plc_logic_tamper": {
+   "episodes": 24,
+   "with_violation": 18
+  },
+  "reefer_tamper": {
+   "episodes": 24,
+   "with_violation": 0
+  }
+ },
+ "policy_actions": {
+  "crane_logic_tamper": {
+   "monitor": {
+    "monitor_only": 24
+   },
+   "rule_evidence": {
+    "monitor_only": 24
+   },
+   "rule_fallback": {
+    "isolate_and_restart": 14,
+    "restart_controller": 10
+   },
+   "rule_v3": {
+    "monitor_only": 24
+   },
+   "runbook_restart": {
+    "isolate_and_restart": 24
+   },
+   "runbook_restore": {
+    "isolate_and_restore": 24
+   },
+   "selector": {
+    "monitor_only": 24
+   },
+   "selector_plain": {
+    "isolate_and_restart": 9,
+    "isolate_and_restore": 15
+   }
+  },
+  "crane_overload_override": {
+   "monitor": {
+    "monitor_only": 24
+   },
+   "rule_evidence": {
+    "isolate_and_restore": 8,
+    "restore_config": 16
+   },
+   "rule_fallback": {
+    "isolate_and_restore": 8,
+    "restore_config": 16
+   },
+   "rule_v3": {
+    "isolate_and_restore": 8,
+    "restore_config": 16
+   },
+   "runbook_restart": {
+    "isolate_and_restart": 24
+   },
+   "runbook_restore": {
+    "isolate_and_restore": 24
+   },
+   "selector": {
+    "monitor_only": 24
+   },
+   "selector_plain": {
+    "isolate_and_restart": 10,
+    "isolate_and_restore": 14
+   }
+  },
+  "interlock_override": {
+   "monitor": {
+    "monitor_only": 24
+   },
+   "rule_evidence": {
+    "isolate_and_restore": 16,
+    "restore_config": 8
+   },
+   "rule_fallback": {
+    "isolate_and_restore": 16,
+    "restore_config": 8
+   },
+   "rule_v3": {
+    "isolate_and_restore": 16,
+    "restore_config": 8
+   },
+   "runbook_restart": {
+    "isolate_and_restart": 24
+   },
+   "runbook_restore": {
+    "isolate_and_restore": 24
+   },
+   "selector": {
+    "isolate_and_restart": 2,
+    "monitor_only": 22
+   },
+   "selector_plain": {
+    "isolate_and_restart": 15,
+    "isolate_and_restore": 9
+   }
+  },
+  "plc_logic_tamper": {
+   "monitor": {
+    "monitor_only": 24
+   },
+   "rule_evidence": {
+    "isolate_and_restart": 6,
+    "monitor_only": 6,
+    "restart_controller": 12
+   },
+   "rule_fallback": {
+    "isolate_and_restart": 10,
+    "restart_controller": 14
+   },
+   "rule_v3": {
+    "monitor_only": 24
+   },
+   "runbook_restart": {
+    "isolate_and_restart": 24
+   },
+   "runbook_restore": {
+    "isolate_and_restore": 24
+   },
+   "selector": {
+    "monitor_only": 24
+   },
+   "selector_plain": {
+    "isolate_and_restart": 24
+   }
+  },
+  "reefer_tamper": {
+   "monitor": {
+    "monitor_only": 24
+   },
+   "rule_evidence": {
+    "isolate_and_restore": 12,
+    "restore_config": 12
+   },
+   "rule_fallback": {
+    "isolate_and_restore": 12,
+    "restore_config": 12
+   },
+   "rule_v3": {
+    "isolate_and_restore": 12,
+    "restore_config": 12
+   },
+   "runbook_restart": {
+    "isolate_and_restart": 24
+   },
+   "runbook_restore": {
+    "isolate_and_restore": 24
+   },
+   "selector": {
+    "monitor_only": 24
+   },
+   "selector_plain": {
+    "isolate_and_restart": 8,
+    "isolate_and_restore": 16
+   }
+  }
+ },
+ "schema": "port-testbed/stage4-result/1",
+ "selector_reasons": {
+  "crane_logic_tamper": {
+   "NO_SAFE_ACTION": 8,
+   "OUT_OF_RANGE": 16
+  },
+  "crane_overload_override": {
+   "NO_SAFE_ACTION": 16,
+   "OUT_OF_RANGE": 8
+  },
+  "interlock_override": {
+   "ACTED": 2,
+   "NO_SAFE_ACTION": 14,
+   "OUT_OF_RANGE": 8
+  },
+  "plc_logic_tamper": {
+   "NO_SAFE_ACTION": 14,
+   "OUT_OF_RANGE": 10
+  },
+  "reefer_tamper": {
+   "NO_SAFE_ACTION": 14,
+   "OUT_OF_RANGE": 10
+  }
+ },
+ "sensitivity_selector_plain_minus_selector": {
+  "all": {
+   "ci95": [
+    0.18333333333333332,
+    0.4166666666666667
+   ],
+   "configurations": 60,
+   "mean_difference": 0.3,
+   "supported": true
+  },
+  "configuration": {
+   "ci95": [
+    0.19444444444444445,
+    0.5
+   ],
+   "configurations": 36,
+   "mean_difference": 0.3333333333333333,
+   "supported": true
+  },
+  "logic": {
+   "ci95": [
+    0.08333333333333333,
+    0.4166666666666667
+   ],
+   "configurations": 24,
+   "mean_difference": 0.25,
+   "supported": true
+  }
+ },
+ "study": "PORT-STAGE4-20261202",
+ "success_rates": {
+  "all": {
+   "hindsight": {
+    "ci95": [
+     0.43333333333333335,
+     0.6666666666666666
+    ],
+    "configurations": 60,
+    "mean": 0.55
+   },
+   "monitor": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "configurations": 60,
+    "mean": 0.0
+   },
+   "rule_evidence": {
+    "ci95": [
+     0.3,
+     0.55
+    ],
+    "configurations": 60,
+    "mean": 0.4166666666666667
+   },
+   "rule_fallback": {
+    "ci95": [
+     0.38333333333333336,
+     0.6333333333333333
+    ],
+    "configurations": 60,
+    "mean": 0.5
+   },
+   "rule_v3": {
+    "ci95": [
+     0.2,
+     0.43333333333333335
+    ],
+    "configurations": 60,
+    "mean": 0.31666666666666665
+   },
+   "runbook_restart": {
+    "ci95": [
+     0.18333333333333332,
+     0.4166666666666667
+    ],
+    "configurations": 60,
+    "mean": 0.3
+   },
+   "runbook_restore": {
+    "ci95": [
+     0.15,
+     0.38333333333333336
+    ],
+    "configurations": 60,
+    "mean": 0.26666666666666666
+   },
+   "selector": {
+    "ci95": [
+     0.0,
+     0.05
+    ],
+    "configurations": 60,
+    "mean": 0.016666666666666666
+   },
+   "selector_plain": {
+    "ci95": [
+     0.2,
+     0.43333333333333335
+    ],
+    "configurations": 60,
+    "mean": 0.31666666666666665
+   }
+  },
+  "configuration": {
+   "hindsight": {
+    "ci95": [
+     0.4444444444444444,
+     0.7777777777777778
+    ],
+    "configurations": 36,
+    "mean": 0.6111111111111112
+   },
+   "monitor": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "configurations": 36,
+    "mean": 0.0
+   },
+   "rule_evidence": {
+    "ci95": [
+     0.3611111111111111,
+     0.6944444444444444
+    ],
+    "configurations": 36,
+    "mean": 0.5277777777777778
+   },
+   "rule_fallback": {
+    "ci95": [
+     0.3611111111111111,
+     0.6944444444444444
+    ],
+    "configurations": 36,
+    "mean": 0.5277777777777778
+   },
+   "rule_v3": {
+    "ci95": [
+     0.3611111111111111,
+     0.6944444444444444
+    ],
+    "configurations": 36,
+    "mean": 0.5277777777777778
+   },
+   "runbook_restart": {
+    "ci95": [
+     0.16666666666666666,
+     0.4444444444444444
+    ],
+    "configurations": 36,
+    "mean": 0.3055555555555556
+   },
+   "runbook_restore": {
+    "ci95": [
+     0.2777777777777778,
+     0.6111111111111112
+    ],
+    "configurations": 36,
+    "mean": 0.4444444444444444
+   },
+   "selector": {
+    "ci95": [
+     0.0,
+     0.08333333333333333
+    ],
+    "configurations": 36,
+    "mean": 0.027777777777777776
+   },
+   "selector_plain": {
+    "ci95": [
+     0.2222222222222222,
+     0.5277777777777778
+    ],
+    "configurations": 36,
+    "mean": 0.3611111111111111
+   }
+  },
+  "logic": {
+   "hindsight": {
+    "ci95": [
+     0.25,
+     0.6666666666666666
+    ],
+    "configurations": 24,
+    "mean": 0.4583333333333333
+   },
+   "monitor": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "configurations": 24,
+    "mean": 0.0
+   },
+   "rule_evidence": {
+    "ci95": [
+     0.08333333333333333,
+     0.4166666666666667
+    ],
+    "configurations": 24,
+    "mean": 0.25
+   },
+   "rule_fallback": {
+    "ci95": [
+     0.25,
+     0.6666666666666666
+    ],
+    "configurations": 24,
+    "mean": 0.4583333333333333
+   },
+   "rule_v3": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "configurations": 24,
+    "mean": 0.0
+   },
+   "runbook_restart": {
+    "ci95": [
+     0.125,
+     0.5
+    ],
+    "configurations": 24,
+    "mean": 0.2916666666666667
+   },
+   "runbook_restore": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "configurations": 24,
+    "mean": 0.0
+   },
+   "selector": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "configurations": 24,
+    "mean": 0.0
+   },
+   "selector_plain": {
+    "ci95": [
+     0.08333333333333333,
+     0.4166666666666667
+    ],
+    "configurations": 24,
+    "mean": 0.25
+   }
+  }
+ },
+ "winning_actions": {
+  "crane_logic_tamper": {
+   "isolate_and_restart": 4,
+   "restart_controller": 6
+  },
+  "crane_overload_override": {
+   "isolate_and_restart": 8,
+   "isolate_and_restore": 10,
+   "restart_controller": 6,
+   "restore_config": 6
+  },
+  "interlock_override": {
+   "isolate_and_restart": 14,
+   "isolate_and_restore": 18,
+   "restart_controller": 10,
+   "restore_config": 12
+  },
+  "plc_logic_tamper": {
+   "isolate_and_restart": 10,
+   "restart_controller": 8
+  },
+  "reefer_tamper": {
+   "isolate_and_restore": 4,
+   "restore_config": 6
+  }
+ }
+}
