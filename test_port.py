@@ -408,5 +408,36 @@ class Stage4(unittest.TestCase):
         self.assertEqual(len(registered("test")["plan"]), 60)
 
 
+class Stage5(unittest.TestCase):
+    def test_plan_v5_false_alarms_only(self):
+        from plan_v5 import create_plan_v5
+        a = create_plan_v5(11, 60, "F")
+        self.assertEqual(plan_digest(a), plan_digest(create_plan_v5(11, 60, "F")))
+        self.assertTrue(all(c["incident"] == "false_alarm" and not c["persistent"] for c in a))
+        for lvl in ("low", "mid", "high"):
+            self.assertEqual(sum(c["noise_level"] == lvl for c in a), 20)
+        self.assertEqual(sum("legit_targets" in c for c in a), 30)
+
+    def test_false_alarm_tamper_changes_nothing(self):
+        from arm_v5 import ActorsV5
+
+        class FakeSim:
+            cfg = {"incident": "false_alarm"}
+
+            def now(self):
+                return 600.0
+        actor = ActorsV5.__new__(ActorsV5)
+        actor.sim, actor.log = FakeSim(), []
+        actor.tamper()
+        self.assertEqual(actor.log, [{"t": 600.0, "event": "false_alarm"}])
+
+    def test_stage5_registration_matches(self):
+        import os
+        if not os.path.exists("protocol_stage5.json"):
+            self.skipTest("stage 5 not registered yet")
+        from run_stage5 import registered
+        self.assertEqual(len(registered("test")["plan"]), 60)
+
+
 if __name__ == "__main__":
     unittest.main()
