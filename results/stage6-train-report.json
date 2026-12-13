@@ -1,0 +1,103 @@
+{
+ "bounds": {
+  "ambient_c": [
+   24.6,
+   37.8
+  ],
+  "crane_limit_deviation_t": [
+   0.0,
+   24.0
+  ],
+  "crane_max_load_t": [
+   13.783652685887901,
+   54.5842046052502
+  ],
+  "hh_deviation_m": [
+   0.0,
+   2.5
+  ],
+  "logic_violations": [
+   0.0,
+   2.0
+  ],
+  "planned_cargo_change": [
+   0.0,
+   1.0
+  ],
+  "pump_enable": [
+   0.0,
+   1.0
+  ],
+  "pump_on": [
+   0.0,
+   1.0
+  ],
+  "q_in": [
+   0.512,
+   0.905
+  ],
+  "q_out": [
+   0.577,
+   0.99
+  ],
+  "q_pump": [
+   0.0,
+   1.397
+  ],
+  "reefer_max_deviation_c": [
+   0.16000000000000014,
+   5.140000000000001
+  ],
+  "reefer_mismatch_frac": [
+   0.0,
+   0.3333333333333333
+  ],
+  "reefer_mismatch_warming_c_per_min": [
+   0.0,
+   1.1400000000000006
+  ],
+  "reefer_out_of_band_frac": [
+   0.0,
+   0.25
+  ],
+  "restart_s": [
+   120.0,
+   590.0
+  ],
+  "t1_level_m": [
+   8.68,
+   12.19
+  ],
+  "t1_rate_m_per_min": [
+   -0.17,
+   0.14
+  ],
+  "t2_level_m": [
+   3.2,
+   8.17
+  ]
+ },
+ "calibration_episodes": 40,
+ "calibration_hindsight": 34,
+ "calibration_hybrid_successes_by_delta": {
+  "0.0": 30,
+  "0.1": 32,
+  "0.2": 32,
+  "0.3": 32,
+  "0.5": 32,
+  "never": 32
+ },
+ "calibration_plain_successes": 24,
+ "calibration_rows": 240,
+ "calibration_rule_successes": {
+  "rule_evidence": 32,
+  "rule_fallback": 24
+ },
+ "calibration_selector_successes": 20,
+ "chosen_delta": "never",
+ "chosen_rule": "rule_evidence",
+ "model_sha256": "b62014ad7eab0d1fabcab96673edc4d6da74d5debc3976a8b4114fe84bffa117",
+ "radius_m3": 207.8531860667108,
+ "rows_without_usable_telemetry": 0,
+ "train_rows": 480
+}

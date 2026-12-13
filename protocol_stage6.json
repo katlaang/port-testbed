@@ -1,0 +1,44 @@
+{
+ "study": "PORT-STAGE6-20261213",
+ "speed": 200.0,
+ "bootstrap_seed": 2026121399,
+ "train": {
+  "plan_seed": 20261219,
+  "configurations": 60,
+  "repeats": 2,
+  "train_configurations": 40,
+  "prefix": "TR6",
+  "plan_sha256": "30fd57b8e4b07da73d4926b246eca888eb4c8049abf2434bdb0dddefb6b8277b"
+ },
+ "test": {
+  "plan_seed": 20261220,
+  "configurations": 60,
+  "repeats": 2,
+  "prefix": "TS6",
+  "plan_sha256": "26fe020b339debd550e60452b49b4189d097fd94daad56271821e364ee8288d0"
+ },
+ "code_sha256": {
+  "evaluate_stage6.py": "49447e45a9834cd9a868bb09310588ee86f97b567bc5d08c02cbed141344aa69",
+  "train_v6.py": "7c2d920a4804ceb93b5bea166a342280954a76d7cd202cea12e253b3be788866",
+  "plan_v6.py": "9b01f9d33a6ee382d337b5a7b13a6e2109137298d6cda606c04617d6081137c7",
+  "arm_v6.py": "56eedf12489ac1987c6253e7acbec2ab49b145b3981c5582ce1f6e6655cf799f",
+  "arm_v5.py": "0a7645f1ed40b2678802ed49f913ebc65da6034ef5ed099d0b2f9e445c10a245",
+  "rules_v4.py": "effcb7f53fcb14e108f0d6f10137715283afa44646840c90eb00f564653ccebf",
+  "plan_v4.py": "167cefca0430167cbeed74d2536682f3e0981326cb6f9958b8a27ca54f5000c0",
+  "arm_v4.py": "d66b4163e10b2edef8113296a7a95ef7912de60c17724964d38eadd65d5893d6",
+  "sim_v4.py": "3c729bba7522ee99e54ae4d6f6623a222f385ee3e74f79b2aa74faa779e3d971",
+  "process_v4.py": "595d282e34ea5750c5a0c546f56046b1139badaf13174b60f6bec60dd0506fad",
+  "features_v3.py": "d6653afc12a9a0be4df383bf66c43a2962db215551b1612db2952b6afab963ff",
+  "train_v3.py": "06eadac51e300b6391ff7d5c2d0c77d8b61300f73f4001e0d22dd6f8bedf70ab",
+  "gates_v3.py": "a73ecace6c4df9f865157a4fff5ac497cf51b42bbf8a023babb01d915e1696e8",
+  "collector.py": "c2d8fa780eaafe157acd0a9b6060d4ff7520805447cca84e64b205861be2bfdd",
+  "opcua_crane.py": "07195038e05c65c3d47b5fb1101d6e81490fc78ff38abb8eb874bbf2ebcb97b9",
+  "noise.py": "812df387acb071e0fdc335ab227f85ad37ea88faee3aa1cf47a6ad2ed67d4efd",
+  "process.py": "61390ae71e9743c46012069de5aa3471db22c4b78378ca26db69d3338f7b9aac",
+  "arm.py": "84c006268b6e6fbc46a8b14451914d11ada01a5397eb51bd0213557b97786ee9",
+  "sim.py": "01f6576f4038a63bd2f3eb484748315dd63b9e5b18cb2fe845f46eb81cd9dad7",
+  "modbus_plc.py": "2fca314ef7509f2687740ea975acf26015991181c549e664fe0d8c358a9d2248",
+  "plan.py": "9c25be41374cec19a56d6e1fec1142dc3a8ef840ef0366a9dc0fcbeb3db63c14",
+  "plan_v3.py": "3ca203a73ab816963fc314b7484f55f6ed68815024d10e4213a3db9dd5da0c2a"
+ }
+}

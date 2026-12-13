@@ -296,3 +296,54 @@ with no false alarms, 0.675 / 0.708 / 0.658 at half, 0.815 / 0.942 / 0.932 at 90
 * The smoke check (5 configurations) showed no restart spoiling cargo; the test campaign showed
   it in 18 of 120 episodes. As in stage 4, the pilot was too small to estimate rates; it was used
   only to check mechanics, and the hypotheses were not changed after it.
+
+## Stage 6 (registered hypotheses, hybrid of rule and selector, 60 configurations, 120 episodes)
+
+Registration commit afef51e (before any stage 6 data). Training campaign run 49080103112 (720
+arms), test campaign run 49080108454 (720 arms, 120 of 120 episodes complete), selector v6 and
+hybrid frozen in run 49083126483 (SHA-256
+b62014ad7eab0d1fabcab96673edc4d6da74d5debc3976a8b4114fe84bffa117), scored in run 49083246973.
+Numbers copied from `results/stage6-train-report.json` and `results/stage6-result.json`.
+
+Half the alerts in each plan were false. The hybrid takes a rule's action unless the selector's
+best admissible action is predicted to succeed at least delta more often.
+
+**Calibration choices (40 calibration episodes, frozen before the test).** The evidence rule
+succeeded in 32 and the fallback rule in 24, so the evidence rule was chosen. The hybrid
+succeeded in 30 with delta 0.0 and in 32 with every larger delta, the same as the rule alone;
+under the registered tie rule delta became "never", so the hybrid is the evidence rule and H1
+could not be supported.
+
+| Hypothesis | Estimate | 95% interval | Supported |
+|---|---|---|---|
+| H1 success, hybrid minus chosen rule | 0.000 | [0.000, 0.000] | no |
+| H2 disruption, hybrid minus chosen rule, below 100 m3 | 0 m3 | [0, 0] | yes |
+| H3 success, plain selector minus chosen rule (two-sided) | -0.017 | [-0.083, 0.033] | no |
+| H4 success, safeguarded selector minus chosen rule (two-sided) | -0.050 | [-0.133, 0.017] | no |
+
+Successes and mean lost flow per episode (m3):
+
+| Policy | All (120) | Incidents (60) | False alarms (60) | Lost flow, all |
+|---|---|---|---|---|
+| Evidence rule (chosen; equals the hybrid) | 72 | 12 | 60 | 64 |
+| Fallback rule | 68 | 16 | 52 | 372 |
+| Stage 3 rule | 70 | 10 | 60 | 7 |
+| Selector v6, plain | 70 | 12 | 58 | 317 |
+| Selector v6, safeguarded | 66 | 8 | 58 | 156 |
+| Runbook, block and restart | 50 | 16 | 34 | 519 |
+| Monitor | 60 | 0 | 60 | 25 |
+| Hindsight ceiling | 76 | 16 | 60 | |
+
+Only 16 of the 60 incident episodes were winnable by any action; in the rest the harm happened
+before the response. The evidence rule won 12 of those 16 and every false alarm. The fallback rule
+won all 16 winnable incidents and lost 8 false alarms to envelope breaches during restarts.
+
+### Reading
+
+* Giving the selector the evidence the rule uses, and training it on false alarms as well as
+  incidents, did not make it beat the evidence rule. On calibration no override threshold added a
+  success, so the registered hybrid fell back to the rule.
+* On the test campaign neither the plain nor the safeguarded selector differed measurably from
+  the evidence rule, and both caused more disruption (317 and 156 m3 per episode against 64).
+* At a 50% false-alarm share the evidence rule came within 4 successes of the hindsight ceiling
+  with low disruption, consistent with the stage 5 break-even estimate.
