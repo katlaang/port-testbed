@@ -336,7 +336,7 @@ Successes and mean lost flow per episode (m3):
 
 Only 16 of the 60 incident episodes were winnable by any action; in the rest the harm happened
 before the response. The evidence rule won 12 of those 16 and every false alarm. The fallback rule
-won all 16 winnable incidents and lost 8 false alarms to cargo spoiled during restarts.
+won all 16 winnable incidents and lost 8 false alarms to envelope breaches during restarts.
 
 ### Reading
 
