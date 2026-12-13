@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: 'smoke (excluded), smoke4 (excluded), stage1, train, stage2, evaluate2, stage3train, train3, stage3test, evaluate3, diagnose3, fixcheck, stage4train, stage4test, train4, evaluate4, smoke5 (excluded), stage5test, evaluate5'
+        description: 'smoke (excluded), smoke4 (excluded), stage1, train, stage2, evaluate2, stage3train, train3, stage3test, evaluate3, diagnose3, fixcheck, stage4train, stage4test, train4, evaluate4, smoke5 (excluded), stage5test, evaluate5, stage6train, stage6test, train6, evaluate6'
         default: 'smoke'
       run_id:
         description: 'train: the stage1 run id; evaluate2: the stage2 run id'
@@ -575,5 +575,108 @@ jobs:
           git config user.email katlaang@users.noreply.github.com
           git add results/stage5-result.json
           git commit -m "stage 5: registered result (run ${{ github.run_id }})"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
+
+  stage6:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && (github.event.inputs.stage == 'stage6train' || github.event.inputs.stage == 'stage6test')
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Registered stage six campaign (one shard)
+        run: |
+          PHASE=$([ "${{ github.event.inputs.stage }}" = "stage6train" ] && echo train || echo test)
+          python run_stage6.py --phase $PHASE --shard ${{ matrix.shard }} --shards 10 --output results/stage6-$PHASE/shard-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ github.event.inputs.stage }}-raw-shard-${{ matrix.shard }}
+          path: results/
+          retention-days: 90
+
+  train6:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.stage == 'train6'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage6train-raw-shard-*
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/raw
+          merge-multiple: true
+      - name: Train and freeze selector v6 and the hybrid as registered
+        run: |
+          python train_v6.py --records "$RUNNER_TEMP/raw/stage6-train" --model "$RUNNER_TEMP/selector_v6.joblib" --report results/stage6-train-report.json
+          sha256sum "$RUNNER_TEMP/selector_v6.joblib" | cut -d' ' -f1 | tee results/selector_v6.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage6-selector
+          path: ${{ runner.temp }}/selector_v6.joblib
+          retention-days: 90
+      - name: Commit the training report
+        run: |
+          git config user.name katlaang
+          git config user.email katlaang@users.noreply.github.com
+          git add results/stage6-train-report.json results/selector_v6.sha256
+          git commit -m "stage 6: selector v6 and hybrid training report (run ${{ github.run_id }})"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
+
+  evaluate6:
+    needs: unit-tests
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.stage == 'evaluate6'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage6test-raw-shard-*
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/raw
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage6-selector
+          run-id: ${{ github.event.inputs.model_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/model
+      - name: Score stage six as registered
+        run: |
+          python evaluate_stage6.py --records "$RUNNER_TEMP/raw/stage6-test" --model "$RUNNER_TEMP/model/selector_v6.joblib" \
+            --model-sha256 "$(cat results/selector_v6.sha256)" --output results/stage6-result.json
+          git config user.name katlaang
+          git config user.email katlaang@users.noreply.github.com
+          git add results/stage6-result.json
+          git commit -m "stage 6: registered result (run ${{ github.run_id }})"
           git pull --rebase origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}

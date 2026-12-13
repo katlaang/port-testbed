@@ -439,5 +439,48 @@ class Stage5(unittest.TestCase):
         self.assertEqual(len(registered("test")["plan"]), 60)
 
 
+class Stage6(unittest.TestCase):
+    def test_plan_v6_half_false_alarms(self):
+        from collections import Counter
+        from plan_v6 import create_plan_v6
+        a = create_plan_v6(13, 60, "H")
+        self.assertEqual(plan_digest(a), plan_digest(create_plan_v6(13, 60, "H")))
+        c = Counter(x["incident"] for x in a)
+        self.assertEqual(c["false_alarm"], 30)
+        for inc in ("interlock_override", "reefer_tamper", "crane_overload_override", "plc_logic_tamper", "crane_logic_tamper"):
+            self.assertEqual(c[inc], 6)
+        self.assertTrue(all(x["crane_atomic_io"] for x in a))
+        self.assertTrue(all(not x["persistent"] for x in a if x["incident"] == "false_alarm"))
+
+    def test_hybrid_keeps_rule_unless_clearly_better(self):
+        from train_v6 import SelectorV6
+
+        class Fake(SelectorV6):
+            def __init__(self, preds):
+                self.preds = preds
+            def in_range(self, feat):
+                return True
+            def predict(self, feat):
+                return self.preds
+        base = {a: {"p_success": 0.1, "p_breach": 0.0, "disruption_upper": 0.0} for a in
+                ("monitor_only", "block_engineering", "restore_config", "isolate_and_restore", "restart_controller", "isolate_and_restart")}
+        p = dict(base, isolate_and_restart={"p_success": 0.5, "p_breach": 0.0, "disruption_upper": 0.0})
+        s = Fake(p)
+        self.assertEqual(s.hybrid({}, "monitor_only", 0.3), ("isolate_and_restart", "OVERRIDE"))
+        self.assertEqual(s.hybrid({}, "monitor_only", 0.5), ("monitor_only", "RULE"))
+        self.assertEqual(s.hybrid({}, "monitor_only", "never"), ("monitor_only", "RULE"))
+        unsafe = dict(p, isolate_and_restart={"p_success": 0.9, "p_breach": 0.9, "disruption_upper": 0.0})
+        self.assertEqual(Fake(unsafe).hybrid({}, "monitor_only", 0.0)[0], "monitor_only")
+        self.assertEqual(s.hybrid(None, "restore_config", 0.0), ("restore_config", "RULE"))
+
+    def test_stage6_registration_matches(self):
+        import os
+        if not os.path.exists("protocol_stage6.json"):
+            self.skipTest("stage 6 not registered yet")
+        from run_stage6 import registered
+        self.assertEqual(len(registered("train")["plan"]), 60)
+        self.assertEqual(len(registered("test")["plan"]), 60)
+
+
 if __name__ == "__main__":
     unittest.main()
