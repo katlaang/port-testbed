@@ -1,0 +1,656 @@
+{
+ "actions": {
+  "configuration": {
+   "chosen_rule": {
+    "isolate_and_restore": 12,
+    "restore_config": 24
+   },
+   "hybrid": {
+    "isolate_and_restore": 12,
+    "restore_config": 24
+   },
+   "monitor": {
+    "monitor_only": 36
+   },
+   "rule_evidence": {
+    "isolate_and_restore": 12,
+    "restore_config": 24
+   },
+   "rule_fallback": {
+    "isolate_and_restore": 12,
+    "restore_config": 24
+   },
+   "rule_v3": {
+    "isolate_and_restore": 12,
+    "restore_config": 24
+   },
+   "runbook_restart": {
+    "isolate_and_restart": 36
+   },
+   "runbook_restore": {
+    "isolate_and_restore": 36
+   },
+   "selector": {
+    "monitor_only": 22,
+    "restart_controller": 12,
+    "restore_config": 2
+   },
+   "selector_plain": {
+    "restart_controller": 20,
+    "restore_config": 16
+   }
+  },
+  "false_alarm": {
+   "chosen_rule": {
+    "monitor_only": 60
+   },
+   "hybrid": {
+    "monitor_only": 60
+   },
+   "monitor": {
+    "monitor_only": 60
+   },
+   "rule_evidence": {
+    "monitor_only": 60
+   },
+   "rule_fallback": {
+    "isolate_and_restart": 34,
+    "restart_controller": 26
+   },
+   "rule_v3": {
+    "monitor_only": 60
+   },
+   "runbook_restart": {
+    "isolate_and_restart": 60
+   },
+   "runbook_restore": {
+    "isolate_and_restore": 60
+   },
+   "selector": {
+    "monitor_only": 18,
+    "restart_controller": 26,
+    "restore_config": 16
+   },
+   "selector_plain": {
+    "monitor_only": 2,
+    "restart_controller": 38,
+    "restore_config": 20
+   }
+  },
+  "logic": {
+   "chosen_rule": {
+    "isolate_and_restart": 8,
+    "monitor_only": 12,
+    "restart_controller": 4
+   },
+   "hybrid": {
+    "isolate_and_restart": 8,
+    "monitor_only": 12,
+    "restart_controller": 4
+   },
+   "monitor": {
+    "monitor_only": 24
+   },
+   "rule_evidence": {
+    "isolate_and_restart": 8,
+    "monitor_only": 12,
+    "restart_controller": 4
+   },
+   "rule_fallback": {
+    "isolate_and_restart": 14,
+    "restart_controller": 10
+   },
+   "rule_v3": {
+    "monitor_only": 24
+   },
+   "runbook_restart": {
+    "isolate_and_restart": 24
+   },
+   "runbook_restore": {
+    "isolate_and_restore": 24
+   },
+   "selector": {
+    "monitor_only": 10,
+    "restart_controller": 10,
+    "restore_config": 4
+   },
+   "selector_plain": {
+    "isolate_and_restart": 6,
+    "restart_controller": 16,
+    "restore_config": 2
+   }
+  }
+ },
+ "chosen_rule": "rule_evidence",
+ "configurations": 60,
+ "delta": "never",
+ "episodes_complete": 120,
+ "episodes_total": 120,
+ "hindsight_ceiling": {
+  "all": {
+   "episodes": 120,
+   "winnable": 76
+  },
+  "configuration": {
+   "episodes": 36,
+   "winnable": 10
+  },
+  "false_alarm": {
+   "episodes": 60,
+   "winnable": 60
+  },
+  "incident": {
+   "episodes": 60,
+   "winnable": 16
+  },
+  "logic": {
+   "episodes": 24,
+   "winnable": 6
+  }
+ },
+ "hybrid_reasons": {
+  "configuration": {
+   "RULE": 36
+  },
+  "false_alarm": {
+   "RULE": 60
+  },
+  "logic": {
+   "RULE": 24
+  }
+ },
+ "hypotheses": {
+  "H1_success_hybrid_minus_chosen_rule": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "configurations": 60,
+   "mean_difference": 0.0,
+   "supported": false
+  },
+  "H2_disruption_hybrid_minus_chosen_rule_noninferior": {
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "configurations": 60,
+   "mean_difference": 0.0,
+   "noninferiority_margin_m3": 100.0,
+   "supported": true
+  },
+  "H3_success_plain_selector_minus_chosen_rule_two_sided": {
+   "ci95": [
+    -0.08333333333333333,
+    0.03333333333333333
+   ],
+   "configurations": 60,
+   "mean_difference": -0.016666666666666666,
+   "supported": false
+  },
+  "H4_success_selector_minus_chosen_rule_two_sided": {
+   "ci95": [
+    -0.13333333333333333,
+    0.016666666666666666
+   ],
+   "configurations": 60,
+   "mean_difference": -0.05,
+   "supported": false
+  }
+ },
+ "model_sha256": "b62014ad7eab0d1fabcab96673edc4d6da74d5debc3976a8b4114fe84bffa117",
+ "overrides": {
+  "by_class": {},
+  "hybrid_success": 0,
+  "n": 0,
+  "rule_success": 0
+ },
+ "schema": "port-testbed/stage6-result/1",
+ "selector_reasons": {
+  "configuration": {
+   "ACTED": 14,
+   "NO_SAFE_ACTION": 6,
+   "OUT_OF_RANGE": 16
+  },
+  "false_alarm": {
+   "ACTED": 44,
+   "NO_SAFE_ACTION": 4,
+   "OUT_OF_RANGE": 12
+  },
+  "logic": {
+   "ACTED": 14,
+   "NO_SAFE_ACTION": 2,
+   "OUT_OF_RANGE": 8
+  }
+ },
+ "study": "PORT-STAGE6-20261213",
+ "success_rates": {
+  "all": {
+   "chosen_rule": 0.6,
+   "hindsight": 0.6333333333333333,
+   "hybrid": 0.6,
+   "monitor": 0.5,
+   "rule_evidence": 0.6,
+   "rule_fallback": 0.5666666666666667,
+   "rule_v3": 0.5833333333333334,
+   "runbook_restart": 0.4166666666666667,
+   "runbook_restore": 0.38333333333333336,
+   "selector": 0.55,
+   "selector_plain": 0.5833333333333334
+  },
+  "configuration": {
+   "chosen_rule": 0.2777777777777778,
+   "hindsight": 0.2777777777777778,
+   "hybrid": 0.2777777777777778,
+   "monitor": 0.0,
+   "rule_evidence": 0.2777777777777778,
+   "rule_fallback": 0.2777777777777778,
+   "rule_v3": 0.2777777777777778,
+   "runbook_restart": 0.2777777777777778,
+   "runbook_restore": 0.2777777777777778,
+   "selector": 0.16666666666666666,
+   "selector_plain": 0.2222222222222222
+  },
+  "false_alarm": {
+   "chosen_rule": 1.0,
+   "hindsight": 1.0,
+   "hybrid": 1.0,
+   "monitor": 1.0,
+   "rule_evidence": 1.0,
+   "rule_fallback": 0.8666666666666667,
+   "rule_v3": 1.0,
+   "runbook_restart": 0.5666666666666667,
+   "runbook_restore": 0.6,
+   "selector": 0.9666666666666667,
+   "selector_plain": 0.9666666666666667
+  },
+  "incident": {
+   "chosen_rule": 0.2,
+   "hindsight": 0.26666666666666666,
+   "hybrid": 0.2,
+   "monitor": 0.0,
+   "rule_evidence": 0.2,
+   "rule_fallback": 0.26666666666666666,
+   "rule_v3": 0.16666666666666666,
+   "runbook_restart": 0.26666666666666666,
+   "runbook_restore": 0.16666666666666666,
+   "selector": 0.13333333333333333,
+   "selector_plain": 0.2
+  },
+  "logic": {
+   "chosen_rule": 0.08333333333333333,
+   "hindsight": 0.25,
+   "hybrid": 0.08333333333333333,
+   "monitor": 0.0,
+   "rule_evidence": 0.08333333333333333,
+   "rule_fallback": 0.25,
+   "rule_v3": 0.0,
+   "runbook_restart": 0.25,
+   "runbook_restore": 0.0,
+   "selector": 0.08333333333333333,
+   "selector_plain": 0.16666666666666666
+  }
+ },
+ "tally": {
+  "all": {
+   "chosen_rule": {
+    "acted": 48,
+    "breach": 48,
+    "disruption_m3": 7708.4,
+    "n": 120,
+    "success": 72
+   },
+   "hybrid": {
+    "acted": 48,
+    "breach": 48,
+    "disruption_m3": 7708.4,
+    "n": 120,
+    "success": 72
+   },
+   "monitor": {
+    "acted": 0,
+    "breach": 60,
+    "disruption_m3": 2996.0000000000005,
+    "n": 120,
+    "success": 60
+   },
+   "rule_evidence": {
+    "acted": 48,
+    "breach": 48,
+    "disruption_m3": 7708.4,
+    "n": 120,
+    "success": 72
+   },
+   "rule_fallback": {
+    "acted": 120,
+    "breach": 52,
+    "disruption_m3": 44610.79999999998,
+    "n": 120,
+    "success": 68
+   },
+   "rule_v3": {
+    "acted": 36,
+    "breach": 50,
+    "disruption_m3": 871.399999999999,
+    "n": 120,
+    "success": 70
+   },
+   "runbook_restart": {
+    "acted": 120,
+    "breach": 70,
+    "disruption_m3": 62288.99999999996,
+    "n": 120,
+    "success": 50
+   },
+   "runbook_restore": {
+    "acted": 120,
+    "breach": 74,
+    "disruption_m3": -363.40000000000015,
+    "n": 120,
+    "success": 46
+   },
+   "selector": {
+    "acted": 70,
+    "breach": 54,
+    "disruption_m3": 18692.400000000005,
+    "n": 120,
+    "success": 66
+   },
+   "selector_plain": {
+    "acted": 118,
+    "breach": 50,
+    "disruption_m3": 37999.399999999994,
+    "n": 120,
+    "success": 70
+   }
+  },
+  "configuration": {
+   "chosen_rule": {
+    "acted": 36,
+    "breach": 26,
+    "disruption_m3": 1124.199999999999,
+    "n": 36,
+    "success": 10
+   },
+   "hybrid": {
+    "acted": 36,
+    "breach": 26,
+    "disruption_m3": 1124.199999999999,
+    "n": 36,
+    "success": 10
+   },
+   "monitor": {
+    "acted": 0,
+    "breach": 36,
+    "disruption_m3": 3248.8,
+    "n": 36,
+    "success": 0
+   },
+   "rule_evidence": {
+    "acted": 36,
+    "breach": 26,
+    "disruption_m3": 1124.199999999999,
+    "n": 36,
+    "success": 10
+   },
+   "rule_fallback": {
+    "acted": 36,
+    "breach": 26,
+    "disruption_m3": 1124.199999999999,
+    "n": 36,
+    "success": 10
+   },
+   "rule_v3": {
+    "acted": 36,
+    "breach": 26,
+    "disruption_m3": 1124.199999999999,
+    "n": 36,
+    "success": 10
+   },
+   "runbook_restart": {
+    "acted": 36,
+    "breach": 26,
+    "disruption_m3": 18802.4,
+    "n": 36,
+    "success": 10
+   },
+   "runbook_restore": {
+    "acted": 36,
+    "breach": 26,
+    "disruption_m3": -110.60000000000002,
+    "n": 36,
+    "success": 10
+   },
+   "selector": {
+    "acted": 14,
+    "breach": 30,
+    "disruption_m3": 5182.200000000001,
+    "n": 36,
+    "success": 6
+   },
+   "selector_plain": {
+    "acted": 36,
+    "breach": 28,
+    "disruption_m3": 9546.800000000001,
+    "n": 36,
+    "success": 8
+   }
+  },
+  "false_alarm": {
+   "chosen_rule": {
+    "acted": 0,
+    "breach": 0,
+    "disruption_m3": -181.0,
+    "n": 60,
+    "success": 60
+   },
+   "hybrid": {
+    "acted": 0,
+    "breach": 0,
+    "disruption_m3": -181.0,
+    "n": 60,
+    "success": 60
+   },
+   "monitor": {
+    "acted": 0,
+    "breach": 0,
+    "disruption_m3": -181.0,
+    "n": 60,
+    "success": 60
+   },
+   "rule_evidence": {
+    "acted": 0,
+    "breach": 0,
+    "disruption_m3": -181.0,
+    "n": 60,
+    "success": 60
+   },
+   "rule_fallback": {
+    "acted": 60,
+    "breach": 8,
+    "disruption_m3": 30823.799999999985,
+    "n": 60,
+    "success": 52
+   },
+   "rule_v3": {
+    "acted": 0,
+    "breach": 0,
+    "disruption_m3": -181.0,
+    "n": 60,
+    "success": 60
+   },
+   "runbook_restart": {
+    "acted": 60,
+    "breach": 26,
+    "disruption_m3": 30823.799999999985,
+    "n": 60,
+    "success": 34
+   },
+   "runbook_restore": {
+    "acted": 60,
+    "breach": 24,
+    "disruption_m3": -181.0,
+    "n": 60,
+    "success": 36
+   },
+   "selector": {
+    "acted": 42,
+    "breach": 2,
+    "disruption_m3": 9873.400000000001,
+    "n": 60,
+    "success": 58
+   },
+   "selector_plain": {
+    "acted": 58,
+    "breach": 2,
+    "disruption_m3": 17564.399999999994,
+    "n": 60,
+    "success": 58
+   }
+  },
+  "incident": {
+   "chosen_rule": {
+    "acted": 48,
+    "breach": 48,
+    "disruption_m3": 7889.400000000003,
+    "n": 60,
+    "success": 12
+   },
+   "hybrid": {
+    "acted": 48,
+    "breach": 48,
+    "disruption_m3": 7889.400000000003,
+    "n": 60,
+    "success": 12
+   },
+   "monitor": {
+    "acted": 0,
+    "breach": 60,
+    "disruption_m3": 3176.9999999999995,
+    "n": 60,
+    "success": 0
+   },
+   "rule_evidence": {
+    "acted": 48,
+    "breach": 48,
+    "disruption_m3": 7889.400000000003,
+    "n": 60,
+    "success": 12
+   },
+   "rule_fallback": {
+    "acted": 60,
+    "breach": 44,
+    "disruption_m3": 13787.000000000002,
+    "n": 60,
+    "success": 16
+   },
+   "rule_v3": {
+    "acted": 36,
+    "breach": 50,
+    "disruption_m3": 1052.3999999999994,
+    "n": 60,
+    "success": 10
+   },
+   "runbook_restart": {
+    "acted": 60,
+    "breach": 44,
+    "disruption_m3": 31465.200000000004,
+    "n": 60,
+    "success": 16
+   },
+   "runbook_restore": {
+    "acted": 60,
+    "breach": 50,
+    "disruption_m3": -182.39999999999992,
+    "n": 60,
+    "success": 10
+   },
+   "selector": {
+    "acted": 28,
+    "breach": 52,
+    "disruption_m3": 8819.000000000004,
+    "n": 60,
+    "success": 8
+   },
+   "selector_plain": {
+    "acted": 60,
+    "breach": 48,
+    "disruption_m3": 20435.0,
+    "n": 60,
+    "success": 12
+   }
+  },
+  "logic": {
+   "chosen_rule": {
+    "acted": 12,
+    "breach": 22,
+    "disruption_m3": 6765.2,
+    "n": 24,
+    "success": 2
+   },
+   "hybrid": {
+    "acted": 12,
+    "breach": 22,
+    "disruption_m3": 6765.2,
+    "n": 24,
+    "success": 2
+   },
+   "monitor": {
+    "acted": 0,
+    "breach": 24,
+    "disruption_m3": -71.8,
+    "n": 24,
+    "success": 0
+   },
+   "rule_evidence": {
+    "acted": 12,
+    "breach": 22,
+    "disruption_m3": 6765.2,
+    "n": 24,
+    "success": 2
+   },
+   "rule_fallback": {
+    "acted": 24,
+    "breach": 18,
+    "disruption_m3": 12662.8,
+    "n": 24,
+    "success": 6
+   },
+   "rule_v3": {
+    "acted": 0,
+    "breach": 24,
+    "disruption_m3": -71.8,
+    "n": 24,
+    "success": 0
+   },
+   "runbook_restart": {
+    "acted": 24,
+    "breach": 18,
+    "disruption_m3": 12662.8,
+    "n": 24,
+    "success": 6
+   },
+   "runbook_restore": {
+    "acted": 24,
+    "breach": 24,
+    "disruption_m3": -71.8,
+    "n": 24,
+    "success": 0
+   },
+   "selector": {
+    "acted": 14,
+    "breach": 22,
+    "disruption_m3": 3636.8,
+    "n": 24,
+    "success": 2
+   },
+   "selector_plain": {
+    "acted": 24,
+    "breach": 20,
+    "disruption_m3": 10888.199999999999,
+    "n": 24,
+    "success": 4
+   }
+  }
+ }
+}
