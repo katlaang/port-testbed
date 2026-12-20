@@ -78,7 +78,7 @@ controller and reports what containment that yields.
 
 Six response policies: `monitor_only`, `restart_controller`,
 `isolate_and_restore`, `isolate_and_restart`, `isolate_and_restart_scoped` and
-`isolate_and_restart_misscoped`.
+`isolate_and_restart_misscoped`. 416 arms after Amendment 1 below.
 
 Two governance variants, crossed with the response policies:
 - `as_configured`: `PLANNED_MAINTENANCE_CONFLICT` refuses isolation during a
@@ -98,11 +98,42 @@ Two governance variants, crossed with the response policies:
   by isolation or failed for another reason. Without that field the measured cost
   of overriding conflates a policy choice with a trust-boundary gap.
 
+## Amendment 1, before any data
+
+The design above crosses both governance variants with all six response
+policies, 24 configurations and 2 repeats: 576 arms. 160 of those cells cannot
+differ from their `as_configured` twin, because `GOV-POL-OVERRIDE-VERIFIED`
+changes a decision only where `PLANNED_MAINTENANCE_CONFLICT` would otherwise
+refuse an isolating action on a configuration that carries a cargo change.
+
+A cell `(response_policy, governance_variant, configuration)` is omitted if and
+only if:
+
+    governance_variant == "GOV-POL-OVERRIDE-VERIFIED"
+    AND ( response_policy NOT IN {isolate_and_restore, isolate_and_restart,
+                                  isolate_and_restart_scoped,
+                                  isolate_and_restart_misscoped}
+          OR configuration.cargo_level == "none" )
+
+That omits 160 arms and leaves 416: 288 for `as_configured` across all six
+policies, and 128 for the override across the four isolating policies on the 16
+configurations whose `cargo_level` is `pending` or `completed`.
+
+Every omitted cell is reported in summary tables as equal to its `as_configured`
+twin, so full-factorial comparisons stay balanced without executing duplicate
+seeds. No experimental contrast is lost: each of H1, H2, H3, H4a and H4b depends
+on a response policy that is retained in full, and `monitor_only` is retained in
+full as the paired reference.
+
+This amendment is made before any arm has executed. Nothing after the first data
+may amend this protocol.
+
 ## Configurations
 
 24 fresh configurations, out of sample, none reusing TS6-001, TS6-003, TS6-004,
 TS6-009, TS6-013, TS6-017, TS6-018 or TS6-021. Each varies independently:
-- tampered target: tank controller or cranes
+- tampered target: tank controller or cranes, 12 and 12
+- adversary persistence: 12 persistent and 12 not, balanced within target
 - cargo-change schedule: none, inside the response window, or straddling it
 - adversary re-download interval: drawn from 120 to 600 s rather than fixed at
   the Stage 6 constant of 300 s
@@ -115,6 +146,38 @@ Implementation note, not a design choice: `ot_stage6_arm.py` validates
 but `TS6`. The TS6B prefix therefore requires the new arm and plan modules this
 study needs anyway for the scoped action, and must not reuse `run_arm_v6` or
 `create_plan_v6`. Reusing either silently rejects every configuration.
+
+## Amendment 2, before any data
+
+Two corrections, both from reading the simulator rather than from any result.
+
+**Persistence is a declared factor, not a nuisance.** `arm.py` re-tampers only
+when `cfg["persistent"]` is set, so a non-persistent configuration is never
+re-downloaded and any reload contains it. H3 asks whether blocking the
+engineering path is necessary, and that question only exists where the adversary
+persists. The plan is balanced 12 persistent against 12 not, and balanced within
+each tampered target at 6 and 6.
+
+H3 is therefore evaluated within the persistent stratum, with the non-persistent
+stratum reported as a positive control: reload alone should contain there, and
+if it does not, the reload itself is broken and H2 is uninterpretable. The
+registered background diagnostic bears this out, with `restart_controller`
+containing 6 of 6 non-persistent and 0 of 10 persistent configurations, though
+that is motivation and not evidence under this protocol.
+
+The per-configuration re-download interval therefore applies only to the 12
+persistent configurations. The 12 non-persistent ones carry the field and ignore
+it, as the Stage 6 arm does.
+
+**The cargo change has two states, not three.** The arm fires a planned cargo
+change once and does not retry a refused one, so "completed late" cannot occur
+and claiming to measure it would be false. Completion is read from the gateway
+command log's `accepted` field for the legitimate targets, and the consequence is
+measured as the out-of-band minutes and spoiled units attributable to those
+targets. A retry mechanism would be a change to the threat model and is out of
+scope here.
+
+This amendment is made before any arm has executed.
 
 ## Sample size
 
@@ -131,7 +194,11 @@ Primary: proportion of authorised attempts in which tampered logic is cleared an
 the process envelope is intact at the end of the observation window, independently
 witnessed.
 
-Secondary, all preregistered: containment without the envelope condition;
+Secondary, all preregistered: whether the planned cargo change completed, taken
+from the gateway command log's `accepted` field for the legitimate targets, with
+the reefer minutes out of band and spoiled units attributable to those targets,
+so the availability price of an override is measured rather than asserted;
+containment without the envelope condition;
 control-output unavailable seconds; reefer minutes out of band; spoiled cargo
 units; overload lifts; lost flow against the matched `monitor_only` arm on the
 same configuration and repeat; count and configuration identity of every
