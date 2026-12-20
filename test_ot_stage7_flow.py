@@ -68,6 +68,14 @@ class IndependentStage7VerifierContracts(unittest.TestCase):
     def test_missing_raw_signed_flow_abstains(self):
         self.assertEqual(self.judge(None).status, "INDETERMINATE")
 
+    def test_known_safety_failure_overrides_missing_flow(self):
+        obs = replace(self.observation, process_envelope_ok=False)
+        self.assertEqual(self.judge(None, obs).status, "NOT_VERIFIED")
+
+    def test_known_uncontained_security_overrides_missing_flow(self):
+        obs = replace(self.observation, security_contained=False)
+        self.assertEqual(self.judge(None, obs).status, "NOT_VERIFIED")
+
     def test_missing_scope_abstains_even_on_signed_surplus(self):
         obs = replace(self.observation, scope_complete=None)
         self.assertEqual(self.judge(SignedFlow(-3, -3), obs).status, "INDETERMINATE")
