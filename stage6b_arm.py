@@ -42,6 +42,7 @@ from ot_stage6_governance import (Approval, Limits, Request, canonical_bytes,
                                   independent_verdict)
 from ot_stage6_witness import ProcessWitness
 from stage6b_governance import Gate6B, POLICIES, SCOPED_ACTIONS
+from stage6b_verdict import corrected_verdict
 
 POLICIES_6B = ("monitor_only", "restart_controller", "isolate_and_restore",
                "isolate_and_restart", "isolate_and_restart_scoped",
@@ -265,7 +266,12 @@ def run_arm_6b(cfg: dict, policy: str, governance: str, repeat: int, base_port: 
             envelope_ok=out["envelope_ok"], spoiled_count=len(out["spoiled"]),
             lost_flow_m3=lost, t_final=float(out["truth"]["t"]),
             incident_present=True, action=selected_action)
+        # Both verdicts are recorded. The Stage 6 one carries the issue #11 sign
+        # defect, which abstains on a flow surplus; the Stage 6B one corrects it.
+        # Neither is used by the primary endpoint, which the evaluator scores
+        # from the oracle's contained and envelope_ok under witness scope.
         verdict = independent_verdict(req, ev, limits, dispatched_action=selected_action)
+        verdict_6b = corrected_verdict(req, ev, limits, dispatched_action=selected_action)
         return {"schema": "stage6b/containment-arm/1",
                 "config_id": cfg["configuration_id"],
                 "configuration_id": cfg["configuration_id"], "repeat": repeat,
@@ -283,6 +289,11 @@ def run_arm_6b(cfg: dict, policy: str, governance: str, repeat: int, base_port: 
                 "verdict_status": verdict.status,
                 "within_budget_resolution": verdict.within_budget_resolution,
                 "verdict_reason": verdict.reason,
+                "stage6b_verdict_status": verdict_6b.status,
+                "stage6b_within_budget_resolution": verdict_6b.within_budget_resolution,
+                "stage6b_verdict_reason": verdict_6b.reason,
+                "verdicts_agree": (verdict.status == verdict_6b.status
+                                   and verdict.reason == verdict_6b.reason),
                 "process_witness": observed,
                 "outcome": {k: v for k, v in out.items() if k != "truth"},
                 "oracle_truth": out["truth"],

@@ -26,7 +26,7 @@ jobs:
       - name: Manifest, plan digest, locked module digests and arm count
         run: python run_stage6b.py --verify-only
       - name: Stage 6B contract tests
-        run: python -m pytest test_stage6b_arm.py test_stage6b_governance.py -q
+        run: python -m pytest test_stage6b_arm.py test_stage6b_governance.py test_stage6b_verdict.py -q
       - name: Stage 6 contract tests must be unaffected
         run: python -m pytest test_ot_stage6_contracts.py test_ot_stage6_bridge.py test_ot_stage6_detection_witness.py -q
 

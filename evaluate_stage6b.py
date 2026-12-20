@@ -175,6 +175,23 @@ def score(rows: list[dict], proto: dict) -> dict:
               "out_of_band_min": round(sum(r["cargo"]["out_of_band_min"] or 0.0
                                            for r in rows if r["cargo_level"] == lvl), 1)}
         for lvl in ("none", "pending", "completed")}
+    # Descriptive only. The primary endpoint is scored from the oracle's
+    # contained and envelope_ok under witness scope, never from a verdict.
+    # This quantifies how far the inherited issue #11 sign defect reaches: any
+    # arm where the two disagree is one the Stage 6 verdict would have abstained
+    # on because the response produced a flow surplus.
+    disagree = [r for r in rows if not r.get("verdicts_agree", True)]
+    res["verdict_audit"] = {
+        "arms": len(rows),
+        "agree": sum(1 for r in rows if r.get("verdicts_agree", True)),
+        "disagree": len(disagree),
+        "stage6_abstained_where_stage6b_verified": sum(
+            1 for r in disagree if r["verdict_status"] == "INDETERMINATE"
+            and r["stage6b_verdict_status"] == "VERIFIED"),
+        "stage6b_verified": sum(1 for r in rows
+                                if r.get("stage6b_verdict_status") == "VERIFIED"),
+        "stage6_verified": sum(1 for r in rows if r["verdict_status"] == "VERIFIED"),
+    }
     return res
 
 
