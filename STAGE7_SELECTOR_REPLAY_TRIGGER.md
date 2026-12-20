@@ -1,0 +1,1 @@
+One-time exploratory model-decision replay on the existing Stage 6 configurations. No training, no registration, no retagging of the historical Stage 6 results. Collect frozen selector reason codes and counterfactual scores without executing unsafe actions.
