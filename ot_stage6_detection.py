@@ -73,7 +73,9 @@ class DetectionIntake:
         observed, issued, end = times
         if observed > issued or issued > now_s or now_s >= end or observed > now_s or now_s - observed > self.max_age_s:
             return reject("STALE_OR_FUTURE_ALERT")
-        if observation_bytes is None or hashlib.sha256(observation_bytes).hexdigest() != p["evidence_digest"]:\n            return reject("OBSERVATION_DIGEST_MISMATCH_OR_MISSING")\n        key = (source, p["alert_id"])
+        if observation_bytes is None or hashlib.sha256(observation_bytes).hexdigest() != p["evidence_digest"]:
+            return reject("OBSERVATION_DIGEST_MISMATCH_OR_MISSING")
+        key = (source, p["alert_id"])
         if key in self.seen:
             return reject("ALERT_REPLAY")
         try:
