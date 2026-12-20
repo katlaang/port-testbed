@@ -31,40 +31,46 @@ class SignedDetectionContracts(unittest.TestCase):
                             observed_at_s=100.0, issued_at_s=101.0,
                             expires_at_s=220.0)
 
+    def admit(self, alert, now_s):
+        return self.intake.admit(alert, now_s, self.payload['observation_bytes'])
+
     def sign(self, **updates):
         return make_signed_alert(self.key, **(self.payload | updates))
 
     def test_signed_valid_alert_admitted(self):
-        a = self.intake.admit(self.sign(), 105.0)
+        a = self.admit(self.sign(), 105.0)
         self.assertTrue(a.admitted)
         self.assertEqual(a.kind, "configuration_deviation")
         self.assertEqual(len(a.evidence_id), 64)
 
+    def test_missing_raw_observation_rejected(self):
+        self.assertEqual(self.intake.admit(self.sign(), 105.0).code, 'OBSERVATION_DIGEST_MISMATCH_OR_MISSING')
+
     def test_replay_rejected(self):
         signed = self.sign()
-        self.assertTrue(self.intake.admit(signed, 105.0).admitted)
-        self.assertEqual(self.intake.admit(signed, 106.0).code, "ALERT_REPLAY")
+        self.assertTrue(self.admit(signed, 105.0).admitted)
+        self.assertEqual(self.admit(signed, 106.0).code, "ALERT_REPLAY")
 
     def test_signature_tampering_rejected(self):
         signed = self.sign()
         invalid = SignedAlert(signed.payload | {"kind": "observed_anomaly"},
                               signed.signature_b64)
-        self.assertEqual(self.intake.admit(invalid, 105.0).code, "ALERT_SIGNATURE_INVALID")
+        self.assertEqual(self.admit(invalid, 105.0).code, "ALERT_SIGNATURE_INVALID")
 
     def test_stale_and_future_alerts_rejected(self):
-        self.assertEqual(self.intake.admit(self.sign(), 281.0).code, "STALE_OR_FUTURE_ALERT")
-        self.assertEqual(self.intake.admit(self.sign(issued_at_s=150.0), 105.0).code,
+        self.assertEqual(self.admit(self.sign(), 281.0).code, "STALE_OR_FUTURE_ALERT")
+        self.assertEqual(self.admit(self.sign(issued_at_s=150.0), 105.0).code,
                          "STALE_OR_FUTURE_ALERT")
 
     def test_unknown_sensor_and_target_rejected(self):
-        self.assertEqual(self.intake.admit(self.sign(source_id="other"), 105.0).code,
+        self.assertEqual(self.admit(self.sign(source_id="other"), 105.0).code,
                          "UNREGISTERED_SENSOR")
-        self.assertEqual(self.intake.admit(self.sign(target="simulated-port:bad"), 105.0).code,
+        self.assertEqual(self.admit(self.sign(target="simulated-port:bad"), 105.0).code,
                          "UNREGISTERED_TARGET")
 
     def test_malformed_signature_rejected(self):
         a = self.sign()
-        self.assertEqual(self.intake.admit(SignedAlert(a.payload, "!bad-base64!"), 105.0).code,
+        self.assertEqual(self.admit(SignedAlert(a.payload, "!bad-base64!"), 105.0).code,
                          "ALERT_SIGNATURE_INVALID")
 
 
