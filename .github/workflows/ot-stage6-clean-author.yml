@@ -1,0 +1,37 @@
+name: Prepare katlaang-authored OT review branch
+on:
+  push:
+    branches: [work/ot-stage6-governed-defense-20261220]
+permissions:
+  contents: write
+jobs:
+  clean-author:
+    if: contains(github.event.head_commit.message, '[stage6-clean-katlaang]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Recreate source changes as one katlaang-authored commit on new branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="$(git rev-parse HEAD)"
+          git fetch origin master
+          git config user.name katlaang
+          git config user.email '36038168+katlaang@users.noreply.github.com'
+          git diff --name-only --diff-filter=ACMRT origin/master "$SRC" | \
+            grep -v '^.github/workflows/ot-stage6-clean-author.yml$' | \
+            grep -v '^STAGE6_CLEAN_AUTHOR_TRIGGER.md$' > "$RUNNER_TEMP/stage6-paths.txt"
+          if [ ! -s "$RUNNER_TEMP/stage6-paths.txt" ]; then exit 1; fi
+          git checkout -b work/ot-stage6-clean-katlaang-20261220 origin/master
+          while IFS= read -r path; do
+            git checkout "$SRC" -- "$path"
+          done < "$RUNNER_TEMP/stage6-paths.txt"
+          git commit -m 'feat: governed simulated OT Stage 6 resilience pilot'
+          test "$(git show -s --format='%an' HEAD)" = katlaang
+          test "$(git show -s --format='%cn' HEAD)" = katlaang
+          git push origin HEAD:refs/heads/work/ot-stage6-clean-katlaang-20261220
+          echo "Clean commit: $(git rev-parse HEAD)"
