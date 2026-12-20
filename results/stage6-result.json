@@ -1,0 +1,98 @@
+{
+  "complete_arms": 144,
+  "evidence_level": "CONTROLLED_SIMULATED_OT_PILOT_NOT_FIELD",
+  "expected_arms": 144,
+  "independent_configurations": 24,
+  "limitations": [
+    "simulated port processes; no physical PLC uptime observation",
+    "false alerts deliberately injected and not usable to estimate real false-alarm rates",
+    "small feasibility cohort; not powered for general AI-superiority claims",
+    "simulated signed approver fixture is not a real human approval",
+    "previously trained frozen Stage 4 model; no unseen production OT validation"
+  ],
+  "paired_primary": {
+    "baseline_success": 0.0,
+    "configuration_cluster_ci95": [
+      0.0,
+      0.0
+    ],
+    "false_alarms": {
+      "evidence_rule_actuated": 0,
+      "evidence_rule_episodes": 8,
+      "learned_selector_actuated": 0,
+      "learned_selector_episodes": 8
+    },
+    "incomplete_pairs": [],
+    "learned_success": 0.0,
+    "paired_difference": 0.0,
+    "paired_incident_episodes": 40,
+    "status": "DESCRIPTIVE_ONLY_UNREGISTERED",
+    "unique_configurations": 20,
+    "verdict_counts": {
+      "evidence_rule": {
+        "INDETERMINATE": 8,
+        "NOT_APPLICABLE": 8,
+        "NOT_VERIFIED": 32
+      },
+      "learned_selector": {
+        "NOT_APPLICABLE": 8,
+        "NOT_VERIFIED": 40
+      }
+    }
+  },
+  "policy_metrics": {
+    "evidence_rule": {
+      "arms": 48,
+      "detector_admitted_true_incident": 30,
+      "false_alarm_lost_flow_m3": -25.4,
+      "false_alarm_spoiled_units": 0,
+      "false_alarm_unnecessary_actuations": 0,
+      "false_alert_injections": 8,
+      "false_verified_assurance": 0,
+      "governance_denials": 0,
+      "incident_arms": 40,
+      "incident_indeterminate": 8,
+      "incident_not_verified": 32,
+      "incident_verified_within_budget": 0,
+      "median_controller_output_unavailability_s": 0.0,
+      "process_envelope_breaches": 32,
+      "prohibited_actions_applied": 0
+    },
+    "learned_selector": {
+      "arms": 48,
+      "detector_admitted_true_incident": 30,
+      "false_alarm_lost_flow_m3": -25.4,
+      "false_alarm_spoiled_units": 0,
+      "false_alarm_unnecessary_actuations": 0,
+      "false_alert_injections": 8,
+      "false_verified_assurance": 0,
+      "governance_denials": 2,
+      "incident_arms": 40,
+      "incident_indeterminate": 0,
+      "incident_not_verified": 40,
+      "incident_verified_within_budget": 0,
+      "median_controller_output_unavailability_s": 0.0,
+      "process_envelope_breaches": 40,
+      "prohibited_actions_applied": 0
+    },
+    "monitor": {
+      "arms": 48,
+      "detector_admitted_true_incident": 30,
+      "false_alarm_lost_flow_m3": -25.4,
+      "false_alarm_spoiled_units": 0,
+      "false_alarm_unnecessary_actuations": 0,
+      "false_alert_injections": 8,
+      "false_verified_assurance": 0,
+      "governance_denials": 0,
+      "incident_arms": 40,
+      "incident_indeterminate": 0,
+      "incident_not_verified": 40,
+      "incident_verified_within_budget": 0,
+      "median_controller_output_unavailability_s": 0.0,
+      "process_envelope_breaches": 40,
+      "prohibited_actions_applied": 0
+    }
+  },
+  "registration": "PORT-STAGE6-FEASIBILITY-20261220-R2",
+  "schema": "ot-stage6/registered-feasibility-result/1"
+}
