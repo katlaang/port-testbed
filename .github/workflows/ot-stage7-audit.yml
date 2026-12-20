@@ -6,6 +6,7 @@ on:
       - 'test_ot_stage7_*.py'
       - 'audit_stage6_posthoc.py'
       - 'smoke_ot_stage7_maintenance.py'
+      - 'smoke_ot_stage7_logic.py'
       - '.github/workflows/ot-stage7-audit.yml'
       - 'docs/OT_STAGE7_*'
   pull_request:
@@ -33,6 +34,8 @@ jobs:
         run: python -m unittest discover -p 'test_ot_stage7_*.py' -v
       - name: Excluded physical simulator signed-maintenance smoke
         run: python smoke_ot_stage7_maintenance.py
+      - name: Excluded controller logic re-tamper isolation smoke
+        run: python smoke_ot_stage7_logic.py
       - name: Audit immutable Stage 6 records (exploratory only)
         run: |
           python audit_stage6_posthoc.py --records results/stage6-raw --output results/stage7-posthoc-audit.json
