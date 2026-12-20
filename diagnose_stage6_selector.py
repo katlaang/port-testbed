@@ -81,8 +81,13 @@ def main():
             result=run_arm_v6(cfg, "learned_selector", repeat=0,
                               base_port=27000 + a.shard*50,
                               selector=selector, speed=200.0)
-            if len(selector.records) != 1:
-                raise RuntimeError("Expected exactly one model proposal record")
+            if len(selector.records) > 1:
+                raise RuntimeError("More than one model proposal record")
+            attribution=(selector.records[0] if selector.records else
+                         {"reason":"NOT_CALLED_NO_ADMITTED_ALERT",
+                          "selected":None, "eligible_actions":[],
+                          "per_action_predictions":{},
+                          "is_exploratory_only":True})
             audit={
                 "study": "EXPLORATORY_REPLAY_NOT_REGISTERED",
                 "configuration_id": cfg["configuration_id"],
@@ -92,7 +97,7 @@ def main():
                 "detector_admitted": bool(result["detector_alert"].get("admission", {}).get("admitted")),
                 "gate_decision": result["governed_action"]["decision"],
                 "dispatched_action": result["dispatched_action"],
-                "selector": selector.records[0],
+                "selector": attribution,
             }
             f.write(json.dumps(audit, sort_keys=True) + "\n")
             f.flush()
