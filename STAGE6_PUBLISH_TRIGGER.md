@@ -1,0 +1,1 @@
+Publish only the complete, unedited Stage 6 R2 feasibility study run 50596024061, including its zero-success and negative outcomes. Commit evidence to the separate katlaang-authored PR #10 branch. No source or protocol alteration.
