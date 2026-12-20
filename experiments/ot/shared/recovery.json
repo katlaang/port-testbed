@@ -1,0 +1,197 @@
+{
+  "78203": {
+    "original": {
+      "thermal": {
+        "n": 135,
+        "verified": 91,
+        "spoiled": 0,
+        "down": 40537
+      },
+      "duration": {
+        "n": 130,
+        "verified": 89,
+        "spoiled": 0,
+        "down": 38088
+      },
+      "net": 2,
+      "wins": 3,
+      "losses": 1,
+      "ci": [
+        -2.0,
+        6.0
+      ]
+    },
+    "at_duration_count": {
+      "thermal": {
+        "n": 130,
+        "verified": 88,
+        "spoiled": 0,
+        "down": 38171
+      },
+      "duration": {
+        "n": 130,
+        "verified": 89,
+        "spoiled": 0,
+        "down": 38088
+      },
+      "net": -1,
+      "wins": 3,
+      "losses": 4,
+      "ci": [
+        -6.0,
+        4.0
+      ]
+    },
+    "at_thermal_count": {
+      "thermal": {
+        "n": 135,
+        "verified": 91,
+        "spoiled": 0,
+        "down": 40537
+      },
+      "duration": {
+        "n": 135,
+        "verified": 92,
+        "spoiled": 0,
+        "down": 40469
+      },
+      "net": -1,
+      "wins": 1,
+      "losses": 2,
+      "ci": [
+        -5.0,
+        2.0
+      ]
+    }
+  },
+  "78204": {
+    "original": {
+      "thermal": {
+        "n": 139,
+        "verified": 90,
+        "spoiled": 0,
+        "down": 41678
+      },
+      "duration": {
+        "n": 130,
+        "verified": 86,
+        "spoiled": 0,
+        "down": 37205
+      },
+      "net": 4,
+      "wins": 4,
+      "losses": 0,
+      "ci": [
+        1.0,
+        8.0
+      ]
+    },
+    "at_duration_count": {
+      "thermal": {
+        "n": 130,
+        "verified": 87,
+        "spoiled": 0,
+        "down": 37432
+      },
+      "duration": {
+        "n": 130,
+        "verified": 86,
+        "spoiled": 0,
+        "down": 37205
+      },
+      "net": 1,
+      "wins": 3,
+      "losses": 2,
+      "ci": [
+        -3.0,
+        5.0
+      ]
+    },
+    "at_thermal_count": {
+      "thermal": {
+        "n": 139,
+        "verified": 90,
+        "spoiled": 0,
+        "down": 41678
+      },
+      "duration": {
+        "n": 139,
+        "verified": 89,
+        "spoiled": 42,
+        "down": 41529
+      },
+      "net": 1,
+      "wins": 2,
+      "losses": 1,
+      "ci": [
+        -2.0,
+        5.0
+      ]
+    }
+  },
+  "78205": {
+    "original": {
+      "thermal": {
+        "n": 124,
+        "verified": 80,
+        "spoiled": 0,
+        "down": 38030
+      },
+      "duration": {
+        "n": 110,
+        "verified": 71,
+        "spoiled": 0,
+        "down": 30822
+      },
+      "net": 9,
+      "wins": 10,
+      "losses": 1,
+      "ci": [
+        3.0,
+        16.0
+      ]
+    },
+    "at_duration_count": {
+      "thermal": {
+        "n": 110,
+        "verified": 72,
+        "spoiled": 0,
+        "down": 31263
+      },
+      "duration": {
+        "n": 110,
+        "verified": 71,
+        "spoiled": 0,
+        "down": 30822
+      },
+      "net": 1,
+      "wins": 6,
+      "losses": 5,
+      "ci": [
+        -5.0,
+        7.024999999999636
+      ]
+    },
+    "at_thermal_count": {
+      "thermal": {
+        "n": 124,
+        "verified": 80,
+        "spoiled": 0,
+        "down": 38030
+      },
+      "duration": {
+        "n": 124,
+        "verified": 80,
+        "spoiled": 22,
+        "down": 37808
+      },
+      "net": 0,
+      "wins": 3,
+      "losses": 3,
+      "ci": [
+        -5.0,
+        5.0
+      ]
+    }
+  }
+}
