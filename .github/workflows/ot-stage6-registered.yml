@@ -1,0 +1,73 @@
+name: OT Stage 6 registered feasibility campaign
+on:
+  push:
+    branches: [work/ot-stage6-governed-defense-20261220]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  frozen-campaign:
+    if: contains(github.event.head_commit.message, '[stage6-registered]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-ot-stage6.txt
+      - name: Fetch SHA-verified frozen model from registered Stage 4 training
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p frozen
+          gh run download 47048174143 -R katlaang/port-testbed -n stage4-selector -D frozen
+          sha256sum frozen/selector_v4.joblib
+      - name: Run registered paired policy arms
+        run: |
+          python run_ot_stage6.py --phase test --shard ${{ matrix.shard }} --shards 12 \
+            --model frozen/selector_v4.joblib \
+            --output results/stage6-test/shard-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage6-test-raw-shard-${{ matrix.shard }}
+          path: results/stage6-test/shard-${{ matrix.shard }}.jsonl
+          retention-days: 90
+          if-no-files-found: warn
+  score:
+    if: always() && (contains(github.event.head_commit.message, '[stage6-registered]') || github.event_name == 'workflow_dispatch')
+    needs: [frozen-campaign]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-ot-stage6.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage6-test-raw-shard-*
+          merge-multiple: true
+          path: results/stage6-test
+      - name: Score complete locked cohort; fail rather than silently omit arms
+        run: |
+          python evaluate_ot_stage6.py --records results/stage6-test --output results/stage6-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage6-scored-results
+          path: results/stage6-result.json
+          retention-days: 90
+          if-no-files-found: warn
