@@ -1,0 +1,5 @@
+# Test-time only. Pinned to the version the Stage 6B contract tests were
+# verified against locally, so a CI pass means the same thing as a local pass.
+# pytest 9 reports unittest subTest cases natively, which the Stage 6B verdict
+# agreement sweep relies on; pytest-subtests is deliberately not used.
+pytest==9.1.1

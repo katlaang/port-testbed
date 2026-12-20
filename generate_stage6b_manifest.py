@@ -21,7 +21,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOTS = ["stage6b_arm.py", "run_stage6b.py", "evaluate_stage6b.py"]
 EXTRA = ["test_stage6b_governance.py", "test_stage6b_arm.py", "test_stage6b_verdict.py",
          ".github/workflows/ot-stage6b-registered.yml",
-         "PROTOCOL_STAGE6B.md", "PROTOCOL_STAGE6B.sha256"]
+         "PROTOCOL_STAGE6B.md", "PROTOCOL_STAGE6B.sha256",
+         # Exactly pinned, so locking their digests catches an edit to a pin.
+         # This only makes verification stricter and changes no design parameter.
+         "requirements.txt", "requirements-ot-stage6.txt", "requirements-dev.txt"]
 # Every design parameter is read from the module that owns it or from the frozen
 # protocol. Restating one here is how a manifest comes to contradict the study it
 # claims to register.
