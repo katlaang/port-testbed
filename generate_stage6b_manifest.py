@@ -14,6 +14,7 @@ import ast
 import hashlib
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -67,9 +68,14 @@ def main() -> None:
     from stage6b_plan import N, PREFIX, create_plan_6b, plan_digest
     from run_stage6b import GOV_POLICIES, POLICIES_6B, arms, omitted
 
+    import stage6b_arm
+
     plan_seed = inspect.signature(create_plan_6b).parameters["seed"].default
     if not isinstance(plan_seed, int):
         raise SystemExit("create_plan_6b has no default seed to register")
+    speed = inspect.signature(stage6b_arm.run_arm_6b).parameters["speed"].default
+    if not isinstance(speed, float):
+        raise SystemExit("run_arm_6b has no default speed to register")
 
     locked = sorted(closure(ROOTS) | set(EXTRA) | {pathlib.Path(__file__).name})
     missing = [r for r in locked if not (HERE / r).exists()]
@@ -89,6 +95,19 @@ def main() -> None:
     if full - pruned != len(arm_list):
         raise SystemExit(f"pruning disagrees with the runner: {full} - {pruned} "
                          f"!= {len(arm_list)}")
+    # The runner refuses to execute unless --shards matches the manifest, so the
+    # count is read from the workflow rather than typed here, and the matrix
+    # length is cross-checked against the --shards argument it passes.
+    wf = (HERE / ".github/workflows/ot-stage6b-registered.yml").read_text()
+    matrix = re.search(r"^\s*shard:\s*\[([0-9,\s]+)\]\s*$", wf, re.M)
+    passed = re.search(r"--shards\s+(\d+)", wf)
+    if not matrix or not passed:
+        raise SystemExit("cannot read the shard matrix or the --shards argument")
+    shard_ids = [int(x) for x in matrix.group(1).split(",")]
+    shards = int(passed.group(1))
+    if shard_ids != list(range(shards)):
+        raise SystemExit(f"workflow matrix {shard_ids} does not cover 0..{shards - 1}")
+
     proto_text = (HERE / "PROTOCOL_STAGE6B.md").read_text()
     for claim in (f"{len(arm_list)} arms", f"That omits {pruned} arms"):
         if claim not in proto_text:
@@ -105,6 +124,8 @@ def main() -> None:
         "prefix": PREFIX,
         "plan_sha256": plan_digest(plan),
         "arms": len(arm_list),
+        "shards": shards,
+        "speed": speed,
         "amendment_1_pruned_arms": pruned,
         "amendment_1_predicate": (
             "governance override_verified is executed only where it can change the "
@@ -117,6 +138,19 @@ def main() -> None:
             "signed-flow guard. Neither scores the primary endpoint."),
         "locked_git_blob_sha1": {rel: git_blob_sha(HERE / rel) for rel in locked},
     }
+    # Every key the runner or the evaluator reads must be present. Deriving the
+    # locked set from the import closure once dropped "shards" and "speed", which
+    # the runner only discovers at execution time, after the verify gate has
+    # already passed. This asserts the contract instead of waiting for CI.
+    runtime_added = {"plan", "arm_list"}
+    needed = set()
+    for src in ("run_stage6b.py", "evaluate_stage6b.py"):
+        needed |= set(re.findall(r'(?:proto|manifest|m)\["([a-z_0-9]+)"\]',
+                                 (HERE / src).read_text()))
+    absent = sorted((needed - runtime_added) - set(manifest))
+    if absent:
+        raise SystemExit(f"manifest is missing keys the code reads: {absent}")
+
     out = HERE / "protocol_stage6b.json"
     out.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     print(f"wrote {out.name}: {len(locked)} locked files, {len(arm_list)} arms, "
