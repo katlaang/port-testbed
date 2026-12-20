@@ -1,0 +1,1178 @@
+[
+  {
+    "ramps": {
+      "load": {
+        "baseline": 4976,
+        "remaining": 4847,
+        "matched": 133,
+        "new": 4,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 29,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 79815,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "current": {
+        "baseline": 4976,
+        "remaining": 4869,
+        "matched": 114,
+        "new": 7,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 18,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 79786,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "weighted": {
+        "baseline": 4976,
+        "remaining": 4228,
+        "matched": 773,
+        "new": 25,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 172,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80323,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "static_rule": {
+        "baseline": 4976,
+        "remaining": 3978,
+        "matched": 1026,
+        "new": 28,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 223,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80513,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "fast_rule": {
+        "baseline": 4976,
+        "remaining": 3769,
+        "matched": 1235,
+        "new": 28,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 269,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80690,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "bayes": {
+        "baseline": 4976,
+        "remaining": 3687,
+        "matched": 1321,
+        "new": 32,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 293,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80756,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "frozen": {
+        "baseline": 4976,
+        "remaining": 3958,
+        "matched": 1046,
+        "new": 28,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 225,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80528,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "adaptive": {
+        "baseline": 4976,
+        "remaining": 3674,
+        "matched": 1335,
+        "new": 33,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 294,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80766,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      }
+    },
+    "switches": {
+      "load": {
+        "baseline": 4976,
+        "remaining": 4656,
+        "matched": 331,
+        "new": 11,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 75,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 79955,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "current": {
+        "baseline": 4976,
+        "remaining": 4624,
+        "matched": 359,
+        "new": 7,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 78,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80003,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "weighted": {
+        "baseline": 4976,
+        "remaining": 4186,
+        "matched": 814,
+        "new": 24,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 200,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80350,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "static_rule": {
+        "baseline": 4976,
+        "remaining": 3512,
+        "matched": 1512,
+        "new": 48,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 352,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80896,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "fast_rule": {
+        "baseline": 4976,
+        "remaining": 3349,
+        "matched": 1678,
+        "new": 51,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 406,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 81032,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "bayes": {
+        "baseline": 4976,
+        "remaining": 3269,
+        "matched": 1755,
+        "new": 48,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 430,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 81098,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "frozen": {
+        "baseline": 4976,
+        "remaining": 3499,
+        "matched": 1526,
+        "new": 49,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 355,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80908,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "adaptive": {
+        "baseline": 4976,
+        "remaining": 3248,
+        "matched": 1775,
+        "new": 47,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 435,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 81112,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      }
+    },
+    "shared": {
+      "load": {
+        "baseline": 4976,
+        "remaining": 4847,
+        "matched": 138,
+        "new": 9,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 31,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 79813,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "current": {
+        "baseline": 4976,
+        "remaining": 4829,
+        "matched": 154,
+        "new": 7,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 33,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 79819,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "weighted": {
+        "baseline": 4976,
+        "remaining": 4344,
+        "matched": 654,
+        "new": 22,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 127,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80221,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "static_rule": {
+        "baseline": 4976,
+        "remaining": 4510,
+        "matched": 479,
+        "new": 13,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 101,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80078,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "fast_rule": {
+        "baseline": 4976,
+        "remaining": 4461,
+        "matched": 531,
+        "new": 16,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 109,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80121,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "bayes": {
+        "baseline": 4976,
+        "remaining": 4409,
+        "matched": 585,
+        "new": 18,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 117,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80162,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "frozen": {
+        "baseline": 4976,
+        "remaining": 4496,
+        "matched": 493,
+        "new": 13,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 105,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80090,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      },
+      "adaptive": {
+        "baseline": 4976,
+        "remaining": 4394,
+        "matched": 599,
+        "new": 17,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1174,
+        "first": 120,
+        "false": 0,
+        "combined": 3,
+        "bad_holds": 0,
+        "safe": 80176,
+        "healthy": 83750,
+        "blocks": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "eligible": true
+      }
+    },
+    "aggregate": {
+      "load": {
+        "remaining": 14350,
+        "eligible": true
+      },
+      "current": {
+        "remaining": 14322,
+        "eligible": true
+      },
+      "weighted": {
+        "remaining": 12758,
+        "eligible": true
+      },
+      "static_rule": {
+        "remaining": 12000,
+        "eligible": true
+      },
+      "fast_rule": {
+        "remaining": 11579,
+        "eligible": true
+      },
+      "bayes": {
+        "remaining": 11365,
+        "eligible": true
+      },
+      "frozen": {
+        "remaining": 11953,
+        "eligible": true
+      },
+      "adaptive": {
+        "remaining": 11316,
+        "eligible": true
+      }
+    },
+    "best_rule": {
+      "comparator": "bayes",
+      "fewer_with_adaptive": 49,
+      "ci95": [
+        36.0,
+        63.0
+      ],
+      "both_eligible": true
+    },
+    "frozen_AI": {
+      "comparator": "frozen",
+      "fewer_with_adaptive": 637,
+      "ci95": [
+        579.0,
+        696.0
+      ],
+      "both_eligible": true
+    }
+  },
+  {
+    "ramps": {
+      "load": {
+        "baseline": 5112,
+        "remaining": 4976,
+        "matched": 144,
+        "new": 8,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 30,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 79568,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "current": {
+        "baseline": 5112,
+        "remaining": 5007,
+        "matched": 112,
+        "new": 7,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 22,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 79549,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "weighted": {
+        "baseline": 5112,
+        "remaining": 4354,
+        "matched": 781,
+        "new": 23,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 166,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 80091,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "static_rule": {
+        "baseline": 5112,
+        "remaining": 4115,
+        "matched": 1034,
+        "new": 37,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 223,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 80288,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "fast_rule": {
+        "baseline": 5112,
+        "remaining": 3913,
+        "matched": 1237,
+        "new": 38,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 272,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 80445,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "bayes": {
+        "baseline": 5112,
+        "remaining": 3813,
+        "matched": 1342,
+        "new": 43,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 297,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 80523,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "frozen": {
+        "baseline": 5112,
+        "remaining": 4102,
+        "matched": 1048,
+        "new": 38,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 229,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 80298,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "adaptive": {
+        "baseline": 5112,
+        "remaining": 3795,
+        "matched": 1360,
+        "new": 43,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 303,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 80536,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      }
+    },
+    "switches": {
+      "load": {
+        "baseline": 5112,
+        "remaining": 4755,
+        "matched": 367,
+        "new": 10,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 73,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 79754,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "current": {
+        "baseline": 5112,
+        "remaining": 4756,
+        "matched": 368,
+        "new": 12,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 76,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 79748,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "weighted": {
+        "baseline": 5112,
+        "remaining": 4267,
+        "matched": 870,
+        "new": 25,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 192,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 80161,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "static_rule": {
+        "baseline": 5112,
+        "remaining": 3564,
+        "matched": 1583,
+        "new": 35,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 345,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 80721,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "fast_rule": {
+        "baseline": 5112,
+        "remaining": 3404,
+        "matched": 1748,
+        "new": 40,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 388,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 80857,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "bayes": {
+        "baseline": 5112,
+        "remaining": 3315,
+        "matched": 1840,
+        "new": 43,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 414,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 80932,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "frozen": {
+        "baseline": 5112,
+        "remaining": 3553,
+        "matched": 1595,
+        "new": 36,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 348,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 80730,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "adaptive": {
+        "baseline": 5112,
+        "remaining": 3291,
+        "matched": 1862,
+        "new": 41,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 421,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 80949,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      }
+    },
+    "shared": {
+      "load": {
+        "baseline": 5112,
+        "remaining": 4969,
+        "matched": 149,
+        "new": 6,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 22,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 79569,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "current": {
+        "baseline": 5112,
+        "remaining": 4952,
+        "matched": 168,
+        "new": 8,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 34,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 79581,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "weighted": {
+        "baseline": 5112,
+        "remaining": 4453,
+        "matched": 673,
+        "new": 14,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 127,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 79995,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "static_rule": {
+        "baseline": 5112,
+        "remaining": 4609,
+        "matched": 520,
+        "new": 17,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 91,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 79859,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "fast_rule": {
+        "baseline": 5112,
+        "remaining": 4544,
+        "matched": 581,
+        "new": 13,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 101,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 79908,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "bayes": {
+        "baseline": 5112,
+        "remaining": 4508,
+        "matched": 617,
+        "new": 13,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 112,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 79938,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "frozen": {
+        "baseline": 5112,
+        "remaining": 4592,
+        "matched": 538,
+        "new": 18,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 91,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 79872,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      },
+      "adaptive": {
+        "baseline": 5112,
+        "remaining": 4489,
+        "matched": 638,
+        "new": 15,
+        "early_refusal": 0,
+        "unseen": 0,
+        "affected": 1164,
+        "first": 114,
+        "false": 0,
+        "combined": 2,
+        "bad_holds": 0,
+        "safe": 79953,
+        "healthy": 83607,
+        "blocks": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "eligible": true
+      }
+    },
+    "aggregate": {
+      "load": {
+        "remaining": 14700,
+        "eligible": true
+      },
+      "current": {
+        "remaining": 14715,
+        "eligible": true
+      },
+      "weighted": {
+        "remaining": 13074,
+        "eligible": true
+      },
+      "static_rule": {
+        "remaining": 12288,
+        "eligible": true
+      },
+      "fast_rule": {
+        "remaining": 11861,
+        "eligible": true
+      },
+      "bayes": {
+        "remaining": 11636,
+        "eligible": true
+      },
+      "frozen": {
+        "remaining": 12247,
+        "eligible": true
+      },
+      "adaptive": {
+        "remaining": 11575,
+        "eligible": true
+      }
+    },
+    "best_rule": {
+      "comparator": "bayes",
+      "fewer_with_adaptive": 61,
+      "ci95": [
+        46.0,
+        77.0
+      ],
+      "both_eligible": true
+    },
+    "frozen_AI": {
+      "comparator": "frozen",
+      "fewer_with_adaptive": 672,
+      "ci95": [
+        611.0,
+        734.0
+      ],
+      "both_eligible": true
+    }
+  }
+]

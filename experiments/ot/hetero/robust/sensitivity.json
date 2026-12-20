@@ -1,0 +1,230 @@
+{
+  "0ramps": {
+    "bayes@bayes": {
+      "remaining": 3687,
+      "blocks": [
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    "bayes@adaptive": {
+      "remaining": 3668,
+      "blocks": [
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    "adaptive@bayes": {
+      "remaining": 3689,
+      "blocks": [
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    "adaptive@adaptive": {
+      "remaining": 3674,
+      "blocks": [
+        0,
+        2,
+        1,
+        0
+      ]
+    }
+  },
+  "0switches": {
+    "bayes@bayes": {
+      "remaining": 3269,
+      "blocks": [
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    "bayes@adaptive": {
+      "remaining": 3244,
+      "blocks": [
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    "adaptive@bayes": {
+      "remaining": 3275,
+      "blocks": [
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    "adaptive@adaptive": {
+      "remaining": 3248,
+      "blocks": [
+        0,
+        2,
+        1,
+        0
+      ]
+    }
+  },
+  "0shared": {
+    "bayes@bayes": {
+      "remaining": 4409,
+      "blocks": [
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    "bayes@adaptive": {
+      "remaining": 4396,
+      "blocks": [
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    "adaptive@bayes": {
+      "remaining": 4414,
+      "blocks": [
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    "adaptive@adaptive": {
+      "remaining": 4394,
+      "blocks": [
+        0,
+        2,
+        1,
+        0
+      ]
+    }
+  },
+  "1ramps": {
+    "bayes@bayes": {
+      "remaining": 3813,
+      "blocks": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "bayes@adaptive": {
+      "remaining": 3797,
+      "blocks": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "adaptive@bayes": {
+      "remaining": 3820,
+      "blocks": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "adaptive@adaptive": {
+      "remaining": 3795,
+      "blocks": [
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "1switches": {
+    "bayes@bayes": {
+      "remaining": 3315,
+      "blocks": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "bayes@adaptive": {
+      "remaining": 3288,
+      "blocks": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "adaptive@bayes": {
+      "remaining": 3322,
+      "blocks": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "adaptive@adaptive": {
+      "remaining": 3291,
+      "blocks": [
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "1shared": {
+    "bayes@bayes": {
+      "remaining": 4508,
+      "blocks": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "bayes@adaptive": {
+      "remaining": 4495,
+      "blocks": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "adaptive@bayes": {
+      "remaining": 4515,
+      "blocks": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "adaptive@adaptive": {
+      "remaining": 4489,
+      "blocks": [
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  }
+}
