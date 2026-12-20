@@ -1,0 +1,28 @@
+name: OT Stage 6 engineering contracts
+on:
+  push:
+    paths:
+      - 'ot_stage6_*.py'
+      - 'test_ot_stage6_*.py'
+      - 'requirements-ot-stage6.txt'
+      - '.github/workflows/ot-stage6-engineering.yml'
+  pull_request:
+    paths:
+      - 'ot_stage6_*.py'
+      - 'test_ot_stage6_*.py'
+      - 'requirements-ot-stage6.txt'
+      - '.github/workflows/ot-stage6-engineering.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engineering-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-ot-stage6.txt
+      - run: python -m unittest discover -p 'test_ot_stage6_*.py' -v
