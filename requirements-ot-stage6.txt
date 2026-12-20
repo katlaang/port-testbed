@@ -1,0 +1,2 @@
+# OT Stage 6 engineering contracts only; not a live OT study.
+cryptography==46.0.4
