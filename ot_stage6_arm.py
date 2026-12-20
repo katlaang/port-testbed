@@ -111,7 +111,8 @@ def run_arm_v6(cfg: dict, policy: str, repeat: int, base_port: int,
                         observed_at_s=t, source_id=SOURCE)
                     if fault_injection == "tampered_sensor_signature":
                         sensor_alert = type(sensor_alert)(sensor_alert.payload, "bad-signature")
-                    observation_bytes = json.dumps(snap, sort_keys=True, separators=(\",\", \":\"), default=str).encode()\n                    admitted = intake.admit(sensor_alert, t, observation_bytes)
+                    observation_bytes = json.dumps(snap, sort_keys=True, separators=(",", ":"), default=str).encode()
+                    admitted = intake.admit(sensor_alert, t, observation_bytes)
                     alert_log = {"origin": origin, "kind": kind,
                                  "admission": asdict(admitted),
                                  "source_identity": SOURCE}
