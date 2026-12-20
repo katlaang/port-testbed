@@ -1,0 +1,55 @@
+name: OT Stage 7 exploratory audit and security contracts
+on:
+  push:
+    paths:
+      - 'ot_stage7_*.py'
+      - 'test_ot_stage7_*.py'
+      - 'audit_stage6_posthoc.py'
+      - '.github/workflows/ot-stage7-audit.yml'
+      - 'docs/OT_STAGE7_*'
+  pull_request:
+    paths:
+      - 'ot_stage7_*.py'
+      - 'test_ot_stage7_*.py'
+      - 'audit_stage6_posthoc.py'
+      - '.github/workflows/ot-stage7-audit.yml'
+      - 'docs/OT_STAGE7_*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exploratory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install engineering dependencies
+        run: python -m pip install -r requirements.txt -r requirements-ot-stage6.txt
+      - name: Run isolated Stage 7 contract tests
+        run: python -m unittest discover -p 'test_ot_stage7_*.py' -v
+      - name: Audit immutable Stage 6 records (exploratory only)
+        run: |
+          python audit_stage6_posthoc.py --records results/stage6-raw --output results/stage7-posthoc-audit.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("results/stage7-posthoc-audit.json").read_text())
+          assert r["total_arms"] == 144
+          assert r["paired_incident_trials"] == 40
+          assert r["evidence_rule_vs_monitor"]["additional_security_containments"] == 16
+          assert r["evidence_rule_vs_monitor"]["physical_safety_breaches_prevented"] == 8
+          assert r["evidence_rule_vs_monitor"]["spoiled_cargo_units_avoided"] == 16
+          assert r["sens_candidate_arms"] == 8
+          assert r["not_a_new_registration"] is True
+          assert r["official_stage6_results_must_remain_unchanged"] is True
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage7-exploratory-diagnostic-not-registered
+          path: results/stage7-posthoc-audit.json
+          if-no-files-found: warn
+          retention-days: 90
