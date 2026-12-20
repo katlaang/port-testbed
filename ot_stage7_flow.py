@@ -58,8 +58,15 @@ def verified_flow_verdict(
     Missing signed measurements MUST abstain. A negative signed deviation is
     not itself invalid. This module is *not* the frozen Stage 6 experiment.
     """
-    if flow is None or evidence is None:
-        return Verdict("INDETERMINATE", "SIGNED_FLOW_OR_ORACLE_EVIDENCE_MISSING", False)
+    if evidence is None:
+        return Verdict("INDETERMINATE", "INDEPENDENT_ORACLE_EVIDENCE_MISSING", False)
+    if flow is None:
+        # An independently observed security/safety failure must remain a
+        # definitive NOT_VERIFIED even when flow measurement was lost.
+        return independent_verdict(
+            req, replace(evidence, lost_flow_m3=None),
+            limits, dispatched_action=dispatched_action,
+        )
     try:
         actual_shortfall = flow.nonoffsetting_shortfall_m3
     except (ValueError, OverflowError):
