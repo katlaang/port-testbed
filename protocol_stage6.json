@@ -1,7 +1,7 @@
 {
-  "registration_id": "PORT-STAGE6-FEASIBILITY-20261220",
+  "registration_id": "PORT-STAGE6-FEASIBILITY-20261220-R2",
   "registration_kind": "PROSPECTIVE_SIMULATED_OT_FEASIBILITY_NOT_POWERED_FOR_SUPERIORITY",
-  "registration_status": "FROZEN_BEFORE_SCORING",
+  "registration_status": "REFROZEN_BEFORE_ANY_OUTCOME_AFTER_SYNTAX_PREFLIGHT_FAILURE",
   "planned_at_utc": "2026-12-20",
   "study": "OT-C",
   "phase": "test",
@@ -58,7 +58,7 @@
     "opcua_crane.py": "08655e792b592b803f50e4b4fc4b3937eccb29bf",
     "ot_stage6_arm.py": "c3106715a636146ee3ef5e47f6b7f0b7307b471f",
     "ot_stage6_bridge.py": "cb6f730cec0906a91dcec5bb6b57463bb5286efe",
-    "ot_stage6_detection.py": "b7701ee7d92f7254ab6087077cebe57154ee23ba",
+    "ot_stage6_detection.py": "fbe7f689e8a2b76c5876d8a821b8af8270ee95d3",
     "ot_stage6_governance.py": "c5dcedfc8792e5d817a8098e23145532eb3eb447",
     "ot_stage6_observer.py": "9f970a459b69fd1199b3b5d4ba70370eb4ededa4",
     "ot_stage6_plan.py": "879780b336cd11b418640e07ede8ee1ebb5a2191",
@@ -93,5 +93,7 @@
     "train.py": "7c9d035c33d8d7309b83fd9911edd0e07ff33e70",
     "train_v3.py": "61948bfaa0285fd97d9eb60740c21b29c767a3f4",
     "train_v4.py": "695e69be64cf1ef9ebe0766a5dc437d5cb47c4fd"
-  }
+  },
+  "registration_revision": 2,
+  "registration_amendment": "Initial frozen workflow could not import ot_stage6_detection.py due literal escaped newlines; all trial jobs failed before running an experimental arm. Intake syntax corrected. No trial outcome was observed or scored before refreeze."
 }
