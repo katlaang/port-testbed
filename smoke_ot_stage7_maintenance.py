@@ -58,7 +58,7 @@ def run():
             now=float(sim.process.t)
         signed={"source":"ops","target":cid,"setpoint":approved,
                 "key_id":"ops-lab","permit_id":"signed-cargo","nonce":"one-operation",
-                "issued_at_s":now-1,"expires_at_s":now+120}
+                "issued_at_s":now-1,"expires_at_s":now+100}
         signed["signature_b64"]=base64.b64encode(key.sign(canonical_bytes(signed))).decode()
         client.publish(f"{CMD_TOPIC}/{cid}",json.dumps(signed).encode(),qos=1)
         good=wait_messages(sim,2)
