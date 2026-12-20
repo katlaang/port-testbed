@@ -1,0 +1,67 @@
+name: Exploratory Stage 6 selector decision attribution
+on:
+  push:
+    branches: [work/ot-stage7-audit-20261220]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    if: contains(github.event.head_commit.message, '[stage7-selector-replay]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-ot-stage6.txt
+      - name: Fetch frozen Stage 4 learned model
+        run: |
+          mkdir -p frozen
+          gh run download 47048174143 -R katlaang/port-testbed -n stage4-selector -D frozen
+          echo '06d9de02aa279b78a0a9d6a819c95e92a2eba2af19ec3df8392e22197f895994  frozen/selector_v4.joblib' | sha256sum --check
+      - name: Post-hoc replay of known Stage 6 conditions; log reasons only
+        run: |
+          python diagnose_stage6_selector.py --model frozen/selector_v4.joblib \
+            --shard ${{ matrix.shard }} --shards 12 \
+            --output results/stage7-diagnostic/shard-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage7-model-reasons-shard-${{ matrix.shard }}
+          path: results/stage7-diagnostic/shard-${{ matrix.shard }}.jsonl
+          retention-days: 90
+          if-no-files-found: warn
+  combine:
+    if: always() && (contains(github.event.head_commit.message, '[stage7-selector-replay]') || github.event_name == 'workflow_dispatch')
+    needs: [replay]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage7-model-reasons-shard-*
+          path: results/stage7-diagnostic
+          merge-multiple: true
+      - run: |
+          python summarize_stage6_selector_diagnostics.py --records results/stage7-diagnostic --output results/stage7-selector-exploratory.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage7-selector-rejection-attribution
+          path: results/stage7-selector-exploratory.json
+          retention-days: 90
+          if-no-files-found: warn
