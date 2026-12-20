@@ -1,0 +1,20 @@
+{
+  "independent": {
+    "evaluated": 60000,
+    "faults": 0,
+    "false_flags": 1121
+  },
+  "drift": {
+    "evaluated": 60000,
+    "faults": 30178,
+    "false_flags": 543,
+    "auc": 0.9880688688600453,
+    "detected": 26286,
+    "localized": 28378
+  },
+  "common": {
+    "evaluated": 60000,
+    "faults": 0,
+    "false_flags": 417
+  }
+}

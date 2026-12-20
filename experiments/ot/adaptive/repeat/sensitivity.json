@@ -1,0 +1,278 @@
+{
+  "switch": {
+    "reviews": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "rule@rule": {
+      "remaining": 1631,
+      "blocks": [
+        0,
+        3,
+        1,
+        0
+      ],
+      "guard": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "rule@AI": {
+      "remaining": 1629,
+      "blocks": [
+        0,
+        3,
+        1,
+        0
+      ],
+      "guard": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "AI@rule": {
+      "remaining": 1634,
+      "blocks": [
+        0,
+        3,
+        1,
+        0
+      ],
+      "guard": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "AI@AI": {
+      "remaining": 1631,
+      "blocks": [
+        0,
+        3,
+        1,
+        0
+      ],
+      "guard": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "ramp": {
+    "reviews": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "rule@rule": {
+      "remaining": 1700,
+      "blocks": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "guard": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "rule@AI": {
+      "remaining": 1694,
+      "blocks": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "guard": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "AI@rule": {
+      "remaining": 1704,
+      "blocks": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "guard": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "AI@AI": {
+      "remaining": 1696,
+      "blocks": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "guard": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "shared": {
+    "reviews": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "rule@rule": {
+      "remaining": 1883,
+      "blocks": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "guard": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "rule@AI": {
+      "remaining": 1879,
+      "blocks": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "guard": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "AI@rule": {
+      "remaining": 1888,
+      "blocks": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "guard": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "AI@AI": {
+      "remaining": 1881,
+      "blocks": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "guard": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlap": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

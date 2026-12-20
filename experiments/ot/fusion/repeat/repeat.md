@@ -1,0 +1,3 @@
+# Separate exploratory replication
+
+After the drift budget violation and mixed performance of the first run, retain every policy, the same learned parameters, error distributions and evaluation metrics. Increase calibration from 6,000 to 30,000 healthy queues per regime, targeting the 99.95th percentile for every method. Fresh calibration seeds 78410 to 78412, configuration seeds 78420 to 78423 and noise seeds 78430 to 78432. No further tuning. Compare the direction and budget compliance with the original, including failures. Reusing the same training set and simulated fault law does not establish field performance or generalization beyond this setup.

@@ -1,0 +1,49 @@
+{
+  "exploratory": true,
+  "seed": 78210,
+  "margin_s": 180.17144444444443,
+  "duration_limit": 470,
+  "normal_cutoff": 0.7109744884744885,
+  "counts": {
+    "normal": {
+      "n": 300,
+      "two_poll": 0,
+      "window_rule": 0,
+      "model": 300,
+      "combined": 300,
+      "added_by_model": 300
+    },
+    "plc": {
+      "n": 300,
+      "two_poll": 233,
+      "window_rule": 234,
+      "model": 300,
+      "combined": 300,
+      "added_by_model": 66,
+      "fixed_requests": 119,
+      "fixed_spoiling_restarts": 16,
+      "fixed_units_spoiled": 208,
+      "fixed_nonspoiling_restarts": 103,
+      "duration_requests": 84,
+      "duration_spoiling_restarts": 0,
+      "duration_units_spoiled": 0,
+      "duration_nonspoiling_restarts": 84,
+      "thermal_requests": 92,
+      "thermal_spoiling_restarts": 0,
+      "thermal_units_spoiled": 0,
+      "thermal_nonspoiling_restarts": 92,
+      "adaptive_requests": 89,
+      "adaptive_spoiling_restarts": 0,
+      "adaptive_units_spoiled": 0,
+      "adaptive_nonspoiling_restarts": 89
+    },
+    "crane": {
+      "n": 300,
+      "two_poll": 0,
+      "window_rule": 0,
+      "model": 300,
+      "combined": 300,
+      "added_by_model": 300
+    }
+  }
+}

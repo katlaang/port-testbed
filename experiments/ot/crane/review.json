@@ -1,0 +1,42 @@
+{
+  "78212": {
+    "original": {
+      "threshold": 0.7109744884744885,
+      "normal": 300,
+      "rule_normal": 0,
+      "plc": 300,
+      "rule_plc": 229,
+      "crane": 300,
+      "rule_crane": 2
+    },
+    "expanded": {
+      "threshold": 0.8934017741517738,
+      "normal": 1,
+      "rule_normal": 0,
+      "plc": 235,
+      "rule_plc": 229,
+      "crane": 24,
+      "rule_crane": 2
+    }
+  },
+  "78215": {
+    "original": {
+      "threshold": 0.7109744884744885,
+      "normal": 1,
+      "rule_normal": 0,
+      "plc": 232,
+      "rule_plc": 228,
+      "crane": 105,
+      "rule_crane": 103
+    },
+    "expanded": {
+      "threshold": 0.8934017741517738,
+      "normal": 0,
+      "rule_normal": 0,
+      "plc": 231,
+      "rule_plc": 228,
+      "crane": 103,
+      "rule_crane": 103
+    }
+  }
+}
