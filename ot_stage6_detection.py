@@ -48,7 +48,7 @@ class DetectionIntake:
     max_age_s: float = 180.0
     seen: set[tuple[str, str]] = field(default_factory=set)
 
-    def admit(self, alert: SignedAlert, now_s: float) -> Admission:
+    def admit(self, alert: SignedAlert, now_s: float, observation_bytes: bytes | None = None) -> Admission:
         reject = lambda why: Admission(False, why)
         p = alert.payload
         if not isinstance(p, dict) or frozenset(p) != FIELDS:
@@ -73,7 +73,7 @@ class DetectionIntake:
         observed, issued, end = times
         if observed > issued or issued > now_s or now_s >= end or observed > now_s or now_s - observed > self.max_age_s:
             return reject("STALE_OR_FUTURE_ALERT")
-        key = (source, p["alert_id"])
+        if observation_bytes is None or hashlib.sha256(observation_bytes).hexdigest() != p["evidence_digest"]:\n            return reject("OBSERVATION_DIGEST_MISMATCH_OR_MISSING")\n        key = (source, p["alert_id"])
         if key in self.seen:
             return reject("ALERT_REPLAY")
         try:
