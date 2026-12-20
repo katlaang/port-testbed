@@ -1,0 +1,40 @@
+name: Create clean katlaang-authored OT Stage 7 review branch
+on:
+  push:
+    branches: [work/ot-stage7-audit-20261220]
+permissions:
+  contents: write
+jobs:
+  clean-author:
+    if: contains(github.event.head_commit.message, '[stage7-clean]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Recreate Stage 7 changes on unmodified Stage 6 branch with katlaang attribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="$(git rev-parse HEAD)"
+          BASE_BRANCH=work/ot-stage6-clean-katlaang-20261220
+          REVIEW_BRANCH=work/ot-stage7-katlaang-20261220
+          git fetch origin "$BASE_BRANCH"
+          git config user.name katlaang
+          git config user.email 36038168+katlaang@users.noreply.github.com
+          git diff --name-only --diff-filter=ACMRT "origin/$BASE_BRANCH" "$SRC" | \
+            grep -v '^.github/workflows/ot-stage7-clean-author.yml$' | \
+            grep -v '^STAGE7_SELECTOR_REPLAY_TRIGGER.md$' | \
+            grep -v '^STAGE7_CLEAN_AUTHOR_TRIGGER.md$' > "$RUNNER_TEMP/stage7-paths"
+          test -s "$RUNNER_TEMP/stage7-paths"
+          git checkout -b "$REVIEW_BRANCH" "origin/$BASE_BRANCH"
+          while IFS= read -r path; do
+            git checkout "$SRC" -- "$path"
+          done < "$RUNNER_TEMP/stage7-paths"
+          git commit -m 'feat: Stage 7 independent OT flow accounting, source-bound maintenance and audit'
+          test "$(git show -s --format='%an' HEAD)" = katlaang
+          test "$(git show -s --format='%cn' HEAD)" = katlaang
+          git push origin HEAD:refs/heads/"$REVIEW_BRANCH"
+          echo "Review commit: $(git rev-parse HEAD)"
