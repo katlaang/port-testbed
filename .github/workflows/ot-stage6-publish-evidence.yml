@@ -1,0 +1,63 @@
+name: Publish complete OT Stage 6 research evidence as katlaang
+on:
+  push:
+    branches: [work/ot-stage6-governed-defense-20261220]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: contains(github.event.head_commit.message, '[stage6-publish]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      STUDY_RUN: '50596024061'
+      TARGET_BRANCH: work/ot-stage6-clean-katlaang-20261220
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Download full scored and raw immutable study artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/out" "$RUNNER_TEMP/raw"
+          gh run download "$STUDY_RUN" -R katlaang/port-testbed -n stage6-scored-results -D "$RUNNER_TEMP/out"
+          gh run download "$STUDY_RUN" -R katlaang/port-testbed -p 'stage6-test-raw-shard-*' -D "$RUNNER_TEMP/raw"
+          test -f "$RUNNER_TEMP/out/stage6-result.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"out"/"stage6-result.json"
+          r=json.loads(p.read_text())
+          assert r["registration"]=="PORT-STAGE6-FEASIBILITY-20261220-R2"
+          assert r["complete_arms"]==r["expected_arms"]==144
+          assert r["independent_configurations"]==24
+          shards=list((Path(os.environ["RUNNER_TEMP"])/"raw").rglob("shard-*.jsonl"))
+          assert len(shards)==12, len(shards)
+          records=[json.loads(l) for f in shards for l in f.read_text().splitlines() if l.strip()]
+          assert len(records)==144, len(records)
+          assert len({(x["configuration_id"],x["repeat"],x["policy"]) for x in records})==144
+          print("Validated registered study: 144 unique arms, 12 shards")
+          PY
+      - name: Commit unedited source evidence on clean review branch with correct author
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin "$TARGET_BRANCH"
+          git checkout -B "$TARGET_BRANCH" "origin/$TARGET_BRANCH"
+          git config user.name katlaang
+          git config user.email '36038168+katlaang@users.noreply.github.com'
+          test ! -e results/stage6-result.json
+          mkdir -p results/stage6-raw
+          cp "$RUNNER_TEMP/out/stage6-result.json" results/stage6-result.json
+          find "$RUNNER_TEMP/raw" -type f -name 'shard-*.jsonl' -exec cp '{}' results/stage6-raw/ \;
+          test "$(find results/stage6-raw -name 'shard-*.jsonl' | wc -l)" -eq 12
+          git add results/stage6-result.json results/stage6-raw
+          git commit -m 'research: preserve full OT Stage 6 registered feasibility results and raw arms'
+          test "$(git show -s --format='%an' HEAD)" = 'katlaang'
+          test "$(git show -s --format='%cn' HEAD)" = 'katlaang'
+          git push origin HEAD:refs/heads/"$TARGET_BRANCH"
+          echo "Evidence commit: $(git rev-parse HEAD)"
