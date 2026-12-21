@@ -1,0 +1,101 @@
+name: Stage 6C registered scoping capability campaign
+on:
+  push:
+    branches: [stage6c-h4a-confirmatory]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    # Runs before any arm. Binds the executed code to the frozen manifest in the
+    # Actions log, so a campaign cannot proceed against modified modules.
+    if: contains(github.event.head_commit.message, '[stage6c-registered]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-ot-stage6.txt -r requirements-dev.txt
+      - name: Frozen protocol hash
+        run: sha256sum -c PROTOCOL_STAGE6C.sha256
+      - name: Manifest, plan digest, locked module digests and arm count
+        run: python run_stage6c.py --verify-only
+      - name: Stage 6C contract tests
+        run: python -m pytest test_stage6c_arm.py test_stage6c_plan.py -q
+      - name: Stage 6B must be unaffected, digests included
+        run: |
+          sha256sum -c PROTOCOL_STAGE6B.sha256
+          python run_stage6b.py --verify-only
+          python -m pytest test_stage6b_arm.py test_stage6b_governance.py test_stage6b_verdict.py -q
+      - name: Stage 6 contract tests must be unaffected
+        run: python -m pytest test_ot_stage6_contracts.py test_ot_stage6_bridge.py test_ot_stage6_detection_witness.py -q
+
+  campaign:
+    needs: [verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-ot-stage6.txt
+      - name: Re-verify digests inside the shard before executing arms
+        run: python run_stage6c.py --verify-only
+      - name: Run registered arms for this shard
+        run: |
+          python run_stage6c.py --shard ${{ matrix.shard }} --shards 8 \
+            --output results/stage6c/shard-${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage6c-raw-shard-${{ matrix.shard }}
+          path: results/stage6c/shard-${{ matrix.shard }}.jsonl
+          retention-days: 90
+          if-no-files-found: warn
+
+  score:
+    # Asserts all 128 registered arms are present exactly once before computing
+    # any statistic, and fails rather than scoring a partial campaign. The
+    # scorer writes its JSON with --out rather than by capturing stdout, so the
+    # artifact is one valid document.
+    if: always() && needs.verify.result == 'success'
+    needs: [verify, campaign]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-ot-stage6.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stage6c-raw-shard-*
+          merge-multiple: true
+          path: results/stage6c
+      - name: Score the complete campaign; fail rather than omit arms
+        run: |
+          python evaluate_stage6c.py 'results/stage6c/shard-*.jsonl' \
+            --out results/stage6c-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage6c-scored-results
+          path: results/stage6c-result.json
+          retention-days: 90
+          if-no-files-found: warn
