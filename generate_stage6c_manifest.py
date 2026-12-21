@@ -20,7 +20,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOTS = ["stage6c_arm.py", "run_stage6c.py", "evaluate_stage6c.py"]
-EXTRA = ["test_stage6c_plan.py", "test_stage6c_arm.py", "test_stage6b_verdict.py",
+EXTRA = ["test_stage6c_plan.py", "test_stage6c_arm.py", "test_stage6c_evaluator.py", "test_stage6b_verdict.py",
          ".github/workflows/ot-stage6c-registered.yml",
          "PROTOCOL_STAGE6C.md", "PROTOCOL_STAGE6C.sha256",
          # Exactly pinned, so locking their digests catches an edit to a pin.

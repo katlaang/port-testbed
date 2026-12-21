@@ -159,6 +159,24 @@ def contained_by_config(rows: list[dict], policy: str) -> dict:
     return {k: mean(v) for k, v in acc.items()}
 
 
+def _unit_mean(rows: list[dict], policy: str, group: str) -> float | None:
+    """Mean absolute output for one policy within one untampered group.
+
+    Cubic metres when the untampered group is the tanks, lifts when it is the
+    cranes. Reported separately because the two cannot share a mean.
+    """
+    vals = [untampered_output(r) for r in rows
+            if r["response_policy"] == policy and r["untampered_group"] == group]
+    return round(float(mean(vals)), 2) if vals else None
+
+
+def _frac_mean(frac: dict, rows: list[dict], policy: str, group: str) -> float | None:
+    groups = {r["configuration_id"]: r["untampered_group"] for r in rows}
+    vals = [v for (cid, _rep, pol), v in frac.items()
+            if pol == policy and groups.get(cid) == group]
+    return round(float(mean(vals)), 6) if vals else None
+
+
 def score(rows: list[dict], proto: dict) -> dict:
     frac, control, excluded = retained(rows)
     res = {
@@ -224,10 +242,21 @@ def score(rows: list[dict], proto: dict) -> dict:
                                                 if r["response_policy"] == policy), 1),
             "overload_lifts": sum(r["outcome"]["overload_lifts"] for r in rows
                                   if r["response_policy"] == policy),
-            "mean_untampered_output": round(float(mean(
-                untampered_output(r) for r in rows if r["response_policy"] == policy)), 2),
+            # Split by unit. A single mean over both groups would average cubic
+            # metres against lifts, which is not a physical quantity.
+            "untampered_tank_m3": _unit_mean(rows, policy, "tanks"),
+            "untampered_crane_lifts": _unit_mean(rows, policy, "cranes"),
+            "arms_by_untampered_group": {
+                g: sum(1 for r in rows if r["response_policy"] == policy
+                       and r["untampered_group"] == g)
+                for g in ("tanks", "cranes")},
         }
         for policy in sorted({r["response_policy"] for r in rows})}
+
+    # Retained fraction split the same way, which is where the endpoint lives.
+    res["retained_fraction_by_group"] = {
+        policy: {g: _frac_mean(frac, rows, policy, g) for g in ("tanks", "cranes")}
+        for policy in sorted({r["response_policy"] for r in rows}) if policy != CONTROL}
 
     # Diagnostic for the ratio's assumption that matched arms observed for
     # comparable spans. A systematic difference is disclosed, not corrected.
