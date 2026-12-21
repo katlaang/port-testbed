@@ -118,7 +118,7 @@ def main() -> None:
 
     manifest = {
         "schema": "stage6c/protocol-manifest/1",
-        "study": "Stage 6B: governed containment capability against controller-logic tampering",
+        "study": "Stage 6C: does correct scoping spare the untampered plant?",
         "protocol_sha256": frozen,
         "plan_seed": plan_seed,
         "configurations": N,

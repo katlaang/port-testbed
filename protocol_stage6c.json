@@ -16,7 +16,7 @@
     "features_v3.py": "01dcbd2f4835712f3d20698b76a8b48ca4ce6bcd",
     "gates.py": "2389abd0728a14e62cb1011a7551166c41567ba9",
     "gates_v3.py": "4185abcf72c1c1988a86034550e0d219a5e1c138",
-    "generate_stage6c_manifest.py": "639466c555c4e1bfe417a504c238a80fc955760c",
+    "generate_stage6c_manifest.py": "f6ebb757a7441f60fdaf520011a6fc09f1086984",
     "modbus_plc.py": "0e88046615375b50e249630206084c315c360be8",
     "noise.py": "b4ad44b5c32ca20d4469ddffe427798d004a2cc0",
     "opcua_crane.py": "08655e792b592b803f50e4b4fc4b3937eccb29bf",
@@ -63,6 +63,6 @@
   "schema": "stage6c/protocol-manifest/1",
   "shards": 8,
   "speed": 200.0,
-  "study": "Stage 6B: governed containment capability against controller-logic tampering",
+  "study": "Stage 6C: does correct scoping spare the untampered plant?",
   "verdict_note": "Each arm records the inherited Stage 6 verdict and the Stage 6B corrected verdict. Neither scores the primary endpoint."
 }
